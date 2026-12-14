@@ -9,9 +9,9 @@ Create a reproducible AI synthesis project using the six official repositories; 
 | # | Phase | Status | Evidence / next action |
 |---:|---|---|---|
 | 1 | Inspect project/Git/reference/environment | Complete | Root verified, six clones audited, professor ZIP inspected. `main`, `origin`, and initial local commit `0985cda` created; read-only `git ls-remote` returned no remote branches. |
-| 2 | Choose isolated model environments | In progress | DRFP CPU venv on Python 3.12.10 installed and locked. Python 3.7.3 x86 exists but is unsuitable for Parrot; WSL is not installed. Conda/uv/Docker not found. WSL2/Docker changes may require confirmation. |
+| 2 | Choose isolated model environments | In progress | DRFP CPU venv on Python 3.12.10 installed and locked. Yield-BERT isolated venv exists; its local checkpoint is available, but CPU PyTorch wheel (113,671,330 bytes) was only HEAD-inspected, not downloaded. Await user approval for the large install. Python 3.7.3 x86 exists but is unsuitable for Parrot; WSL is not installed. Conda/uv/Docker not found. |
 | 3 | Acquire necessary model assets | Pending / confirmation-gated | Existing rxn_yields checkpoint and DRFP data are local. AiZynth, ASKCOS, Parrot assets are absent. Confirm size/license before large downloads. |
-| 4 | Run each model and validate outputs | In progress | DRFP reference benchmark executed on official held-out split 0 and independently reproduced. No drug-specific model inference yet. Remaining models pending assets/environments. |
+| 4 | Run each model and validate outputs | In progress | DRFP reference benchmark executed on official held-out split 0 and independently reproduced. Yield-BERT is not run; local Buchwald-Hartwig checkpoint exists (26.75 MB) but needs approved CPU PyTorch/dependencies. No drug-specific model inference yet. |
 | 5 | Compare target candidates and propose final target | Pending | Use route/model coverage and yield applicability; ask user before finalizing a drug. |
 | 6 | Collect actual results and compare models | Pending | Save raw immutable files, version/checkpoint/data hashes, normalized tables, failure records. |
 | 7 | Generate structures/route figures/tables | In progress | DRFP official held-out benchmark comparison CSV and MAE PNG generated from this project's actual run. Drug-route structures/figures wait for route outputs. |

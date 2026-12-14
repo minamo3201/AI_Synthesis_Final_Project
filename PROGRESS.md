@@ -24,14 +24,15 @@ Updated: 2026-12-14 (Asia/Seoul)
 ## Current blockers / gates
 
 - Local Git commits use project-only nonpersonal identity `Codex (AI Synthesis Project) <codex@localhost>`; no email or user/host identity is exposed.
-- WSL2/Docker system setup is needed for ASKCOS/Linux-tested Parrot. WSL is absent; confirmation request is pending.
+- WSL2/Docker system setup is needed for ASKCOS/Linux-tested Parrot. WSL is absent; an approval question has been sent, but no installation was performed.
+- Yield-BERT CPU execution can use the local Buchwald-Hartwig `checkpoint-1730-epoch-10` (26,757,569 bytes total folder; weight file 26,748,635 bytes). Its trained checkpoint needs training-set yield mean/std for denormalization. Local official data includes the source HTE workbook. Windows CPU PyTorch is available for Python 3.12, but the official wheel is 113,671,330 bytes; only read-only index/HEAD checks were done. Installation awaits approval.
 - Large official model assets and paid Gemini API calls require confirmation before download/use.
 - Final drug selection and final Solar Pro 4 report generation require user confirmation.
 
 ## Next actions
 
 1. Commit the verified DRFP execution, plot, environment lock, and logs.
-2. Inspect rxn_yields checkpoint loading and estimate the isolated CPU PyTorch package footprint before install.
+2. On approval, install only within `.venv/yieldbert`, adapt the official checkpoint inference, and evaluate validity and domain fit before any molecule prediction.
 3. Continue with other models that require no large assets or system-level changes; WSL/Docker awaits user response.
 4. Ask for confirmation only at a listed gate, then continue independent work.
 
