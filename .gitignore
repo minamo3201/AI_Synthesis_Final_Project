@@ -1,0 +1,60 @@
+﻿# Python environments and caches
+.venv/
+venv/
+env/
+envs/
+.conda/
+conda-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# External model repositories (and their nested .git directories)
+/models/*
+!/models/.gitkeep
+
+# Professor-provided example archive and extracted copy
+/reference/**
+!/reference/.gitkeep
+
+# Keep required project deliverables trackable
+!/skill/
+!/skill/**
+!/results/
+!/results/**
+!/report/
+!/report/**
+!/logs/
+!/logs/**
+
+# Model checkpoints, weights, datasets and archives (takes precedence over deliverable paths)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.h5
+*.keras
+*.pkl
+*.pickle
+*.joblib
+*.model
+*.bin
+*.zip
+*.tar
+*.tar.gz
+*.7z
+
+# Credentials and private key material (takes precedence over deliverable paths)
+.env
+.env.*
+!.env.example
+**/credentials.json
+**/secrets.*
+**/token*.txt
+*.pem
+*.key
+id_rsa*

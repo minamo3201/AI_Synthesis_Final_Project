@@ -1,0 +1,52 @@
+﻿# AI 신약 유기합성학 기말 프로젝트
+
+## 목적
+
+유기합성 경로, 반응 조건, 수율 예측을 공개 AI 모델로 재현하고, 모델별 적용 범위와 한계를 구분해 제출 가능한 결과물과 재현 지침을 만든다. 각 단계의 원본 출력과 버전을 보존하고, 보고서 수치는 추적 가능한 결과 파일에 근거한다.
+
+## 교수님 요구사항 및 제출 형태
+
+- 대상 물질의 선택 이유와 구조를 기록한다.
+- 합성 경로와 단계별 반응을 검토하고, 조건 예측과 수율 결과를 적용 가능성에 따라 해석한다.
+- 사용한 모델, 저장소 버전/커밋, 설정, 가중치, 실행 여부를 기록한다. 실행하지 않은 모델은 이유를 적는다.
+- 제출물에는 Skill, 실행 코드, 원본 및 정리 결과, 표와 그림, 최종 보고서, 재현 절차를 포함한다.
+- 모델 점수는 수율로 취급하지 않는다. 수율 모델의 학습 범위와 입력 조건이 맞지 않으면 숫자를 보고 수율로 쓰지 않는다.
+- 상세 절차와 판정 규칙은 [synthesis-report Skill](skill/synthesis-report/SKILL.md)을 따른다.
+
+## 공식 모델 저장소와 현재 checkout
+
+| 역할 | 모델 | 공식 저장소 | 현재 브랜치 / 커밋 |
+|---|---|---|---|
+| 합성 경로 | AiZynthFinder | https://github.com/MolecularAI/aizynthfinder | `master` / `21ff546d5f22331b078390a2f12dc04defc3f39c` (README 버전 4.4.1) |
+| 합성 경로 | SynthEx | https://github.com/schwallergroup/synthex/tree/submission | `submission` / `e4ff392ef0e9bdd58799922444901d6e76e5e6fd` |
+| 합성 조건 | ASKCOS context_recommender | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | `main` / `d3422bf7681d6dd62abec214ac2ddbb319d6031f` |
+| 합성 조건 | Parrot | https://github.com/wangxr0526/Parrot | `master` / `0fb2325567e21011589641544e32427c8244e2a9` |
+| 수율 | Yield-BERT (`rxn_yields`) | https://github.com/rxn4chemistry/rxn_yields | `master` / `d9e6b87ce1b881978490d68bfc00021e3b48127a` |
+| 수율 표현 | DRFP | https://github.com/reymond-group/drfp | `main` / `f3b713446a3c869d56d1f40ae4884e5ade796c83` (예시에서 기록한 패키지 버전 0.3.7) |
+
+커밋은 현재 shallow clone에서 확인한 값이다. ASKCOS 예시 결과는 다른 커밋(`6c5155f5e09e94b2da0d9f29ba2cd0bb91fb72f4`)을 기록하고 있어 결과 재현 시 버전을 별도로 맞춰야 한다. 모델 버전·설치 요구사항 세부 내용은 `report/`의 계획 문서를 참고한다.
+
+## 현재 진행 상황
+
+- 여섯 공식 저장소를 `models/`에 shallow clone하고 현재 커밋을 기록했다.
+- `git fsck`에서 로컬 객체 검사 오류를 발견하지 못했다. 단, 이는 전체 원격 이력이 아니라 내려받은 shallow 객체 범위에 대한 확인이다.
+- 교수님 예시 ZIP을 분석했다. 예시는 일부 모델의 과거 출력과 후처리 코드/보고서 형식을 제공하지만 모델 실행 코드는 포함하지 않는다.
+- 모델별 환경 구축, 외부 가중치 확보, 모델 재실행, 최종 대상 선정과 제출 보고서는 아직 진행하지 않았다.
+- 예시의 실제 실행 여부, 버전 차이 및 PC 환경에 맞춘 설치 계획: [교수님 예시 분석 및 환경 계획](report/example_analysis_and_environment_plan.md).
+- 현재 저장소 조사: [모델 저장소 환경 목록](report/repository_environment_inventory.md).
+
+## 재현 계획
+
+1. 결과를 저장할 대상을 정한 뒤 이름·SMILES를 검증하고 `results/<name>/input.json`에 기록한다.
+2. 모델별 독립 환경을 준비하고 Python, 패키지, 저장소 커밋, checkpoint/data 해시를 고정한다.
+3. 합성 경로, 반응 조건, 수율 모델을 각각 실행해 변경하지 않은 원본 결과를 `results/<name>/raw/`에 저장한다. 오류·미실행 사유도 기록한다.
+4. 예시 후처리 스크립트로 요약/표와 그림을 만들고, 수치 근거 검사를 수행한다.
+5. raw 결과와 적용 가능성 판정을 근거로 최종 보고서와 재현 명령을 작성한다.
+6. 제출 전 `git status`, ignore 검사, 파일 크기 및 민감정보 검사를 수행한다.
+
+## 디렉터리 원칙
+
+- `models/`: 외부 clone과 모델 자산. Git 업로드 제외.
+- `reference/`: 교수님 제공 예시. 원본 및 압축 해제본은 Git 업로드 제외.
+- `skill/`, `results/`, `report/`, `logs/`: 재현 가능한 제출물과 작업 기록으로 추적 대상.
+- 가상환경, 비밀 키, credential, 대용량 체크포인트와 학습 데이터는 저장소에 넣지 않는다. 필요한 모델 자산은 공식 경로와 해시를 문서화한다.
