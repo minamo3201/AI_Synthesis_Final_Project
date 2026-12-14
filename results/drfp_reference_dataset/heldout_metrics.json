@@ -1,0 +1,1390 @@
+{
+  "status": "success",
+  "model": "DRFP 2048/radius-3/H-explicit + RandomForestRegressor",
+  "source_repository": "https://github.com/reymond-group/drfp",
+  "source_commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+  "dataset": "models/drfp/data/az/az-2048-3-true.pkl.gz",
+  "dataset_sha256": "478a89e504dabe78cc4bc862a1efddb38b47d9bc51fb2f0b5ad342ba02552e50",
+  "split_index_zero_based": 0,
+  "fingerprint": {
+    "dimensions": 2048,
+    "radius": 3,
+    "rings": true,
+    "include_hydrogens": true
+  },
+  "regressor": {
+    "n_estimators": 1000,
+    "random_state": 42,
+    "n_jobs": 1
+  },
+  "baseline_metrics": {
+    "prediction_percent": 41.112946273830154,
+    "mae_percentage_points": 26.362973387252072,
+    "r2": -0.06233323184984796
+  },
+  "metrics": {
+    "samples_train_plus_validation": 577,
+    "samples_test": 225,
+    "mae_percentage_points": 20.804731441654567,
+    "r2": 0.23152238299185635
+  },
+  "versions": {
+    "python": "3.12.10",
+    "drfp": "0.1.dev1+gf3b713446",
+    "numpy": "2.5.5",
+    "scikit_learn": "1.10.0"
+  },
+  "heldout_predictions": [
+    {
+      "test_row_index": 0,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 53.66983230555544,
+      "absolute_error_percentage_points": 53.66983230555544
+    },
+    {
+      "test_row_index": 1,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 33.828308004329,
+      "absolute_error_percentage_points": 33.828308004329
+    },
+    {
+      "test_row_index": 2,
+      "true_yield_percent": 13.17,
+      "predicted_yield_percent": 17.1345797142857,
+      "absolute_error_percentage_points": 3.9645797142856996
+    },
+    {
+      "test_row_index": 3,
+      "true_yield_percent": 20.67,
+      "predicted_yield_percent": 24.89420587978688,
+      "absolute_error_percentage_points": 4.224205879786879
+    },
+    {
+      "test_row_index": 4,
+      "true_yield_percent": 5.65,
+      "predicted_yield_percent": 55.41299534227941,
+      "absolute_error_percentage_points": 49.76299534227941
+    },
+    {
+      "test_row_index": 5,
+      "true_yield_percent": 49.46,
+      "predicted_yield_percent": 22.68487923809541,
+      "absolute_error_percentage_points": 26.775120761904592
+    },
+    {
+      "test_row_index": 6,
+      "true_yield_percent": 54.35,
+      "predicted_yield_percent": 38.70130848412698,
+      "absolute_error_percentage_points": 15.648691515873018
+    },
+    {
+      "test_row_index": 7,
+      "true_yield_percent": 81.0,
+      "predicted_yield_percent": 68.6925075753968,
+      "absolute_error_percentage_points": 12.307492424603197
+    },
+    {
+      "test_row_index": 8,
+      "true_yield_percent": 60.66,
+      "predicted_yield_percent": 56.48343091053386,
+      "absolute_error_percentage_points": 4.176569089466135
+    },
+    {
+      "test_row_index": 9,
+      "true_yield_percent": 47.02,
+      "predicted_yield_percent": 44.28092018650786,
+      "absolute_error_percentage_points": 2.7390798134921397
+    },
+    {
+      "test_row_index": 10,
+      "true_yield_percent": 69.36,
+      "predicted_yield_percent": 40.12209125396827,
+      "absolute_error_percentage_points": 29.237908746031728
+    },
+    {
+      "test_row_index": 11,
+      "true_yield_percent": 48.99,
+      "predicted_yield_percent": 79.21507084249093,
+      "absolute_error_percentage_points": 30.22507084249093
+    },
+    {
+      "test_row_index": 12,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 43.73216711613357,
+      "absolute_error_percentage_points": 43.73216711613357
+    },
+    {
+      "test_row_index": 13,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 31.11604792063483,
+      "absolute_error_percentage_points": 31.11604792063483
+    },
+    {
+      "test_row_index": 14,
+      "true_yield_percent": 1.97,
+      "predicted_yield_percent": 15.228186416666825,
+      "absolute_error_percentage_points": 13.258186416666824
+    },
+    {
+      "test_row_index": 15,
+      "true_yield_percent": 41.61,
+      "predicted_yield_percent": 34.99864272402598,
+      "absolute_error_percentage_points": 6.611357275974022
+    },
+    {
+      "test_row_index": 16,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 48.88872190950701,
+      "absolute_error_percentage_points": 48.88872190950701
+    },
+    {
+      "test_row_index": 17,
+      "true_yield_percent": 45.14,
+      "predicted_yield_percent": 44.28092018650786,
+      "absolute_error_percentage_points": 0.8590798134921371
+    },
+    {
+      "test_row_index": 18,
+      "true_yield_percent": 47.97,
+      "predicted_yield_percent": 30.911419170634904,
+      "absolute_error_percentage_points": 17.058580829365095
+    },
+    {
+      "test_row_index": 19,
+      "true_yield_percent": 66.13,
+      "predicted_yield_percent": 71.85752428571443,
+      "absolute_error_percentage_points": 5.727524285714438
+    },
+    {
+      "test_row_index": 20,
+      "true_yield_percent": 78.24,
+      "predicted_yield_percent": 67.98599258625434,
+      "absolute_error_percentage_points": 10.254007413745654
+    },
+    {
+      "test_row_index": 21,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 16.448564297619047,
+      "absolute_error_percentage_points": 16.448564297619047
+    },
+    {
+      "test_row_index": 22,
+      "true_yield_percent": 10.72,
+      "predicted_yield_percent": 58.29061525708668,
+      "absolute_error_percentage_points": 47.57061525708668
+    },
+    {
+      "test_row_index": 23,
+      "true_yield_percent": 40.91,
+      "predicted_yield_percent": 32.9486094029301,
+      "absolute_error_percentage_points": 7.961390597069894
+    },
+    {
+      "test_row_index": 24,
+      "true_yield_percent": 61.24,
+      "predicted_yield_percent": 34.70101369153071,
+      "absolute_error_percentage_points": 26.53898630846929
+    },
+    {
+      "test_row_index": 25,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 10.227581999999998,
+      "absolute_error_percentage_points": 10.227581999999998
+    },
+    {
+      "test_row_index": 26,
+      "true_yield_percent": 66.56,
+      "predicted_yield_percent": 26.749503059523807,
+      "absolute_error_percentage_points": 39.8104969404762
+    },
+    {
+      "test_row_index": 27,
+      "true_yield_percent": 34.93,
+      "predicted_yield_percent": 95.94305696428593,
+      "absolute_error_percentage_points": 61.01305696428593
+    },
+    {
+      "test_row_index": 28,
+      "true_yield_percent": 51.21,
+      "predicted_yield_percent": 60.81738495925974,
+      "absolute_error_percentage_points": 9.60738495925974
+    },
+    {
+      "test_row_index": 29,
+      "true_yield_percent": 64.22,
+      "predicted_yield_percent": 54.84547126565242,
+      "absolute_error_percentage_points": 9.374528734347578
+    },
+    {
+      "test_row_index": 30,
+      "true_yield_percent": 28.37,
+      "predicted_yield_percent": 49.922284179653694,
+      "absolute_error_percentage_points": 21.552284179653693
+    },
+    {
+      "test_row_index": 31,
+      "true_yield_percent": 89.91,
+      "predicted_yield_percent": 65.9721778831168,
+      "absolute_error_percentage_points": 23.937822116883197
+    },
+    {
+      "test_row_index": 32,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 48.59804719047623,
+      "absolute_error_percentage_points": 48.59804719047623
+    },
+    {
+      "test_row_index": 33,
+      "true_yield_percent": 31.78,
+      "predicted_yield_percent": 41.58496459920617,
+      "absolute_error_percentage_points": 9.804964599206166
+    },
+    {
+      "test_row_index": 34,
+      "true_yield_percent": 5.51,
+      "predicted_yield_percent": 20.744660119047385,
+      "absolute_error_percentage_points": 15.234660119047385
+    },
+    {
+      "test_row_index": 35,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 24.354975880952395,
+      "absolute_error_percentage_points": 24.354975880952395
+    },
+    {
+      "test_row_index": 36,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 8.214324761904784,
+      "absolute_error_percentage_points": 8.214324761904784
+    },
+    {
+      "test_row_index": 37,
+      "true_yield_percent": 84.87,
+      "predicted_yield_percent": 31.609558992063544,
+      "absolute_error_percentage_points": 53.260441007936464
+    },
+    {
+      "test_row_index": 38,
+      "true_yield_percent": 15.0,
+      "predicted_yield_percent": 20.916369488095203,
+      "absolute_error_percentage_points": 5.916369488095203
+    },
+    {
+      "test_row_index": 39,
+      "true_yield_percent": 35.11,
+      "predicted_yield_percent": 53.710256203823945,
+      "absolute_error_percentage_points": 18.600256203823946
+    },
+    {
+      "test_row_index": 40,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 34.36981605122662,
+      "absolute_error_percentage_points": 34.36981605122662
+    },
+    {
+      "test_row_index": 41,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 13.860646833333393,
+      "absolute_error_percentage_points": 13.860646833333393
+    },
+    {
+      "test_row_index": 42,
+      "true_yield_percent": 61.61,
+      "predicted_yield_percent": 43.82511571428546,
+      "absolute_error_percentage_points": 17.78488428571454
+    },
+    {
+      "test_row_index": 43,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 33.51405807142838,
+      "absolute_error_percentage_points": 33.51405807142838
+    },
+    {
+      "test_row_index": 44,
+      "true_yield_percent": 0.5,
+      "predicted_yield_percent": 13.782343833333503,
+      "absolute_error_percentage_points": 13.282343833333503
+    },
+    {
+      "test_row_index": 45,
+      "true_yield_percent": 57.47,
+      "predicted_yield_percent": 70.36131077564127,
+      "absolute_error_percentage_points": 12.891310775641273
+    },
+    {
+      "test_row_index": 46,
+      "true_yield_percent": 100.61,
+      "predicted_yield_percent": 67.98599258625434,
+      "absolute_error_percentage_points": 32.62400741374566
+    },
+    {
+      "test_row_index": 47,
+      "true_yield_percent": 68.91,
+      "predicted_yield_percent": 66.4111275476191,
+      "absolute_error_percentage_points": 2.498872452380894
+    },
+    {
+      "test_row_index": 48,
+      "true_yield_percent": 19.36,
+      "predicted_yield_percent": 38.23794178574196,
+      "absolute_error_percentage_points": 18.87794178574196
+    },
+    {
+      "test_row_index": 49,
+      "true_yield_percent": 45.64,
+      "predicted_yield_percent": 27.270163409146395,
+      "absolute_error_percentage_points": 18.369836590853605
+    },
+    {
+      "test_row_index": 50,
+      "true_yield_percent": 46.76,
+      "predicted_yield_percent": 36.45879164754691,
+      "absolute_error_percentage_points": 10.301208352453088
+    },
+    {
+      "test_row_index": 51,
+      "true_yield_percent": 30.98,
+      "predicted_yield_percent": 14.693306717948733,
+      "absolute_error_percentage_points": 16.286693282051267
+    },
+    {
+      "test_row_index": 52,
+      "true_yield_percent": 52.48,
+      "predicted_yield_percent": 52.25302268650777,
+      "absolute_error_percentage_points": 0.2269773134922275
+    },
+    {
+      "test_row_index": 53,
+      "true_yield_percent": 39.87,
+      "predicted_yield_percent": 60.81738495925974,
+      "absolute_error_percentage_points": 20.947384959259743
+    },
+    {
+      "test_row_index": 54,
+      "true_yield_percent": 71.85,
+      "predicted_yield_percent": 52.91118319272366,
+      "absolute_error_percentage_points": 18.938816807276332
+    },
+    {
+      "test_row_index": 55,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 29.897300972222123,
+      "absolute_error_percentage_points": 29.897300972222123
+    },
+    {
+      "test_row_index": 56,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 21.886609030053265,
+      "absolute_error_percentage_points": 21.886609030053265
+    },
+    {
+      "test_row_index": 57,
+      "true_yield_percent": 36.87,
+      "predicted_yield_percent": 23.683850253246586,
+      "absolute_error_percentage_points": 13.186149746753411
+    },
+    {
+      "test_row_index": 58,
+      "true_yield_percent": 52.42,
+      "predicted_yield_percent": 61.52759094029097,
+      "absolute_error_percentage_points": 9.107590940290969
+    },
+    {
+      "test_row_index": 59,
+      "true_yield_percent": 1.45,
+      "predicted_yield_percent": 10.630267880952264,
+      "absolute_error_percentage_points": 9.180267880952265
+    },
+    {
+      "test_row_index": 60,
+      "true_yield_percent": 61.83,
+      "predicted_yield_percent": 42.33361631746023,
+      "absolute_error_percentage_points": 19.496383682539765
+    },
+    {
+      "test_row_index": 61,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 17.474645329365075,
+      "absolute_error_percentage_points": 17.474645329365075
+    },
+    {
+      "test_row_index": 62,
+      "true_yield_percent": 33.24,
+      "predicted_yield_percent": 26.484033357142906,
+      "absolute_error_percentage_points": 6.755966642857096
+    },
+    {
+      "test_row_index": 63,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 29.296762079365006,
+      "absolute_error_percentage_points": 29.296762079365006
+    },
+    {
+      "test_row_index": 64,
+      "true_yield_percent": 55.56,
+      "predicted_yield_percent": 40.86235672619023,
+      "absolute_error_percentage_points": 14.697643273809774
+    },
+    {
+      "test_row_index": 65,
+      "true_yield_percent": 18.09,
+      "predicted_yield_percent": 21.6659190833334,
+      "absolute_error_percentage_points": 3.5759190833333996
+    },
+    {
+      "test_row_index": 66,
+      "true_yield_percent": 56.05,
+      "predicted_yield_percent": 39.96351128846136,
+      "absolute_error_percentage_points": 16.086488711538635
+    },
+    {
+      "test_row_index": 67,
+      "true_yield_percent": 40.51,
+      "predicted_yield_percent": 24.042584333333373,
+      "absolute_error_percentage_points": 16.467415666666625
+    },
+    {
+      "test_row_index": 68,
+      "true_yield_percent": 47.09,
+      "predicted_yield_percent": 50.800392666666305,
+      "absolute_error_percentage_points": 3.7103926666663014
+    },
+    {
+      "test_row_index": 69,
+      "true_yield_percent": 33.67,
+      "predicted_yield_percent": 28.591321576923253,
+      "absolute_error_percentage_points": 5.078678423076749
+    },
+    {
+      "test_row_index": 70,
+      "true_yield_percent": 13.23,
+      "predicted_yield_percent": 43.953220417211014,
+      "absolute_error_percentage_points": 30.723220417211014
+    },
+    {
+      "test_row_index": 71,
+      "true_yield_percent": 21.95,
+      "predicted_yield_percent": 41.42409750008325,
+      "absolute_error_percentage_points": 19.47409750008325
+    },
+    {
+      "test_row_index": 72,
+      "true_yield_percent": 62.89,
+      "predicted_yield_percent": 40.86235672619023,
+      "absolute_error_percentage_points": 22.027643273809772
+    },
+    {
+      "test_row_index": 73,
+      "true_yield_percent": 12.78,
+      "predicted_yield_percent": 25.233559472222105,
+      "absolute_error_percentage_points": 12.453559472222105
+    },
+    {
+      "test_row_index": 74,
+      "true_yield_percent": 42.82,
+      "predicted_yield_percent": 26.434604174603155,
+      "absolute_error_percentage_points": 16.385395825396845
+    },
+    {
+      "test_row_index": 75,
+      "true_yield_percent": 40.92,
+      "predicted_yield_percent": 27.68704700288603,
+      "absolute_error_percentage_points": 13.232952997113973
+    },
+    {
+      "test_row_index": 76,
+      "true_yield_percent": 57.11,
+      "predicted_yield_percent": 36.77707323809519,
+      "absolute_error_percentage_points": 20.332926761904808
+    },
+    {
+      "test_row_index": 77,
+      "true_yield_percent": 47.86,
+      "predicted_yield_percent": 58.95650742640688,
+      "absolute_error_percentage_points": 11.09650742640688
+    },
+    {
+      "test_row_index": 78,
+      "true_yield_percent": 27.52,
+      "predicted_yield_percent": 60.088920401197605,
+      "absolute_error_percentage_points": 32.5689204011976
+    },
+    {
+      "test_row_index": 79,
+      "true_yield_percent": 65.15,
+      "predicted_yield_percent": 54.07781094597062,
+      "absolute_error_percentage_points": 11.072189054029387
+    },
+    {
+      "test_row_index": 80,
+      "true_yield_percent": 28.14,
+      "predicted_yield_percent": 24.138487114718885,
+      "absolute_error_percentage_points": 4.001512885281116
+    },
+    {
+      "test_row_index": 81,
+      "true_yield_percent": 28.82,
+      "predicted_yield_percent": 21.593082286298607,
+      "absolute_error_percentage_points": 7.226917713701393
+    },
+    {
+      "test_row_index": 82,
+      "true_yield_percent": 85.0,
+      "predicted_yield_percent": 68.24283794047618,
+      "absolute_error_percentage_points": 16.75716205952382
+    },
+    {
+      "test_row_index": 83,
+      "true_yield_percent": 57.77,
+      "predicted_yield_percent": 67.97305341269785,
+      "absolute_error_percentage_points": 10.203053412697848
+    },
+    {
+      "test_row_index": 84,
+      "true_yield_percent": 49.6,
+      "predicted_yield_percent": 13.576781857142942,
+      "absolute_error_percentage_points": 36.02321814285706
+    },
+    {
+      "test_row_index": 85,
+      "true_yield_percent": 20.42,
+      "predicted_yield_percent": 24.35649066666671,
+      "absolute_error_percentage_points": 3.9364906666667068
+    },
+    {
+      "test_row_index": 86,
+      "true_yield_percent": 61.47,
+      "predicted_yield_percent": 63.29772637517998,
+      "absolute_error_percentage_points": 1.827726375179978
+    },
+    {
+      "test_row_index": 87,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 58.007370694444255,
+      "absolute_error_percentage_points": 58.007370694444255
+    },
+    {
+      "test_row_index": 88,
+      "true_yield_percent": 56.63,
+      "predicted_yield_percent": 33.057695214285395,
+      "absolute_error_percentage_points": 23.572304785714607
+    },
+    {
+      "test_row_index": 89,
+      "true_yield_percent": 4.83,
+      "predicted_yield_percent": 43.953220417211014,
+      "absolute_error_percentage_points": 39.123220417211016
+    },
+    {
+      "test_row_index": 90,
+      "true_yield_percent": 58.53,
+      "predicted_yield_percent": 60.84616192857137,
+      "absolute_error_percentage_points": 2.3161619285713684
+    },
+    {
+      "test_row_index": 91,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 25.98306429487178,
+      "absolute_error_percentage_points": 25.98306429487178
+    },
+    {
+      "test_row_index": 92,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 11.502096164835182,
+      "absolute_error_percentage_points": 11.502096164835182
+    },
+    {
+      "test_row_index": 93,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 7.2051615357142715,
+      "absolute_error_percentage_points": 7.2051615357142715
+    },
+    {
+      "test_row_index": 94,
+      "true_yield_percent": 35.13,
+      "predicted_yield_percent": 24.08233209523792,
+      "absolute_error_percentage_points": 11.047667904762083
+    },
+    {
+      "test_row_index": 95,
+      "true_yield_percent": 63.41,
+      "predicted_yield_percent": 68.51221300000029,
+      "absolute_error_percentage_points": 5.10221300000029
+    },
+    {
+      "test_row_index": 96,
+      "true_yield_percent": 21.04,
+      "predicted_yield_percent": 28.194119986652264,
+      "absolute_error_percentage_points": 7.154119986652265
+    },
+    {
+      "test_row_index": 97,
+      "true_yield_percent": 73.6,
+      "predicted_yield_percent": 68.10196769557889,
+      "absolute_error_percentage_points": 5.498032304421102
+    },
+    {
+      "test_row_index": 98,
+      "true_yield_percent": 65.43,
+      "predicted_yield_percent": 70.36131077564127,
+      "absolute_error_percentage_points": 4.931310775641265
+    },
+    {
+      "test_row_index": 99,
+      "true_yield_percent": 78.08,
+      "predicted_yield_percent": 65.29743479043228,
+      "absolute_error_percentage_points": 12.782565209567721
+    },
+    {
+      "test_row_index": 100,
+      "true_yield_percent": 68.55,
+      "predicted_yield_percent": 68.10196769557889,
+      "absolute_error_percentage_points": 0.44803230442110475
+    },
+    {
+      "test_row_index": 101,
+      "true_yield_percent": 41.58,
+      "predicted_yield_percent": 51.00085240476148,
+      "absolute_error_percentage_points": 9.420852404761483
+    },
+    {
+      "test_row_index": 102,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 21.308178095238098,
+      "absolute_error_percentage_points": 21.308178095238098
+    },
+    {
+      "test_row_index": 103,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 9.84788398124097,
+      "absolute_error_percentage_points": 9.84788398124097
+    },
+    {
+      "test_row_index": 104,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 18.010540039682557,
+      "absolute_error_percentage_points": 18.010540039682557
+    },
+    {
+      "test_row_index": 105,
+      "true_yield_percent": 60.0,
+      "predicted_yield_percent": 57.91156543618313,
+      "absolute_error_percentage_points": 2.088434563816868
+    },
+    {
+      "test_row_index": 106,
+      "true_yield_percent": 11.85,
+      "predicted_yield_percent": 22.18244166666653,
+      "absolute_error_percentage_points": 10.332441666666531
+    },
+    {
+      "test_row_index": 107,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 17.901170286796535,
+      "absolute_error_percentage_points": 17.901170286796535
+    },
+    {
+      "test_row_index": 108,
+      "true_yield_percent": 44.34,
+      "predicted_yield_percent": 58.95650742640688,
+      "absolute_error_percentage_points": 14.616507426406876
+    },
+    {
+      "test_row_index": 109,
+      "true_yield_percent": 15.88,
+      "predicted_yield_percent": 35.30960905266947,
+      "absolute_error_percentage_points": 19.42960905266947
+    },
+    {
+      "test_row_index": 110,
+      "true_yield_percent": 78.22,
+      "predicted_yield_percent": 60.58224749134147,
+      "absolute_error_percentage_points": 17.63775250865853
+    },
+    {
+      "test_row_index": 111,
+      "true_yield_percent": 50.66,
+      "predicted_yield_percent": 68.84792893217812,
+      "absolute_error_percentage_points": 18.187928932178124
+    },
+    {
+      "test_row_index": 112,
+      "true_yield_percent": 90.88,
+      "predicted_yield_percent": 53.66890185714245,
+      "absolute_error_percentage_points": 37.211098142857544
+    },
+    {
+      "test_row_index": 113,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 8.214324761904784,
+      "absolute_error_percentage_points": 8.214324761904784
+    },
+    {
+      "test_row_index": 114,
+      "true_yield_percent": 79.91,
+      "predicted_yield_percent": 64.06066169047575,
+      "absolute_error_percentage_points": 15.849338309524242
+    },
+    {
+      "test_row_index": 115,
+      "true_yield_percent": 2.29,
+      "predicted_yield_percent": 7.180949345238094,
+      "absolute_error_percentage_points": 4.890949345238094
+    },
+    {
+      "test_row_index": 116,
+      "true_yield_percent": 20.63,
+      "predicted_yield_percent": 20.330836858585776,
+      "absolute_error_percentage_points": 0.2991631414142226
+    },
+    {
+      "test_row_index": 117,
+      "true_yield_percent": 84.06,
+      "predicted_yield_percent": 64.24874724206437,
+      "absolute_error_percentage_points": 19.811252757935634
+    },
+    {
+      "test_row_index": 118,
+      "true_yield_percent": 13.27,
+      "predicted_yield_percent": 41.780293340187555,
+      "absolute_error_percentage_points": 28.510293340187555
+    },
+    {
+      "test_row_index": 119,
+      "true_yield_percent": 14.3,
+      "predicted_yield_percent": 51.15033058080813,
+      "absolute_error_percentage_points": 36.850330580808134
+    },
+    {
+      "test_row_index": 120,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 2.889413333333338,
+      "absolute_error_percentage_points": 2.889413333333338
+    },
+    {
+      "test_row_index": 121,
+      "true_yield_percent": 90.08,
+      "predicted_yield_percent": 29.484080886363788,
+      "absolute_error_percentage_points": 60.595919113636214
+    },
+    {
+      "test_row_index": 122,
+      "true_yield_percent": 16.55,
+      "predicted_yield_percent": 22.390129999999832,
+      "absolute_error_percentage_points": 5.8401299999998315
+    },
+    {
+      "test_row_index": 123,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 50.58161112518038,
+      "absolute_error_percentage_points": 50.58161112518038
+    },
+    {
+      "test_row_index": 124,
+      "true_yield_percent": 20.58,
+      "predicted_yield_percent": 55.450014380591604,
+      "absolute_error_percentage_points": 34.870014380591606
+    },
+    {
+      "test_row_index": 125,
+      "true_yield_percent": 29.09,
+      "predicted_yield_percent": 48.08232529365079,
+      "absolute_error_percentage_points": 18.99232529365079
+    },
+    {
+      "test_row_index": 126,
+      "true_yield_percent": 15.63,
+      "predicted_yield_percent": 37.86421900549456,
+      "absolute_error_percentage_points": 22.23421900549456
+    },
+    {
+      "test_row_index": 127,
+      "true_yield_percent": 7.67,
+      "predicted_yield_percent": 17.37255782142866,
+      "absolute_error_percentage_points": 9.70255782142866
+    },
+    {
+      "test_row_index": 128,
+      "true_yield_percent": 1.38,
+      "predicted_yield_percent": 61.23944534090912,
+      "absolute_error_percentage_points": 59.85944534090912
+    },
+    {
+      "test_row_index": 129,
+      "true_yield_percent": 45.62,
+      "predicted_yield_percent": 38.46509656349195,
+      "absolute_error_percentage_points": 7.15490343650805
+    },
+    {
+      "test_row_index": 130,
+      "true_yield_percent": 6.84,
+      "predicted_yield_percent": 16.33225666666683,
+      "absolute_error_percentage_points": 9.49225666666683
+    },
+    {
+      "test_row_index": 131,
+      "true_yield_percent": 2.52,
+      "predicted_yield_percent": 5.34533833333334,
+      "absolute_error_percentage_points": 2.8253383333333404
+    },
+    {
+      "test_row_index": 132,
+      "true_yield_percent": 67.26,
+      "predicted_yield_percent": 27.666274702380928,
+      "absolute_error_percentage_points": 39.59372529761907
+    },
+    {
+      "test_row_index": 133,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 55.96182221334211,
+      "absolute_error_percentage_points": 55.96182221334211
+    },
+    {
+      "test_row_index": 134,
+      "true_yield_percent": 55.82,
+      "predicted_yield_percent": 41.459966134920585,
+      "absolute_error_percentage_points": 14.360033865079416
+    },
+    {
+      "test_row_index": 135,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 52.070250178654476,
+      "absolute_error_percentage_points": 52.070250178654476
+    },
+    {
+      "test_row_index": 136,
+      "true_yield_percent": 68.4,
+      "predicted_yield_percent": 38.441261927100626,
+      "absolute_error_percentage_points": 29.95873807289938
+    },
+    {
+      "test_row_index": 137,
+      "true_yield_percent": 93.49,
+      "predicted_yield_percent": 46.69127798296153,
+      "absolute_error_percentage_points": 46.798722017038465
+    },
+    {
+      "test_row_index": 138,
+      "true_yield_percent": 42.78,
+      "predicted_yield_percent": 31.789633722222128,
+      "absolute_error_percentage_points": 10.990366277777873
+    },
+    {
+      "test_row_index": 139,
+      "true_yield_percent": 9.97,
+      "predicted_yield_percent": 8.631347603174524,
+      "absolute_error_percentage_points": 1.338652396825477
+    },
+    {
+      "test_row_index": 140,
+      "true_yield_percent": 79.51,
+      "predicted_yield_percent": 37.05563477561325,
+      "absolute_error_percentage_points": 42.454365224386756
+    },
+    {
+      "test_row_index": 141,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 33.23835980158732,
+      "absolute_error_percentage_points": 33.23835980158732
+    },
+    {
+      "test_row_index": 142,
+      "true_yield_percent": 67.7,
+      "predicted_yield_percent": 51.34399911111068,
+      "absolute_error_percentage_points": 16.35600088888932
+    },
+    {
+      "test_row_index": 143,
+      "true_yield_percent": 59.0,
+      "predicted_yield_percent": 47.57823442424239,
+      "absolute_error_percentage_points": 11.421765575757611
+    },
+    {
+      "test_row_index": 144,
+      "true_yield_percent": 59.1,
+      "predicted_yield_percent": 36.681404023809485,
+      "absolute_error_percentage_points": 22.418595976190517
+    },
+    {
+      "test_row_index": 145,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 44.04921066880336,
+      "absolute_error_percentage_points": 44.04921066880336
+    },
+    {
+      "test_row_index": 146,
+      "true_yield_percent": 26.56,
+      "predicted_yield_percent": 39.35661843650788,
+      "absolute_error_percentage_points": 12.796618436507881
+    },
+    {
+      "test_row_index": 147,
+      "true_yield_percent": 48.64,
+      "predicted_yield_percent": 69.64549713614218,
+      "absolute_error_percentage_points": 21.005497136142182
+    },
+    {
+      "test_row_index": 148,
+      "true_yield_percent": 24.88,
+      "predicted_yield_percent": 27.68704700288603,
+      "absolute_error_percentage_points": 2.80704700288603
+    },
+    {
+      "test_row_index": 149,
+      "true_yield_percent": 28.45,
+      "predicted_yield_percent": 42.73130516666693,
+      "absolute_error_percentage_points": 14.281305166666929
+    },
+    {
+      "test_row_index": 150,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 2.960564333333334,
+      "absolute_error_percentage_points": 2.960564333333334
+    },
+    {
+      "test_row_index": 151,
+      "true_yield_percent": 35.77,
+      "predicted_yield_percent": 36.446239534271406,
+      "absolute_error_percentage_points": 0.6762395342714029
+    },
+    {
+      "test_row_index": 152,
+      "true_yield_percent": 29.15,
+      "predicted_yield_percent": 40.846410206349155,
+      "absolute_error_percentage_points": 11.696410206349157
+    },
+    {
+      "test_row_index": 153,
+      "true_yield_percent": 92.14,
+      "predicted_yield_percent": 16.55895913614166,
+      "absolute_error_percentage_points": 75.58104086385833
+    },
+    {
+      "test_row_index": 154,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 52.332688097042066,
+      "absolute_error_percentage_points": 52.332688097042066
+    },
+    {
+      "test_row_index": 155,
+      "true_yield_percent": 15.63,
+      "predicted_yield_percent": 29.505293373737327,
+      "absolute_error_percentage_points": 13.875293373737327
+    },
+    {
+      "test_row_index": 156,
+      "true_yield_percent": 67.64,
+      "predicted_yield_percent": 37.184763464285346,
+      "absolute_error_percentage_points": 30.455236535714654
+    },
+    {
+      "test_row_index": 157,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 29.897300972222123,
+      "absolute_error_percentage_points": 29.897300972222123
+    },
+    {
+      "test_row_index": 158,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 24.533461226190248,
+      "absolute_error_percentage_points": 24.533461226190248
+    },
+    {
+      "test_row_index": 159,
+      "true_yield_percent": 79.0,
+      "predicted_yield_percent": 60.83315337301584,
+      "absolute_error_percentage_points": 18.16684662698416
+    },
+    {
+      "test_row_index": 160,
+      "true_yield_percent": 31.25,
+      "predicted_yield_percent": 49.07177819017092,
+      "absolute_error_percentage_points": 17.821778190170917
+    },
+    {
+      "test_row_index": 161,
+      "true_yield_percent": 63.8,
+      "predicted_yield_percent": 42.66210303174615,
+      "absolute_error_percentage_points": 21.13789696825385
+    },
+    {
+      "test_row_index": 162,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 30.69131207936502,
+      "absolute_error_percentage_points": 30.69131207936502
+    },
+    {
+      "test_row_index": 163,
+      "true_yield_percent": 64.8,
+      "predicted_yield_percent": 68.10196769557889,
+      "absolute_error_percentage_points": 3.3019676955788952
+    },
+    {
+      "test_row_index": 164,
+      "true_yield_percent": 36.71,
+      "predicted_yield_percent": 44.00268846031716,
+      "absolute_error_percentage_points": 7.292688460317159
+    },
+    {
+      "test_row_index": 165,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 20.06166944413921,
+      "absolute_error_percentage_points": 20.06166944413921
+    },
+    {
+      "test_row_index": 166,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 41.6673482283271,
+      "absolute_error_percentage_points": 41.6673482283271
+    },
+    {
+      "test_row_index": 167,
+      "true_yield_percent": 10.29,
+      "predicted_yield_percent": 21.6659190833334,
+      "absolute_error_percentage_points": 11.3759190833334
+    },
+    {
+      "test_row_index": 168,
+      "true_yield_percent": 59.25,
+      "predicted_yield_percent": 53.681430422044464,
+      "absolute_error_percentage_points": 5.568569577955536
+    },
+    {
+      "test_row_index": 169,
+      "true_yield_percent": 29.91,
+      "predicted_yield_percent": 61.23944534090912,
+      "absolute_error_percentage_points": 31.32944534090912
+    },
+    {
+      "test_row_index": 170,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 6.093040499999991,
+      "absolute_error_percentage_points": 6.093040499999991
+    },
+    {
+      "test_row_index": 171,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 40.6945153928571,
+      "absolute_error_percentage_points": 40.6945153928571
+    },
+    {
+      "test_row_index": 172,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 46.26271303663003,
+      "absolute_error_percentage_points": 46.26271303663003
+    },
+    {
+      "test_row_index": 173,
+      "true_yield_percent": 31.6,
+      "predicted_yield_percent": 40.846410206349155,
+      "absolute_error_percentage_points": 9.246410206349154
+    },
+    {
+      "test_row_index": 174,
+      "true_yield_percent": 101.53,
+      "predicted_yield_percent": 67.98599258625434,
+      "absolute_error_percentage_points": 33.54400741374566
+    },
+    {
+      "test_row_index": 175,
+      "true_yield_percent": 94.49,
+      "predicted_yield_percent": 78.04179321428563,
+      "absolute_error_percentage_points": 16.448206785714362
+    },
+    {
+      "test_row_index": 176,
+      "true_yield_percent": 9.77,
+      "predicted_yield_percent": 32.20743083333351,
+      "absolute_error_percentage_points": 22.43743083333351
+    },
+    {
+      "test_row_index": 177,
+      "true_yield_percent": 64.6,
+      "predicted_yield_percent": 25.98017226190476,
+      "absolute_error_percentage_points": 38.61982773809524
+    },
+    {
+      "test_row_index": 178,
+      "true_yield_percent": 79.79,
+      "predicted_yield_percent": 95.94305696428593,
+      "absolute_error_percentage_points": 16.153056964285923
+    },
+    {
+      "test_row_index": 179,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 29.604598310439528,
+      "absolute_error_percentage_points": 29.604598310439528
+    },
+    {
+      "test_row_index": 180,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 47.92909754761889,
+      "absolute_error_percentage_points": 47.92909754761889
+    },
+    {
+      "test_row_index": 181,
+      "true_yield_percent": 35.87,
+      "predicted_yield_percent": 40.86235672619023,
+      "absolute_error_percentage_points": 4.992356726190231
+    },
+    {
+      "test_row_index": 182,
+      "true_yield_percent": 52.51,
+      "predicted_yield_percent": 60.84616192857137,
+      "absolute_error_percentage_points": 8.336161928571372
+    },
+    {
+      "test_row_index": 183,
+      "true_yield_percent": 33.88,
+      "predicted_yield_percent": 66.85213057142745,
+      "absolute_error_percentage_points": 32.97213057142745
+    },
+    {
+      "test_row_index": 184,
+      "true_yield_percent": 42.5,
+      "predicted_yield_percent": 57.04739909126995,
+      "absolute_error_percentage_points": 14.547399091269952
+    },
+    {
+      "test_row_index": 185,
+      "true_yield_percent": 33.8,
+      "predicted_yield_percent": 60.81738495925974,
+      "absolute_error_percentage_points": 27.017384959259743
+    },
+    {
+      "test_row_index": 186,
+      "true_yield_percent": 83.27,
+      "predicted_yield_percent": 43.33607456746028,
+      "absolute_error_percentage_points": 39.933925432539716
+    },
+    {
+      "test_row_index": 187,
+      "true_yield_percent": 54.89,
+      "predicted_yield_percent": 36.08934357692314,
+      "absolute_error_percentage_points": 18.80065642307686
+    },
+    {
+      "test_row_index": 188,
+      "true_yield_percent": 42.09,
+      "predicted_yield_percent": 31.40564691269816,
+      "absolute_error_percentage_points": 10.684353087301844
+    },
+    {
+      "test_row_index": 189,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 34.956955643217846,
+      "absolute_error_percentage_points": 34.956955643217846
+    },
+    {
+      "test_row_index": 190,
+      "true_yield_percent": 8.14,
+      "predicted_yield_percent": 31.494995162337617,
+      "absolute_error_percentage_points": 23.354995162337616
+    },
+    {
+      "test_row_index": 191,
+      "true_yield_percent": 3.92,
+      "predicted_yield_percent": 56.81482782070707,
+      "absolute_error_percentage_points": 52.89482782070707
+    },
+    {
+      "test_row_index": 192,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 29.604598310439528,
+      "absolute_error_percentage_points": 29.604598310439528
+    },
+    {
+      "test_row_index": 193,
+      "true_yield_percent": 58.41,
+      "predicted_yield_percent": 33.75950761904734,
+      "absolute_error_percentage_points": 24.650492380952656
+    },
+    {
+      "test_row_index": 194,
+      "true_yield_percent": 49.29,
+      "predicted_yield_percent": 60.81738495925974,
+      "absolute_error_percentage_points": 11.527384959259741
+    },
+    {
+      "test_row_index": 195,
+      "true_yield_percent": 49.37,
+      "predicted_yield_percent": 53.20157828457643,
+      "absolute_error_percentage_points": 3.8315782845764303
+    },
+    {
+      "test_row_index": 196,
+      "true_yield_percent": 15.7,
+      "predicted_yield_percent": 37.04396314664494,
+      "absolute_error_percentage_points": 21.343963146644942
+    },
+    {
+      "test_row_index": 197,
+      "true_yield_percent": 69.5,
+      "predicted_yield_percent": 36.446239534271406,
+      "absolute_error_percentage_points": 33.053760465728594
+    },
+    {
+      "test_row_index": 198,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 13.661121880952301,
+      "absolute_error_percentage_points": 13.661121880952301
+    },
+    {
+      "test_row_index": 199,
+      "true_yield_percent": 37.23,
+      "predicted_yield_percent": 22.613307047618893,
+      "absolute_error_percentage_points": 14.616692952381104
+    },
+    {
+      "test_row_index": 200,
+      "true_yield_percent": 67.69,
+      "predicted_yield_percent": 55.45290830068201,
+      "absolute_error_percentage_points": 12.237091699317986
+    },
+    {
+      "test_row_index": 201,
+      "true_yield_percent": 35.51,
+      "predicted_yield_percent": 32.20743083333351,
+      "absolute_error_percentage_points": 3.302569166666487
+    },
+    {
+      "test_row_index": 202,
+      "true_yield_percent": 58.84,
+      "predicted_yield_percent": 51.34399911111068,
+      "absolute_error_percentage_points": 7.49600088888932
+    },
+    {
+      "test_row_index": 203,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 30.69131207936502,
+      "absolute_error_percentage_points": 30.69131207936502
+    },
+    {
+      "test_row_index": 204,
+      "true_yield_percent": 65.27,
+      "predicted_yield_percent": 41.60594355194798,
+      "absolute_error_percentage_points": 23.664056448052015
+    },
+    {
+      "test_row_index": 205,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 32.898704393772874,
+      "absolute_error_percentage_points": 32.898704393772874
+    },
+    {
+      "test_row_index": 206,
+      "true_yield_percent": 83.02,
+      "predicted_yield_percent": 62.99737456515743,
+      "absolute_error_percentage_points": 20.022625434842567
+    },
+    {
+      "test_row_index": 207,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 16.42494511724383,
+      "absolute_error_percentage_points": 16.42494511724383
+    },
+    {
+      "test_row_index": 208,
+      "true_yield_percent": 83.52,
+      "predicted_yield_percent": 55.668988341186356,
+      "absolute_error_percentage_points": 27.85101165881364
+    },
+    {
+      "test_row_index": 209,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 47.54341914102554,
+      "absolute_error_percentage_points": 47.54341914102554
+    },
+    {
+      "test_row_index": 210,
+      "true_yield_percent": 66.94,
+      "predicted_yield_percent": 95.94305696428593,
+      "absolute_error_percentage_points": 29.003056964285932
+    },
+    {
+      "test_row_index": 211,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 45.32700868831153,
+      "absolute_error_percentage_points": 45.32700868831153
+    },
+    {
+      "test_row_index": 212,
+      "true_yield_percent": 18.88,
+      "predicted_yield_percent": 54.07781094597062,
+      "absolute_error_percentage_points": 35.197810945970616
+    },
+    {
+      "test_row_index": 213,
+      "true_yield_percent": 7.33,
+      "predicted_yield_percent": 50.94376528571462,
+      "absolute_error_percentage_points": 43.61376528571462
+    },
+    {
+      "test_row_index": 214,
+      "true_yield_percent": 84.95,
+      "predicted_yield_percent": 48.85617683333308,
+      "absolute_error_percentage_points": 36.09382316666692
+    },
+    {
+      "test_row_index": 215,
+      "true_yield_percent": 35.89,
+      "predicted_yield_percent": 19.704557268759046,
+      "absolute_error_percentage_points": 16.185442731240954
+    },
+    {
+      "test_row_index": 216,
+      "true_yield_percent": 42.75,
+      "predicted_yield_percent": 56.01171043467634,
+      "absolute_error_percentage_points": 13.261710434676338
+    },
+    {
+      "test_row_index": 217,
+      "true_yield_percent": 21.28,
+      "predicted_yield_percent": 17.654366190476164,
+      "absolute_error_percentage_points": 3.625633809523837
+    },
+    {
+      "test_row_index": 218,
+      "true_yield_percent": 11.13,
+      "predicted_yield_percent": 35.68289988217334,
+      "absolute_error_percentage_points": 24.552899882173335
+    },
+    {
+      "test_row_index": 219,
+      "true_yield_percent": 10.78,
+      "predicted_yield_percent": 33.844553711538445,
+      "absolute_error_percentage_points": 23.064553711538444
+    },
+    {
+      "test_row_index": 220,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 28.32030815053743,
+      "absolute_error_percentage_points": 28.32030815053743
+    },
+    {
+      "test_row_index": 221,
+      "true_yield_percent": 0.0,
+      "predicted_yield_percent": 11.417593000000005,
+      "absolute_error_percentage_points": 11.417593000000005
+    },
+    {
+      "test_row_index": 222,
+      "true_yield_percent": 17.82,
+      "predicted_yield_percent": 22.1514187967033,
+      "absolute_error_percentage_points": 4.3314187967033
+    },
+    {
+      "test_row_index": 223,
+      "true_yield_percent": 2.02,
+      "predicted_yield_percent": 9.894693750000128,
+      "absolute_error_percentage_points": 7.874693750000128
+    },
+    {
+      "test_row_index": 224,
+      "true_yield_percent": 17.82,
+      "predicted_yield_percent": 42.50643118975455,
+      "absolute_error_percentage_points": 24.68643118975455
+    }
+  ],
+  "route_predictions": []
+}

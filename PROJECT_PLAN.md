@@ -8,15 +8,15 @@ Create a reproducible AI synthesis project using the six official repositories; 
 
 | # | Phase | Status | Evidence / next action |
 |---:|---|---|---|
-| 1 | Inspect project/Git/reference/environment | In progress | Root verified, six clones audited, professor ZIP inspected. Initial repo staged and `origin` configured; first commit pending a safe author identity. Read-only `git ls-remote` returned no remote branches. |
-| 2 | Choose isolated model environments | Pending | Python 3.12.10; Conda/uv/Docker commands not found; WSL executable exists. Prepare native CPU candidate for DRFP first. WSL2/Docker enable/install may require confirmation. |
+| 1 | Inspect project/Git/reference/environment | Complete | Root verified, six clones audited, professor ZIP inspected. `main`, `origin`, and initial local commit `0985cda` created; read-only `git ls-remote` returned no remote branches. |
+| 2 | Choose isolated model environments | In progress | DRFP CPU venv on Python 3.12.10 installed and locked. Python 3.7.3 x86 exists but is unsuitable for Parrot; WSL is not installed. Conda/uv/Docker not found. WSL2/Docker changes may require confirmation. |
 | 3 | Acquire necessary model assets | Pending / confirmation-gated | Existing rxn_yields checkpoint and DRFP data are local. AiZynth, ASKCOS, Parrot assets are absent. Confirm size/license before large downloads. |
-| 4 | Run each model and validate outputs | Pending | Build project-owned wrappers, then run sequentially in isolated CPU environments. No project model has yet been executed. |
+| 4 | Run each model and validate outputs | In progress | DRFP reference benchmark executed on official held-out split 0 and independently reproduced. No drug-specific model inference yet. Remaining models pending assets/environments. |
 | 5 | Compare target candidates and propose final target | Pending | Use route/model coverage and yield applicability; ask user before finalizing a drug. |
 | 6 | Collect actual results and compare models | Pending | Save raw immutable files, version/checkpoint/data hashes, normalized tables, failure records. |
-| 7 | Generate structures/route figures/tables | Pending | Use project outputs only; do not copy professor figures/results. |
+| 7 | Generate structures/route figures/tables | In progress | DRFP official held-out benchmark comparison CSV and MAE PNG generated from this project's actual run. Drug-route structures/figures wait for route outputs. |
 | 8 | Analyze limitations and additional credit work | Pending | Harness comparison, MOPAC, EPI Suite, Discovery Studio feasibility/license/access review. |
-| 9 | Finalize Skill and execution pipeline | In progress | Professor Skill/scripts copied. Add strict Solar Pro 4-only report generation and implement missing model runners/adapters. |
+| 9 | Finalize Skill and execution pipeline | In progress | Professor Skill now requires Solar Pro 4-only final prose and forbids example-output reuse. DRFP runner added; other model runners/adapters remain. |
 | 10 | Validate report-generation pipeline | Pending | Validate collect/figures/numeric checks and 20-page DOCX/PDF pipeline without drafting final prose. |
 | 11 | Final reproducibility/security review | Pending | Verify commands, versions, outputs, Git ignore, secrets, report length. Solar Pro 4 call is gated by quota and user confirmation. |
 | 12 | GitHub remote push | Pending / user confirmation | Never push until user reviews exact staged file list and security results. |

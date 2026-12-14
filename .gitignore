@@ -58,3 +58,7 @@ __pycache__/
 *.pem
 *.key
 id_rsa*
+
+# Re-assert artifact/cache exclusions after deliverable-path allow rules.
+**/__pycache__/
+*.py[cod]
