@@ -1,4 +1,4 @@
-# Continuation log ? Metoprolol final analysis preparation
+# Continuation log — Metoprolol final analysis preparation
 
 Date: 2026-12-16 (Asia/Seoul). Work root only: `<PROJECT_ROOT>`. The sibling data-mining project was not accessed. All model runs here re-used prior outputs unless stated. Solar Pro 4, paid API, registration, admin changes, and reboot were not used.
 
@@ -14,7 +14,7 @@ Date: 2026-12-16 (Asia/Seoul). Work root only: `<PROJECT_ROOT>`. The sibling dat
 - EPA page checked: the downloadable v4.11 currently has a technical-difficulties notice and EPA points users to EPI Suite Web beta 1.0.
 - Service inspected through `curl.exe -L --max-time 20 -s https://episuite.dev/api`. It returned OpenAPI metadata `1.1.0`, `x-epi-status=degraded`, request handling unhealthy, but `estimationAvailable=true`. Sanitized status saved to `results/epi_suite_metoprolol/service_info.json`. Site JavaScript inspection showed `/api/submit` uses the local/first-party official service; no unrelated host was called.
 - Actual model command: `curl.exe -L --max-time 120 --retry 2 --retry-delay 2 "https://episuite.dev/api/submit?smiles=COCCc1ccc(OCC(O)CNC(C)C)cc1&modules=physicalProperties&chemicalName=Metoprolol"`. Result HTTP 200, 3,654 bytes, ~0.76 seconds. The response includes MPBPWIN v1.44. SHA256 `7fbfb93332293430a7941ed4080895820c39aa5efaefba3f16c5a8996635adfe` (hex uppercase/lowercase equivalent). Raw file: `results/epi_suite_metoprolol/raw_response.json`; raw HTTP headers and metadata are beside it.
-- Structured selected estimates: MP 116.1546402 ?C, BP 362.4402161 ?C; vapor pressure 2.8772183e-7 mmHg at 25 ?C. The MP module also reports adapted Joback 152.5300293 ?C, Gold/Ogle 97.9669495 ?C, and mean 125.2485046 ?C. Stored together without substituting one for another. Because the selected MP estimate is above 25 ?C, the neutral molecule is model-implied likely solid at 25 ?C; this is an inference from the estimate, not a measured state. These are predictions for the neutral free-base SMILES, not measured values/salt/polymorph properties. Service degraded warning remains visible. A new offline validator cross-checks response hash and metadata; all eight checks passed.
+- Structured selected estimates: MP 116.1546402 °C, BP 362.4402161 °C; vapor pressure 2.8772183e-7 mmHg at 25 °C. The MP module also reports adapted Joback 152.5300293 °C, Gold/Ogle 97.9669495 °C, and mean 125.2485046 °C. Stored together without substituting one for another. Because the selected MP estimate is above 25 °C, the neutral molecule is model-implied likely solid at 25 °C; this is an inference from the estimate, not a measured state. These are predictions for the neutral free-base SMILES, not measured values/salt/polymorph properties. Service degraded warning remains visible. A new offline validator cross-checks response hash and metadata; all eight checks passed.
 - No API key, login, fee, or personal data was used.
 
 ## Discovery Studio check and MOPAC geometry reuse
@@ -48,3 +48,10 @@ Date: 2026-12-16 (Asia/Seoul). Work root only: `<PROJECT_ROOT>`. The sibling dat
 ## Pre-push privacy review
 
 - Review of the full `origin/main...HEAD` change set found user home paths embedded in historical Parrot/SynthEx logs, two status files, the current continuation note, and two WSL runner constants. Credential-pattern scan found no keys/tokens/private-key blocks. Replaced home paths with `<WSL_HOME>` / `<PROJECT_ROOT>` and made the two runner scripts derive the repository root from `BASH_SOURCE[0]`. No calculation outputs or model inputs changed. Re-scan and Git diff check required before push.
+
+## Conditional GitHub push and post-push audit
+
+- Security scan of `git diff --name-only origin/main...HEAD`: 166 files, 1,377,740 bytes total; largest file 236,495 bytes. No external clone/reference/environment/weight/data path matches; no credential/private-key matches; no personal path/user-name matches.
+- `git push --dry-run origin main` succeeded. Actual `git push origin main` succeeded; remote main was queried with `git ls-remote` and matched local HEAD `60c2c18085a11ca8e50e1c4128993f34306b45dd`.
+- `git diff --check origin/main...HEAD` reported whitespace/blank-EOF in preserved raw MOPAC outputs and terminal progress bars from logs. These evidence files were not rewritten to silence formatting warnings. No credential or size issue was found.
+- Updated `PROJECT_PLAN.md` and `PROGRESS.md` after push to replace prior mojibake and record the verified state. This documentation-only follow-up will be committed and receive the same scan before syncing it.

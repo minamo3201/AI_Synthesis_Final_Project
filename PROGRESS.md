@@ -2,41 +2,49 @@
 
 Updated: 2026-12-16 (Asia/Seoul)
 
-## Current status
+## 현재 상태
 
-The user confirmed Metoprolol free base (unspecified stereochemistry) as final analysis target. Work continued through report preparation; final Solar Pro 4 generation remains explicitly prohibited. No paid API, account registration, personal data, admin action, system restart, or remote push has yet occurred in this continuation.
+최종 분석 대상은 사용자가 확정한 Metoprolol free base(입력 구조에 입체화학 지정 없음)이다. 모델 증거·그림·Skill·재현 및 문서 검증 파이프라인을 준비했다. Solar Pro 4 최종 보고서는 현재 지시에 따라 호출하지 않았다.
 
-## Verified completed work
+## 완료 및 검증한 작업
 
-- Reused all existing AiZynthFinder/ASKCOS/Parrot/MOPAC results. AiZynthFinder 4.4.1: four route candidates; top path 3 steps, 4/4 leaf precursors labeled in stock, all reaction classes unrecognized. ASKCOS CPU actual two-step requests returned 10 ranked conditions each; Parrot CPU returned 15 ranked conditions each. Ranking scores are not yields.
-- US6252113B1 working example rechecked directly: first step NaOH added over 3 h while heating from about 50 to 60 ?C, one more hour stirring and vacuum distillation; intermediate yield 80% theory and 98% GC purity. Epoxide/isopropanol/isopropylamine 3?6 eq at reflux 2?5 h; Metoprolol base about 95% theory and 96% purity. These are patent experimental values.
-- EPI Suite Web beta MPBPWIN v1.44 actual HTTP 200 estimate for neutral Metoprolol: selected MP 116.1546 ?C (Joback 152.5300, Gold/Ogle 97.9669, mean 125.2485), selected BP 362.4402 ?C, selected VP at 25 ?C 2.8772e-7 mmHg. Raw JSON/hash/header/API health are in `results/epi_suite_metoprolol/`. API declared degraded request handling despite this successful estimation. Values are screening estimates, not measured salt/polymorph properties.
-- Existing MOPAC optimized 44-atom geometry was exported to `results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf` and 3D PNG. This reuses existing `.out`; no new quantum calculation. It is not Discovery Studio or substrate-accessibility evidence.
-- Discovery Studio Visualizer remains not installed/run because the official free download requires a registration form; no account or personal data was submitted.
-- Pi 0.73.1 via direct CLI and Feynman 0.5.85 were installed to ignored `.venv/harnesses`; Feynman doctor with telemetry disabled reports Pi runtime ok but zero authenticated providers/models. Pi RPC `get_commands` lists `skill:synthesis-report` from `.agents/skills`; OpenCode 1.19.6 also lists the canonical Skill. Harness skill discovery passed; LLM inference across OpenCode/Pi/Feynman was not run due no provider and no login.
-- Added `prepare_target.py`, `render_mopac_geometry.py`, `validate_report_package.py`, a clean Python lock and local harness lock. An Aspirin input-only smoke confirms a second molecule is accepted; all its model statuses remain `not_run`. This is intake validation, not model prediction.
-- Fresh `.venv/repro-pipeline` passed `pip check`, Aspirin input preparation, Metoprolol evidence rebuild (7 checks), and MOPAC coordinate export. No source model was rerun.
-- Supporting Markdown converted to DOCX, reopened, and verified with 1 table/2 embedded figures. PDF validator passed one-page fixture and rejected a 21-page fixture (20-page limit). Test PDFs and docs were stored under ignored `.venv/`. No final DOCX/PDF was generated; no final PDF renderer was found.
+- 기존 AiZynthFinder, ASKCOS, Parrot, MOPAC 결과를 재사용했다. AiZynthFinder 4.4.1은 4개 경로를 반환했고 최상위 경로는 3단계, 말단 4개가 재고 표시를 받았으나 모든 반응 클래스는 `Unrecognized`였다. 재고 표시는 가용성 보증이 아니며 route score는 수율이 아니다.
+- ASKCOS CPU 실제 추론은 두 반응에서 각각 조건 10개를 반환했다. Parrot CPU 실제 추론은 두 반응에서 각각 15개 순위 결과를 반환했다. 조건 순위 점수는 수율로 취급하지 않는다.
+- US6252113B1 작업 예를 재검증했다. 1단계는 NaOH를 약 3시간에 걸쳐 넣고 약 50–60 °C로 가열, 1시간 더 교반 후 진공 증류하며 중간체 수율 약 80%(이론량), GC 순도 98%다. 2단계는 epoxide/isopropanol/isopropylamine 3–6 당량, 환류 2–5시간, Metoprolol base 약 95%(이론량), 순도 96%다. 이는 특허의 실험 보고값이다.
+- EPI Suite web beta MPBPWIN v1.44로 중성 Metoprolol 실제 추정 요청 성공(HTTP 200). 선택 MP 116.1546 °C, Joback 152.5300 °C, Gold/Ogle 97.9669 °C, 평균 125.2485 °C, 선택 BP 362.4402 °C, 25 °C 증기압 2.8772e-7 mmHg. 서비스 상태가 degraded임을 함께 기록했다. 예측값에서 중성 분자가 25 °C에서 고체일 가능성을 추론했으며, 측정치나 염/다형체 분석으로 주장하지 않는다.
+- 기존 MOPAC 최적화 출력에서 44원자 좌표를 추출하여 SDF와 3D PNG를 만들었다. 기존 계산 재사용이며 새 MOPAC 실행이나 Discovery Studio 결과가 아니다.
+- Discovery Studio Visualizer 설치·분석은 공식 다운로드 등록 양식이 필요하여 진행하지 않았다. 등록/개인정보 입력은 하지 않았다.
+- Pi 0.73.1, Feynman 0.5.85를 프로젝트 무시 경로에 설치하고 OpenCode 1.19.6과 함께 Skill 검색을 확인했다. 인증 provider가 없어 어느 하네스에서도 LLM 기반 Skill 추론은 실행하지 않았다.
+- `prepare_target.py` 일반 입력 smoke를 Aspirin으로 수행했다. 화학식/입력 정규화만 성공했고 모델 상태는 모두 `not_run`이다.
+- 새 고정 Python 환경에서 `pip check`, Metoprolol evidence rebuild(7개 검증), MOPAC geometry export가 통과했다.
+- Markdown 지원 자료의 DOCX 변환은 1개 표와 2개 그림을 포함하며 열기 검사를 통과했다. 보고서 검증기는 1쪽 fixture를 통과시키고 21쪽 fixture를 20쪽 제한으로 거부했다. 최종 PDF renderer를 찾지 못했고 최종 보고서/PDF는 만들지 않았다.
 
-## Model target statuses
+## 모델별 Metoprolol 상태
 
-| Model | Metoprolol status | Limitation |
+| 모델 | 상태 | 한계 |
 |---|---|---|
-| AiZynthFinder | actual CPU route success | unrecognized reaction classes; stock labels are assumptions; route score is not yield |
-| SynthEx | not_run | offline demo is simulated; configured Gemini 3.1 Pro Preview has no free API tier and needs credential |
-| ASKCOS | actual CPU inference success, two reactions | raw units partly unknown; condition ranking score is not yield |
-| Parrot | actual CPU inference success, two reactions | condition ranking score is not yield |
-| Yield-BERT | target prediction not_run / inapplicable | available checkpoint is Buchwald?Hartwig HTE; separate benchmark only |
-| DRFP | target yield not_run / inapplicable | official AZ benchmark separate; fingerprint alone is not a yield |
+| AiZynthFinder | 실제 CPU 경로 예측 성공 | 반응 클래스 미인식; 재고 플래그는 가정; 점수는 수율 아님 |
+| SynthEx | 미실행 | offline demo는 모의 실행; 실제 서비스는 credential/API 필요 |
+| ASKCOS | 실제 CPU 추론 성공, 2개 반응 | 일부 원시 단위 미확인; ranking score는 수율 아님 |
+| Parrot | 실제 CPU 추론 성공, 2개 반응 | ranking score는 수율 아님 |
+| Yield-BERT | Metoprolol 예측 미실행/적용 불가 | 확보 checkpoint는 Buchwald–Hartwig HTE 범위 |
+| DRFP | Metoprolol 수율 예측 미실행/적용 불가 | AZ benchmark와 지문 표현만으로 대상 반응 수율 산출 불가 |
 
-Full versions, commits and evidence paths: `results/metoprolol/model_versions.json`, `results/metoprolol/normalized/evidence_index.json`.
+버전/커밋과 증거 경로는 `results/metoprolol/model_versions.json`, `results/metoprolol/normalized/evidence_index.json`에 기록했다.
 
-## Remaining work and gates
+## GitHub push 및 보안 검사
 
-1. Finish project docs/log update and local commit.
-2. Enumerate exact push file set, sizes, secrets/sensitive patterns and `.gitignore` behavior; test GitHub write permission without exposing credentials. Push only if checks pass, then verify remote SHA. User conditionally authorized this.
-3. Final DOCX/PDF still requires Solar Pro 4 and its explicit approval; current user instruction forbids calling it. PDF page limit validator is ready but needs a rendered PDF.
-4. If further harness inference is required, an approved model/provider and login would be needed. If Discovery Studio is required, the user must complete its official download registration flow.
-5. Final score coverage/status is recorded in `report/score_coverage_audit_2026-12-16.md`; evidence and residual blockers are in `report/additional_analyses_and_harness_review_2026-12-16.md`.
+- `origin/main...HEAD` 변경 집합 166개 파일, 총 1,377,740 bytes, 최대 236,495 bytes를 확인했다. 금지 경로/대용량 asset 패턴 일치 0, 키/토큰/개인키 패턴 0, 개인 경로/사용자명 패턴 0.
+- `.gitignore`에서 `models/`, `reference/`, `.venv/`, 자격 증명 경로 제외 동작을 기존에 확인했다. 외부 클론, 가중치, 학습 데이터가 제출 변경 집합에 포함되지 않았다.
+- `git push --dry-run origin main`이 성공한 뒤 `git push origin main`을 수행했다. 원격 `main`은 `60c2c18085a11ca8e50e1c4128993f34306b45dd`로 갱신되었고 조회한 원격 SHA가 로컬 HEAD와 일치했다.
+- `git diff --check`는 기존 원시 로그/MOPAC 출력을 포함해 공백/EOF 지적을 반환했다. 증거 파일을 변형하지 않으며 이번 변경분에서는 검사 예외/원인 기록으로 남겼다.
 
-See `PROJECT_PLAN.md` for phase status and `logs/continuation_2026-12-16b.md` for this continuation's command outcomes, failure causes, and repairs.
+## 미완료 및 다음 작업
+
+1. Push 결과 및 본 문서 갱신을 작업 로그/로컬 커밋에 반영하고, 새 커밋도 민감정보 검사 후 원격 동기화한다.
+2. 최종 한국어 DOCX/PDF 생성은 Solar Pro 4가 Skill을 읽어야 한다. 현재 호출 금지 상태로 대기한다.
+3. PDF 페이지 수 검증은 실제 renderer를 사용할 수 있을 때 최종 산출물에 수행한다.
+4. Discovery Studio는 사용자가 공식 등록 절차를 직접 진행하지 않는 한 설치·분석을 보류한다.
+5. Pi/Feynman/OpenCode에서 실제 Skill 추론을 검증하려면 승인된 provider 인증이 필요하다. 로그인이나 키 수집은 하지 않는다.
+
+세부 실행 명령, 오류, 해결 과정 및 출처는 `logs/continuation_2026-12-16b.md`와 추가 분석 문서에 기록했다.

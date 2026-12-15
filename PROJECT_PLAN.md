@@ -1,30 +1,37 @@
-# PROJECT_PLAN.md
+# 프로젝트 수행 계획
 
-## ??
+## 목표
 
-?? ?? ??? ?? ?? ?? ?? ?? blocker, ?? ??? ??/??, ?? ?? Skill, ?? ??? ?? Korean DOCX/PDF(20? ??)? ????. ?? report prose? Solar Pro 4? Skill? ?? ???? ??. Metoprolol? ??? ?? ????. ?? ?????? ????? ?? ??? ???? ???.
+Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율 적용성 분석, 제출용 Skill과 코드, 근거가 추적되는 결과물 및 Solar Pro 4가 작성할 최종 한국어 DOCX/PDF를 준비한다. 최종 보고서 문장은 Solar Pro 4를 통해서만 생성한다. 현재 사용자 지시에 따라 Solar Pro 4는 호출하지 않는다.
 
-## ?? ?? ? ??
+## 단계와 상태
 
-| # | ?? | ?? | ?? ? ?? ? |
+| # | 단계 | 상태 | 근거 및 남은 사항 |
 |---:|---|---|---|
-| 1 | ???/Git/??/?? ?? | ?? | ?? clone? professor example ??. Git main/origin/ignored paths ??. |
-| 2 | ?? ??/?? ?? | ??(?? ?? ??? ??) | Python CPU envs, WSL2 Ubuntu 24.04 + Docker 29.1.3, Pi/Feynman local npm prefix ??. SynthEx credential/API ??? offline demo?. |
-| 3 | ?? ?? ?? | ??? ?? | AiZynthFinder/ASKCOS/Parrot actual runs; DRFP/Yield-BERT official benchmark. SynthEx target inference not_run, yield models target reactions inapplicable. |
-| 4 | Metoprolol route?????? ?? | ??(?? ??) | AiZynth route limitations, ASKCOS/Parrot ranks, US6252113B1 working-example conditions/yields reconciled. |
-| 5 | ?? ?? | ?? ?? | MOPAC existing runs revalidated; EPI Suite web beta actual MPBPWIN estimate. Discovery Studio not_run due registration form. OpenCode/Pi discovery, Feynman doctor; provider-based harness comparison not_run. |
-| 6 | ??/route/?? ?? | ??(?? ???) | 2D structure, two-step route, MOPAC descriptors, existing MOPAC geometry-derived 3D PNG/SDF. DS-specific substrate accessibility not available. |
-| 7 | Skill/generalized intake/automation | ??(??) | `prepare_target.py` and canonical Skill; Aspirin input-only smoke. Metoprolol evidence builder remains molecule-specific. Refine further as needed. |
-| 8 | ??? ?? ?? | ??(????? ??) | New pinned venv: `pip check`, Aspirin input preparation, Metoprolol evidence/hash rebuild, MOPAC geometry export succeeded. No target/model reruns. |
-| 9 | DOCX/PDF/page-limit pipeline | ?? ?? | Supporting Markdown?DOCX with table/images; validator accepts 1 page and rejects 21 pages. Final PDF render still needs a renderer; final prose must be Solar Pro 4. |
-| 10 | ??/?? ???? | ??(? ?? ??) | `report/score_coverage_audit_2026-12-16.md`; score dimensions assessed without guessed marks. |
-| 11 | Git review, commit, conditional push | ?? ? | Security/diff scan and write-access check required, then authorized push/remote confirmation. |
-| 12 | Solar Pro 4 final report | ?? | User explicitly prohibits Solar Pro 4 in current task; do not call. |
+| 1 | 저장소·교수님 자료·환경 점검 | 완료 | 기존 `models/`와 `reference/` 보존, Git main/origin 확인 |
+| 2 | 모델별 실행 환경·자산 확보 | 부분 완료 | CPU 환경 일부 구축 및 기존 결과 재사용. SynthEx 서비스는 자격 증명/API 필요, 실행하지 않음 |
+| 3 | 모델 추론·유효성 점검 | 부분 완료 | AiZynthFinder, ASKCOS, Parrot 실제 CPU 결과 존재. Yield-BERT/DRFP Metoprolol 적용 불가. SynthEx 실제 추론 미실행 |
+| 4 | Metoprolol 경로·조건·문헌 수율 대조 | 완료 | US6252113B1 작업 예의 2단계 조건 및 실험 수율 확인. 모델 순위와 실험 결과 분리 |
+| 5 | 추가 분석 | 부분 완료 | 기존 MOPAC와 EPI Suite web beta 실제 계산 근거 검증. Discovery Studio 미설치(등록 절차 필요) |
+| 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림 및 MOPAC 기하 SDF/PNG 제공. Discovery Studio 접근성 분석 불가 |
+| 7 | Skill·일반화·자동화 | 부분 완료 | 일반 입력 준비 및 canonical Skill 제공. Aspirin은 입력 smoke만, 예측 미실행. evidence builder는 Metoprolol 전용 |
+| 8 | 깨끗한 환경 재현성 | 부분 완료 | 새 고정 Python 환경에서 pip check, 입력 생성, evidence 해시 검증, 구조 내보내기 통과 |
+| 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | 지원 자료 Markdown→DOCX 변환과 검증기 양성/음성 테스트 완료. PDF renderer 미확인. 최종 산출물은 Solar Pro 4 대기 |
+| 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md` |
+| 11 | 로컬 커밋 및 조건부 GitHub push | 현재 원격 동기화 완료 | `60c2c18085a11ca8e50e1c4128993f34306b45dd` 원격 main과 일치. push 후 기록 커밋은 아래 진행 로그 참고 |
+| 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
 
-## ?? ? ?? ??
+## 증거·화학 원칙
 
-- Raw output unmodified. No model inference claims for demo/not_run. Planner and condition ranks are not yields. Patent yields stay literature-reported experimental values.
-- Yield estimates are shown only if training scope fits. Candidate reactions are inapplicable to current Yield-BERT/DRFP artifacts.
-- No API credential/account, paid service, admin system change, restart/reboot, large deletion, or Solar Pro 4 call in current instruction.
-- Push only after no-secret/size/permission checks; user has authorized this conditionally.
-- Never access/modify sibling data-mining project or professor original.
+- 원본 모델 결과와 원시 출력을 보존한다. 실제 실행, 예측 실패, 자산/의존성 부재, 미실행을 구분한다.
+- planner/조건 순위 점수는 수율이 아니다. 학습 범위 밖 수율 모델 값은 유효 예측으로 제시하지 않는다.
+- 특허 수율은 문헌 실험값으로 분류하고 모델 추정값과 혼합하지 않는다.
+- Metoprolol free base, 지정되지 않은 입체화학을 현재 분석 대상으로 한다. 최종 보고서 생성 전후 수치·출처를 자동 검사한다.
+- 외부 저장소, 가상환경, 자격 증명, 가중치/학습 데이터는 Git에서 제외한다. 제출 코드, Skill, 결과, 그림, 보고서, 재현 문서는 포함한다.
+- 데이터마이닝 프로젝트 및 교수님 원본 ZIP/압축 해제본을 수정하지 않는다.
+
+## 사용자 조치가 필요한 남은 항목
+
+- Discovery Studio Visualizer 다운로드 페이지는 등록 양식을 요구한다. 개인정보/계정 절차 없이 설치를 진행하지 않았다.
+- Pi/Feynman/OpenCode의 Skill 검색은 확인했지만 실제 모델 응답은 provider 인증이 없어 미실행이다.
+- 최종 보고서는 Solar Pro 4가 Skill을 읽고 생성해야 한다. 명시적 허용 및 사용 가능 상태 이전에는 호출하지 않는다.
