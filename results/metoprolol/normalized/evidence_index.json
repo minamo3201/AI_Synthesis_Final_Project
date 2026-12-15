@@ -1,0 +1,83 @@
+{
+  "target": "Metoprolol",
+  "input": "results/metoprolol/input.json",
+  "model_versions": "results/metoprolol/model_versions.json",
+  "evidence": {
+    "aizynthfinder": {
+      "status": "success",
+      "files": [
+        "results/candidate_screening/metoprolol/aizynthfinder.json",
+        "results/candidate_screening/metoprolol/aizynthfinder_status.json"
+      ],
+      "related_evidence": []
+    },
+    "synthex": {
+      "status": "not_run",
+      "files": [],
+      "related_evidence": "logs/synthex_demo_2026-12-15.md"
+    },
+    "askcos_context_recommender": {
+      "status": "success",
+      "files": [
+        "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+        "results/model_smoke_tests/askcos/status_20261215_145218_14390.json",
+        "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+        "results/model_smoke_tests/askcos/status_20261215_145306_14911.json"
+      ],
+      "related_evidence": []
+    },
+    "parrot": {
+      "status": "success",
+      "files": [
+        "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv"
+      ],
+      "related_evidence": []
+    },
+    "yield_bert": {
+      "status": "not_run",
+      "files": [],
+      "related_evidence": [
+        "results/yieldbert_reference_dataset/heldout_metrics.json"
+      ]
+    },
+    "drfp": {
+      "status": "not_run",
+      "files": [],
+      "related_evidence": [
+        "results/drfp_reference_dataset/heldout_metrics.json"
+      ]
+    }
+  },
+  "additional_analyses": {
+    "epi_suite_mpbpwin": {
+      "status": "success_estimate_with_qualification",
+      "files": [
+        "results/epi_suite_metoprolol/raw_response.json",
+        "results/epi_suite_metoprolol/metadata.json",
+        "results/epi_suite_metoprolol/service_info.json"
+      ]
+    },
+    "mopac_pm7": {
+      "status": "success_existing_runs_hash_checked",
+      "files": [
+        "results/mopac_metoprolol/summary.json"
+      ]
+    },
+    "discovery_studio_visualizer": {
+      "status": "not_run_registration_required",
+      "files": [
+        "report/additional_analyses_and_harness_review_2026-12-16.md"
+      ]
+    }
+  },
+  "derived_figures": [
+    "results/metoprolol/figures/structure.png",
+    "results/candidate_screening/figures/metoprolol_two_step_route.png",
+    "results/candidate_screening/figures/mopac_pm7_descriptors.png",
+    "results/metoprolol/figures/metoprolol_mopac_pm7_3d.png"
+  ],
+  "patent_source": "https://patents.google.com/patent/US6252113B1/en",
+  "derived_structures": [
+    "results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf"
+  ]
+}

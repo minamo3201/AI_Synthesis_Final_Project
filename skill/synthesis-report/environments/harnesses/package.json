@@ -1,0 +1,1 @@
+{"name":"ai-synthesis-project-harness-check","private":true,"engines":{"node":">=22.22.0"},"dependencies":{"@mariozechner/pi-coding-agent":"0.73.1","@companion-ai/feynman":"0.5.85"}}

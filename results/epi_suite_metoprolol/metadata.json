@@ -1,0 +1,36 @@
+{
+  "tool": "EPI Suite Web beta / MPBPWIN",
+  "official_service": "https://episuite.dev/EpiWebSuite/",
+  "EPA_program_page": "https://www.epa.gov/tsca-screening-tools/epi-suitetm-estimation-program-interface",
+  "version_reported_in_output": "MPBPWIN v1.44",
+  "execution_status": "HTTP 200; estimate returned",
+  "command": "curl.exe -L --max-time 120 --retry 2 --retry-delay 2 \"https://episuite.dev/api/submit?smiles=COCCc1ccc(OCC(O)CNC(C)C)cc1&modules=physicalProperties&chemicalName=Metoprolol\"",
+  "input_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+  "request_scope": "public structure only; no credentials or personal data",
+  "http_status": 200,
+  "response_sha256": "7fbfb93332293430a7941ed4080895820c39aa5efaefba3f16c5a8996635adfe",
+  "response_bytes": 3654,
+  "selected_melting_point_c": 116.1546401977539,
+  "reported_adapted_joback_mp_c": 152.530029296875,
+  "reported_gold_ogle_mp_c": 97.96694946289062,
+  "reported_mean_mp_c": 125.24850463867188,
+  "selected_boiling_point_c": 362.4402160644531,
+  "selected_vapor_pressure_mmhg_at_25c": 2.8772183047113884e-07,
+  "interpretation": "Predicted neutral-molecule property estimates, not experimental measurements. Selected MP is a model-selected output; report the method-specific alternatives separately. The official API description reports degraded request handling while estimation is available, so retain this service-quality caveat. Neutral free-base SMILES does not represent a salt or solid form.",
+  "calculation_time_recorded_by_client": "2026-12-15T20:12:07Z (HTTP Date header); machine local clock 2026-12-16 Asia/Seoul",
+  "service_info_path": "results/epi_suite_metoprolol/service_info.json",
+  "service_status": "degraded",
+  "request_handling_health": {
+    "healthy": false,
+    "unexpectedFailureCount": 12,
+    "estimationAvailable": true,
+    "estimateActive": false,
+    "lastFailurePath": "/help.zip"
+  },
+  "estimation_available": true,
+  "physical_state_interpretation": {
+    "assessment": "model-implied likely solid at 25 C for the neutral free-base input because selected estimated MP is 116.1546 C",
+    "basis": "inference from MPBPWIN estimate, not a separate measured-state result",
+    "scope_caveat": "not applicable to salts, solvates, polymorphs, or a measured sample"
+  }
+}

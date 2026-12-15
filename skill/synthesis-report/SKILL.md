@@ -36,6 +36,20 @@ failures.md                실패, 미실행, 원인, 해결 시도
 
 # 실행 순서
 
+## 범용 입력 준비
+
+현재 프로젝트 최종 분석 대상은 사용자가 확인한 Metoprolol이다. 다른 물질 입력을 받을 때는 선택된 target을 임의 변경하지 말고 별도 새 작업으로 다룬다.
+
+Python 3.12 환경에 `skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt`를 설치한 후 실행한다.
+
+```powershell
+python skill/synthesis-report/scripts/prepare_target.py --name Aspirin --smiles 'CC(=O)Oc1ccccc1C(=O)O'
+```
+
+`prepare_target.py`는 RDKit으로 SMILES를 파싱하고 canonical SMILES·분자식·분자량을 저장하며 `results/<slug>/` 구조, 2D 구조 그림, 6개 모델 버전/미실행 manifest를 준비한다. 이 명령은 모델을 실행하지 않는다. manifest의 모델 상태는 실제 실행 후 근거 파일과 함께 갱신한다. 기존 폴더를 덮어쓰지 않으며 `--overwrite-input`은 input/manifest/structure만 교체하고 raw 결과에는 손대지 않는다. 출력 경로는 저장소의 `results/` 내부로 제한한다.
+
+Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`에서 원본 실행 파일 경로로 연결한다. 파일을 중복 복사하거나 원본을 편집하지 않는다. `build_metoprolol_evidence.py`는 Metoprolol evidence 전용이며 다른 물질의 분석기로 가장하지 않는다. 각 모델은 전용 runner를 해당 입력과 학습 범위에 맞게 실행한다. ASKCOS/Parrot 조건 추천은 반응 SMILES가 검토된 반응에만 적용한다.
+
 1. 입력 SMILES를 RDKit으로 파싱하고 canonical SMILES 및 입력 검증 결과를 저장한다.
 2. `models/`의 공식 저장소 URL, 브랜치, 커밋을 확인한다. 각 모델의 전용 가상환경과 버전 잠금 파일을 사용한다.
 3. 모델 실행 전 가중치·데이터의 공식 출처, 파일 크기, 해시를 확인한다. 실행 때마다 실제 명령, 날짜, 환경, 입력 파일, 출력 파일, 종료 상태를 로그에 남긴다.
@@ -77,13 +91,17 @@ failures.md                실패, 미실행, 원인, 해결 시도
 
 최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
 
+DOCX 변환은 `scripts/md_to_docx.py`로 수행한다. PDF 변환기는 별도 설치가 필요할 수 있다. 두 파일을 생성한 후 `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`를 실행한다. 이 검사는 DOCX 압축/열기, 그림과 표 포함, PDF 실제 페이지 수를 검사한다. PDF 페이지가 없거나 20쪽을 넘으면 제출 상태를 통과로 표시하지 않는다. 현재 컴퓨터에는 확인 가능한 LibreOffice/soffice PDF renderer가 없으므로 최종 PDF 변환 자체는 완료되지 않았다.
+
+EPI Suite Web beta 결과의 파일 identity/metadata만 확인할 때는 `scripts/validate_epi_result.py`를 실행한다. 이 도구는 원본 응답 해시, structured estimate, HTTP 상태 및 degraded 서비스 주의가 metadata와 일치하는지만 확인하며 MPBPWIN의 과학적 정확도를 검증하지 않는다.
+
 # 추가 분석
 
 가능한 경우 OpenCode, Pi, Feynman 등 하네스에서 같은 Skill 입력을 비교한다. MOPAC 계산, EPI Suite의 BP/MP 기반 상태 분석, Discovery Studio Visualizer의 3D 구조·반응물 접근성 분석은 설치·접근 가능성과 실제 실행 여부를 각각 확인한다. 실행하지 못한 도구는 결과를 만들지 말고 미실행 또는 접근 불가로 기록한다.
 
 # 승인 및 보안 경계
 
-관리자 권한이 필요한 시스템 변경, 재부팅, 유료 API, API 키·로그인, 대규모 파일 삭제, 최종 약물 확정, Solar Pro 4 최종 보고서 생성, 원격 GitHub push는 사용자 확인 없이 진행하지 않는다. 로컬 코드·환경·로그·검증은 계속 진행할 수 있다. 기존 데이터마이닝 프로젝트와 교수님 원본 ZIP은 수정하지 않는다.
+관리자 권한이 필요한 시스템 변경, 재부팅, 유료 API, API 키·로그인, 대규모 파일 삭제, Solar Pro 4 최종 보고서 생성, 원격 GitHub push는 사용자 확인 없이 진행하지 않는다. 사용자가 이번 작업에서 명시적으로 승인한 범위는 지시된 보안·권한 조건을 충족한 뒤 수행한다. 현재 지시에 따라 Solar Pro 4는 호출하지 않는다. 로컬 코드·환경·로그·검증은 계속 진행할 수 있다. 기존 데이터마이닝 프로젝트와 교수님 원본 ZIP은 수정하지 않는다.
 
 # 현재 실제 벤치마크 결과 (2026-12-14)
 
@@ -98,5 +116,5 @@ failures.md                실패, 미실행, 원인, 해결 시도
 - 두 Metoprolol 조건 입력은 `inputs/askcos_metoprolol_step2_fp.json`, `inputs/askcos_metoprolol_step3_fp.json`이다. 비교 표·그림·출력 해시 검증은 `scripts/build_metoprolol_evidence.py`를 사용한다. runner 실행 예: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py` (프로젝트 AiZynthFinder Windows venv에는 RDKit/Matplotlib/Pillow가 준비되어 있음).
 - ASKCOS 및 Parrot 점수는 조건 순위 지표이며 수율이 아니다. ASKCOS 응답 temperature/amount 단위는 API 원본에서 확인하지 못했으므로 unknown으로 기록하고 숫자에 단위를 추정하지 않는다.
 - US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
-- 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 후보는 확정하지 않았고 Solar Pro 4 및 paid API를 호출하지 않았다.
+- 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 대상 Metoprolol은 사용자에 의해 확정되었다. Solar Pro 4 및 paid API는 호출하지 않는다.
 - 최종 근거자료가 준비되면 Solar Pro 4가 이 Skill과 evidence를 읽고 최종 Markdown 보고서를 생성한다. 최종 문장을 사람이 직접 편집하지 않는다. Solar 생성 후 프로젝트 변환기 `skill/synthesis-report/scripts/md_to_docx.py`로 DOCX를 만들고 `validate_docx_artifact.py`로 이미지/표 존재와 파일 열림을 확인한다. Report converter 환경은 `environments/report-docx-windows.lock.txt`에 고정한다. PDF로 변환한 후 렌더된 페이지 수가 20 이하인지 별도 확인한다. 현재 converter smoke test는 supporting analysis 문서만 사용했고 최종 보고서를 생성하지 않았다.

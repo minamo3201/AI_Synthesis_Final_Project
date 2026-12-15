@@ -1,0 +1,11 @@
+{
+  "name": "Metoprolol",
+  "slug": "metoprolol",
+  "input_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+  "canonical_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+  "formula": "C15H25NO3",
+  "molecular_weight_g_mol": 267.369,
+  "stereochemistry": "unspecified unless encoded in input SMILES",
+  "validated_by": "RDKit",
+  "validated_at_utc": "2026-12-15T20:14:30.464087+00:00"
+}

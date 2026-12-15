@@ -1,0 +1,33 @@
+{
+  "info": {
+    "title": "EPI Suite CLI API",
+    "description": "HTTP API for chemical search, EPI Suite estimation, typed ECOSAR calculations, and synchronous batch estimation. The built-in server has no authentication. Query names and response paths are canonical; legacy client aliases are not accepted. Single-submit values are carried in URLs and batch values in JSON request bodies, so deployments must keep request logs private and users must not submit confidential business information.",
+    "version": "1.1.0",
+    "contact": {
+      "name": "SRC, Inc."
+    }
+  },
+  "service_status": "degraded",
+  "health": {
+    "experimentalData": {
+      "available": true,
+      "source": "embedded:/webroot/data.parquet",
+      "bytes": 1651336.0,
+      "sha256": "c3a06b0892cbfcce4afef6d983366a1d84632142ffb02166c8202cbfeffef55c",
+      "rows": 58115.0,
+      "rowGroups": 39,
+      "searchCatalogAvailable": true,
+      "searchBytes": 5737515.0,
+      "searchSha256": "c248acdfd382e4ad799e95b2476c88b663e71bf83a8c8fc1cf53e622b6f61c94",
+      "searchIndexCandidates": 115594,
+      "searchIndexBuildMillis": 3527.0
+    },
+    "requestHandling": {
+      "healthy": false,
+      "unexpectedFailureCount": 12,
+      "estimationAvailable": true,
+      "estimateActive": false,
+      "lastFailurePath": "/help.zip"
+    }
+  }
+}

@@ -74,6 +74,8 @@ __pycache__/
 .env.*
 !.env.example
 **/credentials.json
+**/auth.json
+**/models-store.json
 **/secrets.*
 **/token*.txt
 *.pem

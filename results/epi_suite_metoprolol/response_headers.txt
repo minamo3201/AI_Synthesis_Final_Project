@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Date: Tue, 15 Dec 2026 20:12:30 GMT
+Content-Type: application/json; charset=utf-8
+Content-Length: 3654
+Connection: keep-alive
+X-frame-options: SAMEORIGIN
+Referrer-policy: same-origin
+Permissions-policy: camera=(), geolocation=(), microphone=(), payment=(), usb=()
+Content-security-policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self' data:; connect-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+Cross-origin-opener-policy: same-origin
+Strict-transport-security: max-age=31536000; includeSubDomains; preload
+X-permitted-cross-domain-policies: none
+Cross-origin-resource-policy: same-origin
+X-content-type-options: nosniff
+X-xss-protection: 0
+Cache-control: no-store
