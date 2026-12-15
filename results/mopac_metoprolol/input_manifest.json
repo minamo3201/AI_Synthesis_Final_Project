@@ -1,0 +1,54 @@
+{
+  "status": "prepared_for_sequential_pm7_gas_phase_geometry_optimization",
+  "method": "PM7",
+  "device": "CPU",
+  "rdkit_seed": 20261215,
+  "interpretation_limit": "Isolated neutral-molecule optimized structures and electronic properties do not establish reaction feasibility, kinetics/barriers, solvent effects, physical state, or yield.",
+  "species": [
+    {
+      "id": "metoprolol",
+      "smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O",
+      "canonical_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "atoms_including_hydrogen": 44,
+      "formal_charge": 0,
+      "mopac_input": "results/mopac_metoprolol/metoprolol.mop",
+      "mopac_input_sha256": "a6396de58ad7392490aef2100951f5b48399532b304218af15242ef6b5d6ba82"
+    },
+    {
+      "id": "4_2_methoxyethyl_phenol",
+      "smiles": "COCCc1ccc(O)cc1",
+      "canonical_smiles": "COCCc1ccc(O)cc1",
+      "atoms_including_hydrogen": 23,
+      "formal_charge": 0,
+      "mopac_input": "results/mopac_metoprolol/4_2_methoxyethyl_phenol.mop",
+      "mopac_input_sha256": "f94a366ebbbaaa6a7330210703f64c2634063039228a4f7e4beb6868a91cd279"
+    },
+    {
+      "id": "epichlorohydrin",
+      "smiles": "ClCC1CO1",
+      "canonical_smiles": "ClCC1CO1",
+      "atoms_including_hydrogen": 10,
+      "formal_charge": 0,
+      "mopac_input": "results/mopac_metoprolol/epichlorohydrin.mop",
+      "mopac_input_sha256": "dd432a0a7ba3c855d0a01b4dcad3fc4fd3fd7938b4a4d46239c60366cd30bb64"
+    },
+    {
+      "id": "isopropylamine",
+      "smiles": "CC(C)N",
+      "canonical_smiles": "CC(C)N",
+      "atoms_including_hydrogen": 13,
+      "formal_charge": 0,
+      "mopac_input": "results/mopac_metoprolol/isopropylamine.mop",
+      "mopac_input_sha256": "91bc3adfe79487023336f59078f3f35c2c8b09cfae4ffef62c4123d4878b2d5a"
+    },
+    {
+      "id": "metoprolol_glycidyl_ether_intermediate",
+      "smiles": "COCCc1ccc(OCC2CO2)cc1",
+      "canonical_smiles": "COCCc1ccc(OCC2CO2)cc1",
+      "atoms_including_hydrogen": 31,
+      "formal_charge": 0,
+      "mopac_input": "results/mopac_metoprolol/metoprolol_glycidyl_ether_intermediate.mop",
+      "mopac_input_sha256": "1b9ceed4296b62938dd3557777e84c4e5e619ad3a6bea83c67f66432f278da2a"
+    }
+  ]
+}

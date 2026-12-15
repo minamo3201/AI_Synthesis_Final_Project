@@ -1,0 +1,65 @@
+Using Cached Shard Index for conda-forge/linux-64                                                   ✔ Done
+Using Cached Shard Index for conda-forge/noarch                                                     ✔ Done
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                     ✔ Done (0.1 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.1 sec)
+
+Transaction
+
+  Prefix: /home/<wsl-user>/envs/mopac_cpu
+
+  Updating specs:
+
+   - mopac=23.2.6
+
+
+  Package          Version  Build                 Channel          Size
+─────────────────────────────────────────────────────────────────────────
+  Install:
+─────────────────────────────────────────────────────────────────────────
+
+  + _openmp_mutex      4.5  20_gnu                conda-forge      29kB
+  + libblas         3.11.0  12_h4a7cf45_openblas  conda-forge      18kB
+  + libgcc          16.2.0  ha9f2e26_8            conda-forge       1MB
+  + libgfortran     16.2.0  h69a702a_8            conda-forge      30kB
+  + libgfortran5    16.2.0  h6b99dfc_8            conda-forge       3MB
+  + libgomp         16.2.0  he0feb66_8            conda-forge     642kB
+  + liblapack       3.11.0  12_h47877c9_openblas  conda-forge      18kB
+  + libopenblas     0.3.34  pthreads_hf13c14d_2   conda-forge       7MB
+  + mopac           23.2.6  he2a6e96_0            conda-forge       2MB
+
+  Summary:
+
+  Install: 9 packages
+
+  Total download: 13MB
+
+─────────────────────────────────────────────────────────────────────────
+
+
+warning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+
+Transaction starting
+Linking libgomp-16.2.0-he0feb66_8
+Linking _openmp_mutex-4.5-20_gnu
+Linking libgcc-16.2.0-ha9f2e26_8
+Linking libgfortran5-16.2.0-h6b99dfc_8
+Linking libgfortran-16.2.0-h69a702a_8
+Linking libopenblas-0.3.34-pthreads_hf13c14d_2
+Linking libblas-3.11.0-12_h4a7cf45_openblas
+Linking liblapack-3.11.0-12_h47877c9_openblas
+Linking mopac-23.2.6-he2a6e96_0
+
+Transaction finished
+
+
+To activate this environment, use:
+
+    micromamba activate /home/<wsl-user>/envs/mopac_cpu
+
+Or to execute a single command in this environment, use:
+
+    micromamba run -p /home/<wsl-user>/envs/mopac_cpu mycommand
+
