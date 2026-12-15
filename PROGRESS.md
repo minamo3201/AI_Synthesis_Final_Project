@@ -2,6 +2,16 @@
 
 Updated: 2026-12-15 (Asia/Seoul)
 
+## Yield applicability, scoring rubric and Docker recheck
+
+- Rechecked Docker from a separate WSL process: `docker` command absent, `systemctl is-active docker` -> `inactive`; WSL Ubuntu 24.04.5 had 7.1 GiB available RAM, 2 GiB swap unused, and Windows C: had about 96 GB free. No apt, Docker, model, or download process is running. ASKCOS remains **not run**.
+- Yield model applicability audit completed without installing packages or running candidate inference. Official DRFP AZ data has 750 rows; 706/750 meet a three-part SMARTS structural proxy for aryl halide + N-H amine -> aryl-C-N, while reviewed Lidocaine and Metoprolol reactions do not. Yield-BERT's verified checkpoint is the Dreher–Doyle Buchwald–Hartwig HTE model and none of these candidate steps is that reaction. No candidate yield is reported. See `report/yield_model_applicability_2026-12-15.md` and its JSON/method script.
+- DRFP split review documented that its 52 validation rows overlap the training rows; the project benchmark fit 577 rows with only 525 unique training rows. The separate 225-row test metric remains as previously reported; benchmark performance is not transferred to candidate reactions.
+- Metoprolol route/condition comparison is available from the actual AiZynthFinder and Parrot runs in `report/candidate_selection_proposal_2026-12-15.md`: only the two literature-supported downstream steps are considered; its proposed epichlorohydrin synthesis is excluded as unverified. This is still a shortlist proposal; no target is finalized.
+- Scoring coverage audit created at `report/score_coverage_audit_2026-12-15.md`. Current gaps: ASKCOS, real-target SynthEx/API (credential/cost gate), final target confirmation, route illustration for selected target, final Skill pipeline validation, and feasible additional analyses. Existing candidate structures and benchmark plots are present; final report is not.
+- Failed attempts in this audit: an initial PowerShell-quoted Python one-liner failed before executing analysis (`NameError` from malformed quoting); the first scope script imported missing `pandas` from the DRFP environment (`ModuleNotFoundError`). The script was simplified to Python stdlib CSV/gzip/pickle plus the already-installed RDKit environment and completed; no packages were installed. Details in `logs/yield_scope_and_score_audit_2026-12-15.md`.
+- Docker install has not been attempted because `sudo -n -v` from this tool process still requires a password. No password was requested or stored. User can run the exact Docker apt setup previously sent in the Ubuntu terminal where sudo authentication was entered.
+
 ## WSL model run update
 
 - Ubuntu 24.04.5 LTS starts under WSL2 (`6.18.58.1` kernel); system and user systemd report `running`. Approximately 6.9 GiB RAM was available before inference. Current project check: [WSL model execution log](logs/wsl_model_execution_2026-12-15.md).

@@ -1,0 +1,75 @@
+{
+  "status": "scope_audit_only_no_candidate_yield_inference",
+  "drfp": {
+    "repo": "https://github.com/reymond-group/drfp",
+    "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+    "fingerprint": "data-independent encoder; the project's RF predictor was trained only on the official AZ dataset split used in its benchmark",
+    "training_scope_file": "models/drfp/data/az/az_no_rdkit.csv",
+    "training_scope_sha256": "cb96e2434c2cf2ab90bd27723a7cf46fce95411256eed73f02a52faba443089d",
+    "training_scope_statistics": {
+      "rows": 750,
+      "yield_min": 0.0,
+      "yield_max": 102.97,
+      "yield_mean": 38.54926666666667,
+      "aryl_halide_reactant": 742,
+      "n_h_amine_reactant": 706,
+      "aryl_c_n_product": 719,
+      "all_three_structural_proxies": 706,
+      "invalid_reactant_or_product": 0
+    },
+    "benchmark_split_0": {
+      "fingerprint_data_file": "models/drfp/data/az/az-2048-3-true.pkl.gz",
+      "fingerprint_data_sha256": "478a89e504dabe78cc4bc862a1efddb38b47d9bc51fb2f0b5ad342ba02552e50",
+      "split_id": 0,
+      "train_array_rows": 525,
+      "validation_sample_rows": 52,
+      "validation_sample_overlaps_training": true,
+      "unique_train_rows": 525,
+      "test_rows": 225,
+      "fit_rows_in_project_benchmark_runner": 577
+    },
+    "reaction_family_note": "The SMARTS counts are structural proxies, not a formal reaction classifier. However, 706 of 750 source rows show the combined aryl-halide reactant + N-H amine reactant + aryl-C-N product proxy, indicating the available benchmark set is strongly dominated by aryl amination chemistry.",
+    "important_input_limit": "upstream encoder script includes reactants, solvent_smiles, and base_smiles in the encoded reaction; candidate conditions are model suggestions, not verified experimental inputs",
+    "target_yield_prediction": "not produced; this audit does not establish a validated reaction-class domain or calibration for the candidate transformations"
+  },
+  "yield_bert": {
+    "repo": "https://github.com/rxn4chemistry/rxn_yields",
+    "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+    "available_checkpoint": "Dreher and Doyle Buchwald-Hartwig HTE FullCV_01_split_2768",
+    "benchmark": "2,767 training / 1,188 held-out, MAE 4.209542 percentage points, R2 0.948237; Dreher-Doyle Buchwald-Hartwig HTE dataset",
+    "target_yield_prediction": "not produced; all three reviewed transformations are outside this checkpoint's Buchwald-Hartwig C-N cross-coupling task"
+  },
+  "candidate_transformations": [
+    {
+      "reaction_id": "lidocaine",
+      "reaction_family_review": "aliphatic SN2 amination of a chloroacetamide intermediate",
+      "reactants_parse": true,
+      "product_parse": true,
+      "reactant_aryl_halide_proxy": false,
+      "reactant_nh_amine_proxy": true,
+      "product_aryl_cn_proxy": false,
+      "yield_inference": "not_run_out_of_domain_for_available_Yield-BERT_checkpoint_and_no validated DRFP scope match"
+    },
+    {
+      "reaction_id": "metoprolol_step_2",
+      "reaction_family_review": "phenol O-alkylation with epichlorohydrin to a glycidyl ether",
+      "reactants_parse": true,
+      "product_parse": true,
+      "reactant_aryl_halide_proxy": false,
+      "reactant_nh_amine_proxy": false,
+      "product_aryl_cn_proxy": false,
+      "yield_inference": "not_run_out_of_domain_for_available_Yield-BERT_checkpoint_and_no validated DRFP scope match"
+    },
+    {
+      "reaction_id": "metoprolol_step_3",
+      "reaction_family_review": "amine opening of a glycidyl epoxide",
+      "reactants_parse": true,
+      "product_parse": true,
+      "reactant_aryl_halide_proxy": false,
+      "reactant_nh_amine_proxy": true,
+      "product_aryl_cn_proxy": false,
+      "yield_inference": "not_run_out_of_domain_for_available_Yield-BERT_checkpoint_and_no validated DRFP scope match"
+    }
+  ],
+  "interpretation": "DRFP may encode any parseable reaction, but representation flexibility is not evidence that the trained yield regressor is calibrated for these routes. Neither benchmark MAE can be transferred as target-route performance. No candidate-specific yield is reportable from current verified evidence."
+}
