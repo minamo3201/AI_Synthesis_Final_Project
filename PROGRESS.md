@@ -36,12 +36,12 @@ Updated: 2026-12-16 (Asia/Seoul)
 
 - `origin/main...HEAD` 변경 집합 166개 파일, 총 1,377,740 bytes, 최대 236,495 bytes를 확인했다. 금지 경로/대용량 asset 패턴 일치 0, 키/토큰/개인키 패턴 0, 개인 경로/사용자명 패턴 0.
 - `.gitignore`에서 `models/`, `reference/`, `.venv/`, 자격 증명 경로 제외 동작을 기존에 확인했다. 외부 클론, 가중치, 학습 데이터가 제출 변경 집합에 포함되지 않았다.
-- `git push --dry-run origin main`이 성공한 뒤 `git push origin main`을 수행했다. 원격 `main`은 `60c2c18085a11ca8e50e1c4128993f34306b45dd`로 갱신되었고 조회한 원격 SHA가 로컬 HEAD와 일치했다.
+- `git push --dry-run origin main` 및 실제 push가 두 차례 성공했다. 첫 push 후 기록 갱신 커밋 `981807d5d3faa847cc28c28cebe32f5a9884adf5`도 push되었으며, 원격 `main` SHA와 로컬 HEAD가 일치함을 확인했다. 이후 현황 문서의 최종 완료 상태 갱신은 커밋 후 동기화한다.
 - `git diff --check`는 기존 원시 로그/MOPAC 출력을 포함해 공백/EOF 지적을 반환했다. 증거 파일을 변형하지 않으며 이번 변경분에서는 검사 예외/원인 기록으로 남겼다.
 
 ## 미완료 및 다음 작업
 
-1. Push 결과 및 본 문서 갱신을 작업 로그/로컬 커밋에 반영하고, 새 커밋도 민감정보 검사 후 원격 동기화한다.
+1. 현황 문서의 마지막 완료 표시를 커밋하고 민감정보 검사 후 원격 동기화한다.
 2. 최종 한국어 DOCX/PDF 생성은 Solar Pro 4가 Skill을 읽어야 한다. 현재 호출 금지 상태로 대기한다.
 3. PDF 페이지 수 검증은 실제 renderer를 사용할 수 있을 때 최종 산출물에 수행한다.
 4. Discovery Studio는 사용자가 공식 등록 절차를 직접 진행하지 않는 한 설치·분석을 보류한다.
