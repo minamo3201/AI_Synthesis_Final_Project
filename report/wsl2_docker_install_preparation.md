@@ -1,13 +1,13 @@
 # WSL2 Ubuntu / Docker Desktop installation preparation
 
-Updated: 2026-12-14 (Asia/Seoul)
+Updated: 2026-12-15 (Asia/Seoul)
 
 ## Current machine checks
 
 - `wsl --status` and `wsl --list --verbose` report that WSL is not installed.
-- Windows registry reports ProductName `Windows 10 Home`, DisplayVersion 2009, build 26300. The user environment identifies Windows 11; confirm the actual edition/build with `winver` and Settings before installation.
-- CPU: Intel Core i5-1334U (13th generation); RAM: 15.69 GiB. Docker's published WSL requirements include 8 GB RAM. C: free space was about 114.5 GiB when these installers were prepared.
-- WMI `Win32_Processor` returned `VirtualizationFirmwareEnabled=False` and `SecondLevelAddressTranslationExtensions=False`. Verify firmware virtualization status in BIOS/UEFI; current WMI values do not confirm WSL2 readiness.
+- User environment identifies Windows 11, build 26300; an earlier registry query returned the stale-looking ProductName `Windows 10 Home` / DisplayVersion 2009. Treat the edition as unresolved until confirmed in Settings or `winver`. Docker's current published Windows WSL-backend requirements list Windows 11 Enterprise, Pro, or Education 23H2 build 22631+, and do not list Home. If this machine is Home, official Docker Desktop support is not established by that requirements page.
+- CPU: Intel Core i5-1334U (13th generation); RAM: 15.69 GiB. Docker's published WSL requirements include 8 GB RAM. Latest observed C: free space was about 106 GiB.
+- WMI `Win32_Processor` returned `VirtualizationFirmwareEnabled=False` and `SecondLevelAddressTranslationExtensions=False`, while `Win32_ComputerSystem.HypervisorPresent=True` and systeminfo reported VBS/hypervisor active. These signals conflict; firmware capability/readiness remains unconfirmed. Do not change BIOS/UEFI settings based only on the WMI flags.
 - `Get-WindowsOptionalFeature -Online` for WSL and VirtualMachinePlatform failed with `The requested operation requires elevation`. No elevated query or system change was performed.
 - BIOS/UEFI VT-x change and restart confirmation remain pending. WSL feature activation, Ubuntu registration, and restart have not been performed.
 
@@ -25,15 +25,15 @@ The Docker installer HEAD request returned HTTP 200 and Last-Modified `Thu, 10 D
 ## Remaining setup sequence
 
 1. Confirm and, if needed, enable Intel Virtualization Technology (VT-x) in BIOS/UEFI. Do not save the firmware setting or restart until the user confirms that system change and any required restart.
-2. In administrator PowerShell, install WSL and Ubuntu using the current Microsoft instructions, such as `wsl --install -d Ubuntu`. Microsoft says this enables required Windows features and may require a restart. Get a separate user confirmation before restarting.
+2. After user confirmation, first run this read-only query in elevated PowerShell: `Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux,VirtualMachinePlatform | Select-Object FeatureName,State`. Then, with confirmation for system installation, run `wsl --install -d Ubuntu-24.04`. Microsoft says `wsl --install` enables required Windows features and requires a restart; stop and ask before restarting.
 3. After restart, verify `wsl --version` and `wsl --list --verbose`, then complete Ubuntu's first-run account setup. Never record the Linux password.
-4. Once WSL2 is available, install Docker Desktop in per-user mode and select its WSL2 backend. Review Docker terms before accepting them.
+4. Once WSL2 is available, confirm Windows edition against Docker's current support matrix. If supported, Docker documents per-user WSL2 installation; installer command syntax can be checked from the prepared installer's current help before running. Review Docker terms before accepting them. Docker's current page says WSL 2.1.5+, 64-bit SLAT, 8 GB RAM and firmware virtualization are required; it lists Windows 11 Enterprise/Pro/Education, not Home.
 5. Build the ASKCOS CPU service image from its official repository and run its official weight downloader. Check storage and file hashes first.
 
-Official references: [Docker Desktop install for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) and [Microsoft WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install). Docker currently lists WSL 2.1.5+, SLAT, at least 8 GB RAM and hardware virtualization among the WSL backend requirements. Microsoft documents Windows 10 build 19041+ or Windows 11, administrator access for WSL installation, Ubuntu registration, and possible restart.
+Official references: [Docker Desktop install for Windows](https://docs.docker.com/desktop/setup/install/windows-install/) and [Microsoft WSL installation guide](https://learn.microsoft.com/en-us/windows/wsl/install). Microsoft documents Windows 10 build 19041+ or Windows 11, administrator access for WSL installation, Ubuntu registration, and possible restart. New distributions installed using `wsl --install` default to WSL2.
 
 ## Model-specific implications
 
-- ASKCOS context_recommender README offers a local Docker image build and CPU service. Its official downloader fetches `v1.tar.gz` and `v2.tar.gz` from Dropbox; exact sizes remain to be checked. Native Windows is not its documented execution path.
+- ASKCOS context_recommender README offers a local Docker image build and CPU service. Its official v1/v2 archives are already downloaded, SHA-256-verified, tar-checked and extracted under ignored model resources (v1 8 files / 155,027,017 bytes; v2 27 files / 3,128,613,535 bytes). Native Windows is not its documented execution path.
 - Parrot's `envs_cpu.yaml` pins Linux x86-64, Python 3.7.15 and CPU PyTorch 1.13.1, with old dependencies. Do not use the CUDA `envs.yaml` on this host. The five official model/data archives are already downloaded, CRC-verified and extracted in the ignored Parrot clone. Once WSL is approved, prepare a separate Linux CPU environment and run its documented inference command.
 - WSL cannot be used until the firmware/Windows virtualization prerequisites are verified and required system setup is approved. Continue Windows CPU model work in the meantime.
