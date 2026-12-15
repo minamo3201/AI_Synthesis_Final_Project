@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT="/mnt/c/Users/minal/AI_Synthesis_Final_Project"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 REPO="$ROOT/models/synthex-run"
 LOG="$ROOT/logs/synthex_wsl_demo_2026-12-15.log"
 UV="$HOME/.local/bin/uv"

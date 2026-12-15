@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
-ROOT="/mnt/c/Users/minal/AI_Synthesis_Final_Project"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 LOG="$ROOT/logs/parrot_wsl_environment_2026-12-15.log"
 MICROMAMBA="$HOME/.local/bin/micromamba"
 MAMBA_ROOT="$HOME/.local/share/mamba"

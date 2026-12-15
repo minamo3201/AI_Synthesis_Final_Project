@@ -4,15 +4,15 @@ Date: 2026-12-15 (Asia/Seoul)
 
 ## Ubuntu and resources
 
-- `wsl -l -v`: `Ubuntu-24.04`, WSL version 2. `wsl -d Ubuntu-24.04` starts a normal user `minal` session.
+- `wsl -l -v`: `Ubuntu-24.04`, WSL version 2. `wsl -d Ubuntu-24.04` starts a normal user `<WSL_USER>` session.
 - `/etc/os-release`: Ubuntu 24.04.5 LTS (`noble`); kernel `6.18.58.1-microsoft-standard-WSL2`; `systemctl is-system-running` -> `running`; `systemctl --user is-system-running` -> `running`.
 - At start: 7.0 GiB MemAvailable, 100 GB Windows C: free. During Parrot environment installation the lowest observed MemAvailable was 6.6 GiB; no memory pressure or swap use was observed. After setup C: had about 96 GB free.
 - `sudo -n -v` -> exit 1, `sudo: a password is required`. No password was requested in a tool, captured, or written. Docker Engine install is paused pending the user's direct password entry.
-- No Docker binaries/helpers (`dockerd`, `docker`, `rootlesskit`, `newuidmap`, `newgidmap`, `slirp4netns`, `iptables`) are installed. `unshare -Ur true` and the user systemd manager work; `/etc/subuid` and `/etc/subgid` both contain `minal:100000:65536`. The Docker rootless prerequisites are still absent, so this does not remove the need for sudo to install them. Rootful Docker Engine remains the simpler ASKCOS route after sudo is available.
+- No Docker binaries/helpers (`dockerd`, `docker`, `rootlesskit`, `newuidmap`, `newgidmap`, `slirp4netns`, `iptables`) are installed. `unshare -Ur true` and the user systemd manager work; `/etc/subuid` and `/etc/subgid` both contain `<WSL_USER>:100000:65536`. The Docker rootless prerequisites are still absent, so this does not remove the need for sudo to install them. Rootful Docker Engine remains the simpler ASKCOS route after sudo is available.
 
 ## Parrot Linux environment
 
-- Used official micromamba 2.10.0 (`https://micro.mamba.pm/api/micromamba/linux-64/latest`) in the user's home, not system Python. Created `/home/minal/envs/parrot_cpu` from the project-owned copy of Parrot's official CPU environment YAML. Python 3.7.15, PyTorch 1.13.1 CPU, RDKit 2020.09.1, Transformers 4.18.0; `torch.cuda.is_available()` -> `False`.
+- Used official micromamba 2.10.0 (`https://micro.mamba.pm/api/micromamba/linux-64/latest`) in the user's home, not system Python. Created `<WSL_HOME>/envs/parrot_cpu` from the project-owned copy of Parrot's official CPU environment YAML. Python 3.7.15, PyTorch 1.13.1 CPU, RDKit 2020.09.1, Transformers 4.18.0; `torch.cuda.is_available()` -> `False`.
 - Resolver transaction: 89 conda packages / 438 MB, plus upstream-pinned pip dependencies. The existing Parrot checkpoint/dataset under `models/Parrot/` were reused; no model archive was downloaded again.
 - Install attempts: initial wrapper command had a shell-quoting syntax error before execution. First micromamba archive extraction failed because Ubuntu's base install lacks the `bzip2` executable. A second attempt extracted with Python's standard-library `tarfile`, then micromamba refused its non-empty default root without explicit `MAMBA_ROOT_PREFIX`; the script was corrected to export the explicit root. Successful third attempt used the retained local archive, completed the environment, and passed the import/device checks. Complete command output is in `logs/parrot_wsl_environment_2026-12-15.log`.
 - Runner: `skill/synthesis-report/scripts/run_parrot_cpu.py`; `--gpu -1 --num_workers 1 --inference_batch_size 1`; outer 1,900-second timeout, runner 1,800-second timeout, 4 GiB preflight/2 GiB abort threshold.
@@ -22,7 +22,7 @@ Date: 2026-12-15 (Asia/Seoul)
 
 ## SynthEx Linux checkpoint verification
 
-- The prior Windows offline demo failed at `strategies.json` digest verification. This Linux run used the same official `submission` source commit `e4ff392ef0e9bdd58799922444901d6e76e5e6fd`, isolated Python 3.11.16 and the lock-pinned uv 0.12.9. uv environment: `/home/minal/envs/synthex`; Python runtime and package cache stay in the WSL home.
+- The prior Windows offline demo failed at `strategies.json` digest verification. This Linux run used the same official `submission` source commit `e4ff392ef0e9bdd58799922444901d6e76e5e6fd`, isolated Python 3.11.16 and the lock-pinned uv 0.12.9. uv environment: `<WSL_HOME>/envs/synthex`; Python runtime and package cache stay in the WSL home.
 - `uv sync --frozen --python 3.11` installed the 10 locked core packages (including RDKit 2023.9.6); no Gemini/API credentials or external service were used.
 - The official simulated offline demo passed in 32 seconds; all 5 checkpoints validated: `SynthEx offline demo: PASS`, and `synthex validate-run` returned `valid run-manifest-1.0: complete, 5 checkpoint(s)`. Artifacts are in `results/model_smoke_tests/synthex_wsl_demo_2026-12-15/`.
 - This demonstrates that checkpoint creation/readback works on this Linux/DrvFs path. It makes the prior Windows newline-conversion diagnosis plausible, but does not isolate which Windows-specific factor caused that earlier digest mismatch. No SynthEx real-target or live Gemini prediction was performed. Live planning remains gated on a user key and may incur cost.

@@ -4,7 +4,36 @@ kernel=Linux DESKTOP-EIC3Q4G 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DY
 memory=7323380 kB
 disk=/dev/sdd       1007G  1.4G  955G   1% /
 C:\             217G  117G  100G  54% /mnt/c
-#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       #=#=-#  #                                                                      -#O#- #   #                                                                    -=#=#   #   #                                                                  -=O#-#   #   #                                                                 -=O=#  #   #   #                                                               ###                                                                        4.8%######                                                                     8.6%########                                                                  11.3%##########                                                                15.1%##############                                                            19.6%##################                                                        25.2%#####################                                                     30.5%#########################                                                 35.5%#############################                                             41.5%#################################                                         46.9%#####################################                                     52.7%##########################################                                59.2%###############################################                           66.4%#####################################################                     74.4%##########################################################                81.6%##############################################################            87.4%################################################################          89.7%##################################################################        92.3%####################################################################      94.6%######################################################################    97.5%######################################################################## 100.0%
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+#=#=-#  #                                                                      
+-#O#- #   #                                                                    
+-=#=#   #   #                                                                  
+-=O#-#   #   #                                                                 
+-=O=#  #   #   #                                                               
+
+###                                                                        4.8%
+######                                                                     8.6%
+########                                                                  11.3%
+##########                                                                15.1%
+##############                                                            19.6%
+##################                                                        25.2%
+#####################                                                     30.5%
+#########################                                                 35.5%
+#############################                                             41.5%
+#################################                                         46.9%
+#####################################                                     52.7%
+##########################################                                59.2%
+###############################################                           66.4%
+#####################################################                     74.4%
+##########################################################                81.6%
+##############################################################            87.4%
+################################################################          89.7%
+##################################################################        92.3%
+####################################################################      94.6%
+######################################################################    97.5%
+######################################################################## 100.0%
 tar (child): bzip2: Cannot exec: No such file or directory
 tar (child): Error is not recoverable: exiting now
 tar: Child returned status 2
@@ -15,9 +44,39 @@ kernel=Linux DESKTOP-EIC3Q4G 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DY
 memory=7295424 kB
 disk=/dev/sdd       1007G  1.4G  955G   1% /
 C:\             217G  117G  100G  54% /mnt/c
-#=#=#                                                                          ##O#-#                                                                         ##O=#  #                                                                       #=#=-#  #                                                                      -#O#- #   #                                                                    -=#=#   #   #                                                                  -=O#-#   #   #                                                                                                                                            0.1%###                                                                        5.0%#######                                                                   10.6%##########                                                                15.1%############                                                              16.7%###############                                                           21.7%##################                                                        25.5%#####################                                                     30.0%###########################                                               37.6%###############################                                           43.7%####################################                                      50.8%########################################                                  56.0%############################################                              62.2%###############################################                           66.0%###################################################                       72.1%#######################################################                   77.2%##########################################################                80.6%############################################################              84.2%##############################################################            86.9%#################################################################         90.5%###################################################################       94.3%#####################################################################     96.7%######################################################################## 100.0%
-critical: Could not use default root_prefix "/home/minal/.local/share/mamba": Directory exists, is not empty and not a conda prefix. Please set explicitly `MAMBA_ROOT_PREFIX` to "/home/minal/.local/share/mamba" to skip this error.
-/mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/scripts/setup_parrot_wsl_cpu.sh: line 42:   401 Aborted                 (core dumped) "$MICROMAMBA" --version
+#=#=#                                                                          
+##O#-#                                                                         
+##O=#  #                                                                       
+#=#=-#  #                                                                      
+-#O#- #   #                                                                    
+-=#=#   #   #                                                                  
+-=O#-#   #   #                                                                 
+
+                                                                           0.1%
+###                                                                        5.0%
+#######                                                                   10.6%
+##########                                                                15.1%
+############                                                              16.7%
+###############                                                           21.7%
+##################                                                        25.5%
+#####################                                                     30.0%
+###########################                                               37.6%
+###############################                                           43.7%
+####################################                                      50.8%
+########################################                                  56.0%
+############################################                              62.2%
+###############################################                           66.0%
+###################################################                       72.1%
+#######################################################                   77.2%
+##########################################################                80.6%
+############################################################              84.2%
+##############################################################            86.9%
+#################################################################         90.5%
+###################################################################       94.3%
+#####################################################################     96.7%
+######################################################################## 100.0%
+critical: Could not use default root_prefix "<WSL_HOME>/.local/share/mamba": Directory exists, is not empty and not a conda prefix. Please set explicitly `MAMBA_ROOT_PREFIX` to "<WSL_HOME>/.local/share/mamba" to skip this error.
+<PROJECT_ROOT>/skill/synthesis-report/scripts/setup_parrot_wsl_cpu.sh: line 42:   401 Aborted                 (core dumped) "$MICROMAMBA" --version
 start=2026-12-15T15:38:19+09:00
 os=Ubuntu 24.04.5 LTS
 kernel=Linux DESKTOP-EIC3Q4G 6.18.58.1-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Tue Oct 27 00:24:11 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
@@ -61,7 +120,7 @@ Resolving Environment                                                           
 
 Transaction
 
-  Prefix: /home/minal/envs/parrot_cpu
+  Prefix: <WSL_HOME>/envs/parrot_cpu
 
   Updating specs:
 
@@ -358,11 +417,11 @@ Transaction finished
 
 To activate this environment, use:
 
-    micromamba activate /home/minal/envs/parrot_cpu
+    micromamba activate <WSL_HOME>/envs/parrot_cpu
 
 Or to execute a single command in this environment, use:
 
-    micromamba run -p /home/minal/envs/parrot_cpu mycommand
+    micromamba run -p <WSL_HOME>/envs/parrot_cpu mycommand
 
 warning  libmamba You are using 'pip' as an additional package manager.
     Be aware that packages installed with 'pip' are managed independently from 'conda-forge' channel.
@@ -541,7 +600,7 @@ Collecting pandarallel==1.6.3
   Downloading pandarallel-1.6.3.tar.gz (12 kB)
   Preparing metadata (setup.py): started
   Preparing metadata (setup.py): finished with status 'done'
-Requirement already satisfied: pandas==1.3.5 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from -r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 67)) (1.3.5)
+Requirement already satisfied: pandas==1.3.5 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from -r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 67)) (1.3.5)
 Collecting parso==0.8.3
   Downloading parso-0.8.3-py2.py3-none-any.whl (100 kB)
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.8/100.8 kB 3.6 MB/s eta 0:00:00
@@ -740,58 +799,58 @@ Collecting zc-lockfile==2.0
   Downloading zc.lockfile-2.0-py2.py3-none-any.whl (9.7 kB)
 Collecting zipp==3.11.0
   Downloading zipp-3.11.0-py3-none-any.whl (6.6 kB)
-Requirement already satisfied: charset-normalizer<3.0,>=2.0 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from aiohttp==3.8.3->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 2)) (2.0.4)
-Requirement already satisfied: typing-extensions>=3.7.4 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from aiohttp==3.8.3->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 2)) (4.4.0)
-Requirement already satisfied: numpy in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from altair==4.2.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 4)) (1.21.5)
-Requirement already satisfied: requests in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from bertviz==1.4.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (2.28.1)
-Requirement already satisfied: torch>=1.0 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from bertviz==1.4.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (1.13.1)
-Requirement already satisfied: python-dateutil<3.0.0,>=2.1 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from botocore==1.29.37->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 15)) (2.8.2)
-Requirement already satisfied: urllib3<1.27,>=1.25.4 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from botocore==1.29.37->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 15)) (1.26.13)
-Requirement already satisfied: six>=1.11.0 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from cheroot==9.0.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 17)) (1.16.0)
-Requirement already satisfied: packaging in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from datasets==2.8.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 23)) (22.0)
+Requirement already satisfied: charset-normalizer<3.0,>=2.0 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from aiohttp==3.8.3->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 2)) (2.0.4)
+Requirement already satisfied: typing-extensions>=3.7.4 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from aiohttp==3.8.3->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 2)) (4.4.0)
+Requirement already satisfied: numpy in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from altair==4.2.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 4)) (1.21.5)
+Requirement already satisfied: requests in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from bertviz==1.4.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (2.28.1)
+Requirement already satisfied: torch>=1.0 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from bertviz==1.4.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (1.13.1)
+Requirement already satisfied: python-dateutil<3.0.0,>=2.1 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from botocore==1.29.37->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 15)) (2.8.2)
+Requirement already satisfied: urllib3<1.27,>=1.25.4 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from botocore==1.29.37->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 15)) (1.26.13)
+Requirement already satisfied: six>=1.11.0 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from cheroot==9.0.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 17)) (1.16.0)
+Requirement already satisfied: packaging in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from datasets==2.8.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 23)) (22.0)
 Collecting fsspec[http]>=2021.11.1
   Downloading fsspec-2023.1.0-py3-none-any.whl (143 kB)
      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 143.0/143.0 kB 8.1 MB/s eta 0:00:00
-Requirement already satisfied: setuptools>=18.5 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from ipython==7.34.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 45)) (65.5.0)
-Requirement already satisfied: pytz>=2017.3 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from pandas==1.3.5->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 67)) (2022.7)
-Requirement already satisfied: certifi in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from sentry-sdk==1.12.1->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 103)) (2022.12.7)
-Requirement already satisfied: pillow>=6.2.0 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from streamlit==1.16.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 110)) (9.3.0)
-Requirement already satisfied: wheel>=0.26 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from tensorboard==2.11.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 112)) (0.37.1)
-Requirement already satisfied: idna>=2.0 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from yarl==1.8.2->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 135)) (3.4)
-Requirement already satisfied: PySocks!=1.5.7,>=1.5.6 in /home/minal/envs/parrot_cpu/lib/python3.7/site-packages (from requests->bertviz==1.4.0->-r /mnt/c/Users/minal/AI_Synthesis_Final_Project/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (1.7.1)
+Requirement already satisfied: setuptools>=18.5 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from ipython==7.34.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 45)) (65.5.0)
+Requirement already satisfied: pytz>=2017.3 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from pandas==1.3.5->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 67)) (2022.7)
+Requirement already satisfied: certifi in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from sentry-sdk==1.12.1->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 103)) (2022.12.7)
+Requirement already satisfied: pillow>=6.2.0 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from streamlit==1.16.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 110)) (9.3.0)
+Requirement already satisfied: wheel>=0.26 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from tensorboard==2.11.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 112)) (0.37.1)
+Requirement already satisfied: idna>=2.0 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from yarl==1.8.2->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 135)) (3.4)
+Requirement already satisfied: PySocks!=1.5.7,>=1.5.6 in <WSL_HOME>/envs/parrot_cpu/lib/python3.7/site-packages (from requests->bertviz==1.4.0->-r <PROJECT_ROOT>/skill/synthesis-report/environments/mambafeznkela9so (line 12)) (1.7.1)
 Building wheels for collected packages: flask-bootstrap, pandarallel, pathtools, promise, sacremoses, seqeval, validators, visitor
   Building wheel for flask-bootstrap (setup.py): started
   Building wheel for flask-bootstrap (setup.py): finished with status 'done'
   Created wheel for flask-bootstrap: filename=Flask_Bootstrap-3.3.7.1-py3-none-any.whl size=460123 sha256=f25e52b2f25f45f426799ab4a300b7f4aa868d8326eea3e37636815a82c537ea
-  Stored in directory: /home/minal/.cache/pip/wheels/79/80/96/748340f51b058ac07d16e4b0c52fb7b15038b7d1a1ab3fa37f
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/79/80/96/748340f51b058ac07d16e4b0c52fb7b15038b7d1a1ab3fa37f
   Building wheel for pandarallel (setup.py): started
   Building wheel for pandarallel (setup.py): finished with status 'done'
   Created wheel for pandarallel: filename=pandarallel-1.6.3-py3-none-any.whl size=16448 sha256=78fcabec9ed896951040118411d126b02df84f85c38ae03deb5e91da56d0643a
-  Stored in directory: /home/minal/.cache/pip/wheels/2f/0c/b6/43bd63ffb1b3a024d96d7f390d7c2dfff9cda5535aea21c2a9
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/2f/0c/b6/43bd63ffb1b3a024d96d7f390d7c2dfff9cda5535aea21c2a9
   Building wheel for pathtools (setup.py): started
   Building wheel for pathtools (setup.py): finished with status 'done'
   Created wheel for pathtools: filename=pathtools-0.1.2-py3-none-any.whl size=8792 sha256=d7c9b6be76b2e6a92850fbad142f91d873f2128658b09ac99d7109732acf2888
-  Stored in directory: /home/minal/.cache/pip/wheels/7b/d8/86/08d5794e37091c7a918e0bb3322b7b43af55bda3b665b81e05
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/7b/d8/86/08d5794e37091c7a918e0bb3322b7b43af55bda3b665b81e05
   Building wheel for promise (setup.py): started
   Building wheel for promise (setup.py): finished with status 'done'
   Created wheel for promise: filename=promise-2.3-py3-none-any.whl size=21486 sha256=ede33ad12e4c59324ffcf6b1006dcf378f1261550ea7215f8cec150b5a1239fe
-  Stored in directory: /home/minal/.cache/pip/wheels/9d/ad/15/e6d5c43a0f01b88ee5883bd249a18e09d72821e43b1c3e8187
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/9d/ad/15/e6d5c43a0f01b88ee5883bd249a18e09d72821e43b1c3e8187
   Building wheel for sacremoses (setup.py): started
   Building wheel for sacremoses (setup.py): finished with status 'done'
   Created wheel for sacremoses: filename=sacremoses-0.0.53-py3-none-any.whl size=895241 sha256=06c792d9b41cd9cc12649a9b951db8ab2f416140a51fe166e99af0e851c91d24
-  Stored in directory: /home/minal/.cache/pip/wheels/5b/e0/77/05245143a5b31f65af6a21f7afd3219e9fa4896f918af45677
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/5b/e0/77/05245143a5b31f65af6a21f7afd3219e9fa4896f918af45677
   Building wheel for seqeval (setup.py): started
   Building wheel for seqeval (setup.py): finished with status 'done'
   Created wheel for seqeval: filename=seqeval-1.2.2-py3-none-any.whl size=16165 sha256=de41d9b3b44bdad23e43da9bf2874bffe5d7a61171143e0210320e110f5de484
-  Stored in directory: /home/minal/.cache/pip/wheels/b2/a1/b7/0d3b008d0c77cd57332d724b92cf7650b4185b493dc785f00a
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/b2/a1/b7/0d3b008d0c77cd57332d724b92cf7650b4185b493dc785f00a
   Building wheel for validators (setup.py): started
   Building wheel for validators (setup.py): finished with status 'done'
   Created wheel for validators: filename=validators-0.20.0-py3-none-any.whl size=19579 sha256=23318db94b60a92058a37bb5eafd48b3edab5b2553dadc6ac946188f3237c3a0
-  Stored in directory: /home/minal/.cache/pip/wheels/3d/7c/f1/f87f51d07a2513aa0fb128d5eb504da1fcef9c87475d9eef64
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/3d/7c/f1/f87f51d07a2513aa0fb128d5eb504da1fcef9c87475d9eef64
   Building wheel for visitor (setup.py): started
   Building wheel for visitor (setup.py): finished with status 'done'
   Created wheel for visitor: filename=visitor-0.1.3-py3-none-any.whl size=3928 sha256=0df097ead33d2b3ec2b3101e8e85db61f5d661a900283d5b2b9f067ee80079b5
-  Stored in directory: /home/minal/.cache/pip/wheels/61/07/02/c7b1c78ef18469de897f3ba6cec9edcf9813ef19b5db2b8265
+  Stored in directory: <WSL_HOME>/.cache/pip/wheels/61/07/02/c7b1c78ef18469de897f3ba6cec9edcf9813ef19b5db2b8265
 Successfully built flask-bootstrap pandarallel pathtools promise sacremoses seqeval validators visitor
 Installing collected packages: wcwidth, visitor, tokenizers, tensorboard-plugin-wit, sentencepiece, pyasn1, ptyprocess, pickleshare, pathtools, commonmark, colour, backcall, zipp, zc-lockfile, xxhash, watchdog, ujson, tzdata, traitlets, tqdm, tornado, toolz, toml, threadpoolctl, tensorboard-data-server, soupsieve, smmap, shortuuid, setproctitle, sentry-sdk, semver, scipy, rsa, regex, pyyaml, pyrsistent, pyparsing, pympler, pygments, pydantic, pyasn1-modules, pyarrow, psutil, protobuf, prompt-toolkit, promise, pkgutil-resolve-name, pexpect, parso, oauthlib, multidict, more-itertools, markupsafe, kiwisolver, joblib, jmespath, jaraco-context, itsdangerous, grpcio, fsspec, frozenlist, filelock, entrypoints, dominate, docker-pycreds, dill, decorator, cycler, cachetools, blinker, backports-zoneinfo, autocommand, attrs, asynctest, async-timeout, absl-py, yarl, wtforms, werkzeug, validators, tensorboardx, scikit-learn, rich, responses, requests-oauthlib, pytz-deprecation-shim, multiprocess, matplotlib-inline, matplotlib, jinja2, jedi, jaraco-functools, jaraco-classes, inflect, importlib-resources, importlib-metadata, google-auth, gitdb, botocore, beautifulsoup4, aiosignal, tzlocal, tempora, seqeval, seaborn, s3transfer, pydeck, pandarallel, markdown, jsonschema, jaraco-text, ipython, huggingface-hub, google-auth-oauthlib, gitpython, gdown, click, cheroot, aiohttp, wandb, tensorboard, sacremoses, portend, jaraco-collections, flask, boto3, altair, transformers, streamlit, flask-bootstrap, datasets, cherrypy, simpletransformers, faerun, bertviz, rxnfp
 Successfully installed absl-py-1.3.0 aiohttp-3.8.3 aiosignal-1.3.1 altair-4.2.0 async-timeout-4.0.2 asynctest-0.13.0 attrs-22.2.0 autocommand-2.2.2 backcall-0.2.0 backports-zoneinfo-0.2.1 beautifulsoup4-4.11.1 bertviz-1.4.0 blinker-1.5 boto3-1.26.37 botocore-1.29.37 cachetools-5.2.0 cheroot-9.0.0 cherrypy-18.8.0 click-8.1.3 colour-0.1.5 commonmark-0.9.1 cycler-0.11.0 datasets-2.8.0 decorator-5.1.1 dill-0.3.6 docker-pycreds-0.4.0 dominate-2.7.0 entrypoints-0.4 faerun-0.3.20 filelock-3.8.2 flask-2.2.2 flask-bootstrap-3.3.7.1 frozenlist-1.3.3 fsspec-2022.11.0 gdown-4.6.0 gitdb-4.0.10 gitpython-3.1.29 google-auth-2.15.0 google-auth-oauthlib-0.4.6 grpcio-1.51.1 huggingface-hub-0.11.1 importlib-metadata-5.2.0 importlib-resources-5.10.1 inflect-6.0.2 ipython-7.34.0 itsdangerous-2.1.2 jaraco-classes-3.2.3 jaraco-collections-3.8.0 jaraco-context-4.2.0 jaraco-functools-3.5.2 jaraco-text-3.11.0 jedi-0.18.2 jinja2-3.1.2 jmespath-1.0.1 joblib-1.2.0 jsonschema-4.17.3 kiwisolver-1.4.4 markdown-3.4.1 markupsafe-2.1.1 matplotlib-3.2.2 matplotlib-inline-0.1.6 more-itertools-9.0.0 multidict-6.0.4 multiprocess-0.70.14 oauthlib-3.2.2 pandarallel-1.6.3 parso-0.8.3 pathtools-0.1.2 pexpect-4.8.0 pickleshare-0.7.5 pkgutil-resolve-name-1.3.10 portend-3.1.0 promise-2.3 prompt-toolkit-3.0.36 protobuf-3.20.1 psutil-5.9.4 ptyprocess-0.7.0 pyarrow-10.0.1 pyasn1-0.4.8 pyasn1-modules-0.2.8 pydantic-1.10.2 pydeck-0.8.0 pygments-2.13.0 pympler-1.0.1 pyparsing-3.0.9 pyrsistent-0.19.2 pytz-deprecation-shim-0.1.0.post0 pyyaml-6.0 regex-2022.10.31 requests-oauthlib-1.3.1 responses-0.18.0 rich-12.6.0 rsa-4.9 rxnfp-0.1.0 s3transfer-0.6.0 sacremoses-0.0.53 scikit-learn-0.23.1 scipy-1.4.1 seaborn-0.12.1 semver-2.13.0 sentencepiece-0.1.97 sentry-sdk-1.12.1 seqeval-1.2.2 setproctitle-1.3.2 shortuuid-1.0.11 simpletransformers-0.63.6 smmap-5.0.0 soupsieve-2.3.2.post1 streamlit-1.16.0 tempora-5.1.0 tensorboard-2.11.0 tensorboard-data-server-0.6.1 tensorboard-plugin-wit-1.8.1 tensorboardx-2.5.1 threadpoolctl-3.1.0 tokenizers-0.12.1 toml-0.10.2 toolz-0.12.0 tornado-6.2 tqdm-4.64.1 traitlets-5.8.0 transformers-4.18.0 tzdata-2022.7 tzlocal-4.2 ujson-5.6.0 validators-0.20.0 visitor-0.1.3 wandb-0.13.7 watchdog-2.2.0 wcwidth-0.2.5 werkzeug-2.2.2 wtforms-3.0.1 xxhash-3.1.0 yarl-1.8.2 zc-lockfile-2.0 zipp-3.11.0

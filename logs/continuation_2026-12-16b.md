@@ -1,6 +1,6 @@
 # Continuation log ? Metoprolol final analysis preparation
 
-Date: 2026-12-16 (Asia/Seoul). Work root only: `C:\Users\minal\AI_Synthesis_Final_Project`. The sibling data-mining project was not accessed. All model runs here re-used prior outputs unless stated. Solar Pro 4, paid API, registration, admin changes, and reboot were not used.
+Date: 2026-12-16 (Asia/Seoul). Work root only: `<PROJECT_ROOT>`. The sibling data-mining project was not accessed. All model runs here re-used prior outputs unless stated. Solar Pro 4, paid API, registration, admin changes, and reboot were not used.
 
 ## Final target and existing evidence
 
@@ -44,3 +44,7 @@ Date: 2026-12-16 (Asia/Seoul). Work root only: `C:\Users\minal\AI_Synthesis_Fina
 - Fixed MOPAC coordinate extraction issues as detailed above. No raw model/MOPAC sources were modified.
 - `README.md`, `AGENTS.md`, `PROJECT_PLAN.md`, `PROGRESS.md`, Skill, additional analysis, rubric audit, and model evidence/index files have been updated.
 - Remaining: final DOCX/PDF only after Solar Pro 4 authorization/availability; registration-gated Discovery Studio, no-provider harness inference, SynthEx paid/credential path remain not run. Conditional GitHub push follows the security and write-access audit; no credentials should be printed or collected.
+
+## Pre-push privacy review
+
+- Review of the full `origin/main...HEAD` change set found user home paths embedded in historical Parrot/SynthEx logs, two status files, the current continuation note, and two WSL runner constants. Credential-pattern scan found no keys/tokens/private-key blocks. Replaced home paths with `<WSL_HOME>` / `<PROJECT_ROOT>` and made the two runner scripts derive the repository root from `BASH_SOURCE[0]`. No calculation outputs or model inputs changed. Re-scan and Git diff check required before push.

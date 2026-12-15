@@ -12,7 +12,7 @@
   "device": "CPU",
   "timeout_seconds": 1800,
   "command": [
-    "/home/minal/envs/parrot_cpu/bin/python",
+    "<WSL_HOME>/envs/parrot_cpu/bin/python",
     "-u",
     "inference.py",
     "--config_path",

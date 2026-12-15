@@ -31,6 +31,6 @@ Small failed-run manifests and partial checkpoints were retained in `results/mod
 
 ## WSL Linux follow-up
 
-- On 2026-12-15, the same official `submission` commit was run from Ubuntu 24.04.5 WSL2 with Python 3.11.16 and official lock-pinned uv 0.12.9. The environment was isolated at `/home/minal/envs/synthex`; no upstream source modifications were required for execution.
+- On 2026-12-15, the same official `submission` commit was run from Ubuntu 24.04.5 WSL2 with Python 3.11.16 and official lock-pinned uv 0.12.9. The environment was isolated at `<WSL_HOME>/envs/synthex`; no upstream source modifications were required for execution.
 - `uv sync --frozen --python 3.11` completed, then `demo/run_demo.py` returned `SynthEx offline demo: PASS`. `synthex validate-run` verified the complete run manifest and five checkpoints. Full output is in `logs/synthex_wsl_demo_2026-12-15.log`, and artifacts are in `results/model_smoke_tests/synthex_wsl_demo_2026-12-15/`.
 - This establishes that checkpoint generation/readback succeeds on the Linux WSL path. It does not prove the earlier Windows digest mismatch was solely newline conversion; the exact Windows-specific cause is not isolated. The offline demo replays synthetic responses and is not a live route prediction. Real-target Gemini planning remains unrun and gated on user credentials/possible cost.
