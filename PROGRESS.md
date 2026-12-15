@@ -2,6 +2,12 @@
 
 Updated: 2026-12-15 (Asia/Seoul)
 
+## WSL follow-up check
+
+- User reports installing WSL2/Ubuntu 24.04, but this Windows session still reports WSL as unavailable: both `wsl --version` and `wsl --list --verbose` exit 1 with Windows' “Linux for Windows Subsystem is not installed” message and directs to `wsl --install`. No distro is currently callable, so Ubuntu version/systemd and Docker availability cannot be verified.
+- Available C: volume reports about 110.7 GB free. No Docker command is on PATH. Existing ASKCOS assets, Parrot archives/checkpoints, and SynthEx source/venv are retained; no downloads or package installs were repeated.
+- ASKCOS Docker smoke, Parrot Linux CPU inference, and SynthEx Linux digest retry remain gated on a working Ubuntu WSL distro. The prior verified Windows model outputs and candidate route review remain unchanged. Do not attempt a WSL installation or restart from this unattended session.
+
 ## Current state
 
 - Correct root: `AI_Synthesis_Final_Project`.
