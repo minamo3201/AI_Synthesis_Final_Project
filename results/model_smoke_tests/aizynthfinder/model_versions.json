@@ -1,0 +1,82 @@
+{
+  "model": "AiZynthFinder",
+  "version": "4.4.1",
+  "repository": "https://github.com/MolecularAI/aizynthfinder",
+  "branch": "master",
+  "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+  "runtime": {
+    "python": "3.12.10",
+    "os": "Windows CPU",
+    "onnxruntime": "1.32.0",
+    "rdkit": "2023.09.6",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyarrow": "19.0.1"
+  },
+  "asset_manifest": "logs/aizynthfinder_assets_manifest.json",
+  "assets": [
+    {
+      "file": "uspto_filter_model.onnx",
+      "bytes": 16788859,
+      "sha256": "ad29aa32bdfcbe37065045546493806cf04899c55386c438905d83fb14bb6320",
+      "md5": "ab0df54b62a0aeceecd68051f8dc3f2e",
+      "md5_match": true
+    },
+    {
+      "file": "uspto_model.onnx",
+      "bytes": 91518243,
+      "sha256": "bd0a3cb74cd7068de474c8fb789a00a66bc42c75636d66510ccac585ebe928f8",
+      "md5": "b466a436b6a8eceaba8c14ef5e2a88c8",
+      "md5_match": true
+    },
+    {
+      "file": "uspto_ringbreaker_model.onnx",
+      "bytes": 15036094,
+      "sha256": "1bf0690352d9e9212d7dbe8b35649caf74f73ef0b30edefdfdac37fce38085be",
+      "md5": "2aa7ee99d29a910369e723a73fc13044",
+      "md5_match": true
+    },
+    {
+      "file": "uspto_ringbreaker_templates.csv.gz",
+      "bytes": 373753,
+      "sha256": "5616a056454b10a2f044e69e027422128986856ebd958541a3bf9f837e3a0d14",
+      "md5": "a6d0117ee6122e2cca3b7f8efa35541d",
+      "md5_match": true
+    },
+    {
+      "file": "uspto_templates.csv.gz",
+      "bytes": 3313598,
+      "sha256": "a4f1945e90cfa195538320833d68aed38f14e2fcc2f8afb5d958bc920edcafbe",
+      "md5": "e8fb29d4dcd54073658000e212b7845a",
+      "md5_match": true
+    },
+    {
+      "file": "zinc_stock.hdf5",
+      "bytes": 663232280,
+      "sha256": "99d39a6f807c3e815487500bafc2b4a9dc66a31af189e3b1776874fb0d4a188d",
+      "md5": "00de71724ec1d4a8463c1b0d8a5d0941",
+      "md5_match": true
+    }
+  ],
+  "smoke_run": {
+    "input_smiles": "CC(=O)c1ccccc1",
+    "purpose": "non-drug technical smoke test",
+    "settings": {
+      "iteration_limit": 5,
+      "time_limit_seconds": 60,
+      "max_transforms": 3,
+      "return_first": true
+    },
+    "status": "success",
+    "output": "results\\model_smoke_tests\\aizynthfinder\\acetophenone_project_runner.json",
+    "log": "results\\model_smoke_tests\\aizynthfinder\\acetophenone_project_runner.log",
+    "route_count_second_run": 4,
+    "top_route_solved": true,
+    "top_route_steps": 1,
+    "precursors": 2,
+    "precursors_in_stock": 2,
+    "top_route_search_score": 0.9976287063411217,
+    "score_interpretation": "search score, not yield or experimental probability",
+    "run_variability": "initial CLI run returned 2 routes; project wrapper re-run returned 4; top route/score was the same"
+  }
+}

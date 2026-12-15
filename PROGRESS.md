@@ -1,6 +1,6 @@
 ﻿# PROGRESS.md
 
-Updated: 2026-12-14 (Asia/Seoul)
+Updated: 2026-12-15 (Asia/Seoul)
 
 ## Current state
 
@@ -10,8 +10,8 @@ Updated: 2026-12-14 (Asia/Seoul)
 - Professor ZIP is extracted under `reference/` and ignored from Git. Its model results are reference-only.
 - `skill/synthesis-report/SKILL.md` and four professor-provided post-processing scripts are in the project-owned Skill directory.
 - Project reports currently contain environment inventories and planning, not the final chemistry report.
-- Host: Windows 11, Python 3.12.10 x64 and Python 3.7.3 x86 only; RAM 15.69 GB, Intel Iris Xe, no NVIDIA CUDA. Conda, uv, Docker are not on PATH; WSL is not installed. C: has about 116.8 GB free after DRFP package setup.
-- DRFP and report-utility dependencies are installed only in `.venv/drfp` (ignored). DRFP official AZ split 0 benchmark and MAE comparison figure ran on CPU; no user-selected drug model inference yet. No model weights were additionally downloaded.
+- Host: Windows build 26300, Windows 11 Home per user environment, Python 3.12.10 x64 and Python 3.7.3 x86 only; RAM 15.69 GB, Intel Iris Xe, no NVIDIA CUDA. Conda, uv, Docker are not on PATH; WSL is not installed. Hypervisor/VBS is reported running while WMI virtualization capability flags were false, so firmware status is conflicting and not conclusively disabled. C: had about 106 GiB free at latest read-only check.
+- DRFP, Yield-BERT, AiZynthFinder, and SynthEx have isolated Python environments under ignored project/model paths. DRFP and Yield-BERT held-out metrics were recomputed from 225 and 1,188 stored prediction rows and matched recorded MAE. AiZynthFinder public assets were hash-verified; a non-drug smoke run found a solved one-step route. Parrot public archives were downloaded, CRC-checked, and extracted. ASKCOS official v1/v2 archives passed size, ETag, SHA-256, tar integrity and safe-path checks, then extracted under ignored resources: v1 8 files / 155,027,017 bytes; v2 27 files / 3,128,613,535 bytes. ASKCOS remains uninstalled/unrun pending WSL/Docker. SynthEx schemas, ReactionJSON/RouteJSON validation, transforms, and schema export ran on CPU; its supplied end-to-end offline demo fails on Windows at raw checkpoint SHA-256 verification, so it produced no accepted route result. No selected-drug inference yet.
 - Solar Pro 4 quota is reported exhausted; do not call it. Final report must wait for user confirmation when all other work is complete.
 
 ## Completed now
@@ -20,21 +20,27 @@ Updated: 2026-12-14 (Asia/Seoul)
 - Verified `main`, `origin`, and remote currently has no published branch (read-only).
 - Created project management docs: `AGENTS.md`, `PROJECT_PLAN.md`, `PROGRESS.md`.
 - Added project rules in `AGENTS.md`, Solar Pro 4-only final prose rules to the Skill, a DRFP benchmark runner, pinned Windows CPU environment snapshot, a 225-row held-out result, benchmark table and figure. Initial repo management commit is `0985cda`.
+- Installed Yield-BERT CPU dependencies in `.venv/yieldbert`; benchmark runner, 1,188 held-out predictions, scatter figure, CSV summary and lock are recorded.
+- Installed AiZynthFinder 4.4.1 in `.venv/aizynthfinder`; PyArrow/NumPy conflict resolved with PyArrow 19.0.1. Six official ONNX/template/ZINC files (790,262,827 bytes total) were downloaded and verified against Zenodo/Figshare metadata. CPU smoke test on acetophenone solved a one-step route (two precursors both in ZINC). Two runs returned the same top route but different route counts (2 vs 4), consistent with stochastic search; model score is not yield.
+- Downloaded and CRC-checked five official Parrot archives (832,948,350 compressed bytes; 2,992,744,485 expanded bytes), then safely extracted them into `models/Parrot/`. Parrot itself remains unrun until WSL2 is usable.
+- Installed SynthEx's frozen Python 3.12 environment from its official `uv.lock`; official local chemistry CLI checks and four-schema export passed. The no-credential offline demo failed with `checkpoint digest mismatch: strategies.json` on Windows; no live Gemini/API call or route result was produced. Details: `logs/synthex_demo_2026-12-15.md`.
+- Inspected ASKCOS container/dependency/model paths. Its official Dockerfile targets a Linux CPU service; official v1/v2 model archives have been downloaded and integrity-checked (see the next bullet).
+- Extracted verified ASKCOS v1/v2 archives under ignored model resources and checked actual file counts and expanded byte totals; retained original archives. Package installation, container build and inference are not yet performed.
+- Recomputed held-out MAE from stored rows: DRFP 225 rows / 20.804731 percentage points; Yield-BERT 1,188 rows / 4.209542 percentage points. These are benchmark results, not target-drug yield claims.
 
 ## Current blockers / gates
 
 - Local Git commits use project-only nonpersonal identity `Codex (AI Synthesis Project) <codex@localhost>`; no email or user/host identity is exposed.
-- WSL2/Docker system setup is needed for ASKCOS/Linux-tested Parrot. WSL is absent; an approval question has been sent, but no installation was performed.
-- Yield-BERT CPU execution can use the local Buchwald-Hartwig `checkpoint-1730-epoch-10` (26,757,569 bytes total folder; weight file 26,748,635 bytes). Its trained checkpoint needs training-set yield mean/std for denormalization. Local official data includes the source HTE workbook. Windows CPU PyTorch is available for Python 3.12, but the official wheel is 113,671,330 bytes; only read-only index/HEAD checks were done. Installation awaits approval.
-- Large official model assets and paid Gemini API calls require confirmation before download/use.
+- WSL2/Docker system setup is needed for ASKCOS and Parrot. Official installers are prepared and signature-verified, but not run. WSL is absent. Hypervisor/VBS is active but WMI flags conflict; optional-feature inspection failed without elevation. Do not change firmware settings or reboot without confirmation.
+- Yield-BERT completed a CPU run on the official `FullCV_01` held-out set: 2,767 training / 1,188 test rows, MAE 4.209542 percentage points, R-squared 0.948237. Saved checkpoint reference R-squared is 0.948535. Result JSON, scatter figure, summary CSV, runner, and pinned environment are saved. This is an HTE benchmark, not a drug-route estimate.
+- User authorized official project downloads up to 5 GB per file and package installs. Downloads above 5 GB, paid APIs, and credentials/login still require confirmation.
 - Final drug selection and final Solar Pro 4 report generation require user confirmation.
 
 ## Next actions
 
-1. Commit the verified DRFP execution, plot, environment lock, and logs.
-2. On approval, install only within `.venv/yieldbert`, adapt the official checkpoint inference, and evaluate validity and domain fit before any molecule prediction.
-3. Continue with other models that require no large assets or system-level changes; WSL/Docker awaits user response.
-4. Ask for confirmation only at a listed gate, then continue independent work.
+  1. Obtain confirmation before administrator WSL setup and any required reboot. First run the elevated read-only optional-feature check to resolve WSL/VirtualMachinePlatform states; install Ubuntu 24.04 only after confirmation. Then install Docker Desktop and run ASKCOS CPU service and Parrot CPU inference sequentially.
+  3. Resume SynthEx troubleshooting or request a Gemini key/budget only if live planning is needed; no API call is permitted without credentials/paid-use confirmation.
+  4. Prepare candidate comparison criteria, but ask before final drug selection. Keep Solar Pro 4 and GitHub push gated.
 
 
 ## DRFP benchmark completed 2026-12-14

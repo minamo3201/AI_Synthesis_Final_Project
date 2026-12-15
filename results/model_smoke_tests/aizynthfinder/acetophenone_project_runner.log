@@ -1,0 +1,34 @@
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_model.onnx to uspto
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_templates.csv.gz to uspto
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_model.onnx to ringbreaker
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_templates.csv.gz to ringbreaker
+Loading filter policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_filter_model.onnx to uspto
+Loading stock from InMemoryInchiKeyQuery to zinc
+Selected as stock: zinc
+Compounds in stock: 17422831
+Selected as expansion policy: uspto
+Selected as filter policy: uspto
+Trees saved to <PROJECT_ROOT>\results\model_smoke_tests\aizynthfinder\acetophenone_project_runner.json
+target: CC(=O)c1ccccc1
+search time: 1.6817059516906738
+first solution time: 1.6817059516906738
+first solution iteration: 2
+number of nodes: 4
+max transforms: 2
+max children: 2
+number of routes: 2
+number of solved routes: 1
+top score: 0.9976287063411217
+is solved: True
+number of steps: 1
+number of precursors: 2
+number of precursors in stock: 2
+precursors in stock: CC(=O)Cl, c1ccccc1
+precursors not in stock:
+precursors availability: zinc;zinc
+policy used counts: {'uspto': 3}
+profiling: {'expansion_calls': 3, 'reactants_generations': 57, 'iterations': 2}
+
+
+  0%|          | 0/5 [00:00<?, ?it/s]
+ 40%|####      | 2/5 [00:00<00:00,  6.74it/s]

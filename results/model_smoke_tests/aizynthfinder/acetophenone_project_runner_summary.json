@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "input_smiles": "CC(=O)c1ccccc1",
+  "raw_output": "results\\model_smoke_tests\\aizynthfinder\\acetophenone_project_runner.json",
+  "stdout_log": "results\\model_smoke_tests\\aizynthfinder\\acetophenone_project_runner.log",
+  "route_count": 4,
+  "top_route_solved": true,
+  "top_route_steps": 1,
+  "top_route_precursors": 2,
+  "top_route_precursors_in_stock": 2,
+  "top_route_search_score": 0.9976287063411217,
+  "score_note": "AiZynthFinder search score; not yield or experimental probability",
+  "model": "AiZynthFinder",
+  "version": "4.4.1"
+}

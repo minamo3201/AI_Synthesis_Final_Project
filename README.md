@@ -31,7 +31,7 @@
 - 여섯 공식 저장소를 `models/`에 shallow clone하고 현재 커밋을 기록했다.
 - `git fsck`에서 로컬 객체 검사 오류를 발견하지 못했다. 단, 이는 전체 원격 이력이 아니라 내려받은 shallow 객체 범위에 대한 확인이다.
 - 교수님 예시 ZIP을 분석했다. 예시는 일부 모델의 과거 출력과 후처리 코드/보고서 형식을 제공하지만 모델 실행 코드는 포함하지 않는다.
-- 모델별 환경 구축, 외부 가중치 확보, 모델 재실행, 최종 대상 선정과 제출 보고서는 아직 진행하지 않았다.
+- DRFP와 Yield-BERT는 공식 held-out 데이터로 CPU 벤치마크를 실행했으며 결과 행으로 MAE를 재검산했다. AiZynthFinder 공개 정책/재고 파일을 검증하고 비약물 smoke route를 실행했다. Parrot 공개 데이터·체크포인트는 확보했지만 WSL2가 준비되지 않아 미실행이다. ASKCOS 공식 가중치 아카이브를 SHA-256/tar 검증 후 추출했지만 컨테이너와 추론은 WSL2/Docker 대기 상태다. SynthEx CLI의 schema/chemistry 검증과 schema export는 성공했으며, 오프라인 end-to-end 데모는 Windows 체크포인트 해시 오류로 실패했다. 원인은 공식 소스의 체크포인트 digest 검증과 Windows 텍스트 개행 저장 차이로 추적했다. SynthEx 소스를 수정하거나 검증을 우회하지 않았으며, Linux/WSL에서 원본 코드를 검증할 예정이다. 최종 대상 물질 선정과 보고서는 아직 진행하지 않았다.
 - 예시의 실제 실행 여부, 버전 차이 및 PC 환경에 맞춘 설치 계획: [교수님 예시 분석 및 환경 계획](report/example_analysis_and_environment_plan.md).
 - 현재 저장소 조사: [모델 저장소 환경 목록](report/repository_environment_inventory.md).
 
@@ -50,3 +50,12 @@
 - `reference/`: 교수님 제공 예시. 원본 및 압축 해제본은 Git 업로드 제외.
 - `skill/`, `results/`, `report/`, `logs/`: 재현 가능한 제출물과 작업 기록으로 추적 대상.
 - 가상환경, 비밀 키, credential, 대용량 체크포인트와 학습 데이터는 저장소에 넣지 않는다. 필요한 모델 자산은 공식 경로와 해시를 문서화한다.
+
+## 실행 업데이트 (2026-12-14)
+
+- DRFP: 공식 AZ split 0 held-out 벤치마크에서 MAE 20.804731 percentage points, R² 0.231522. 결과는 `results/drfp_reference_dataset/`에 있다.
+- Yield-BERT: 공식 Buchwald–Hartwig `FullCV_01` 분할에서 2,767 train / 1,188 held-out, MAE 4.209542 percentage points, R² 0.948237. 저장 체크포인트의 평가 R² 0.948535와 대조했으며, 상세 결과는 `results/yieldbert_reference_dataset/`에 있다. 이 평가는 HTE 벤치마크이지 특정 약물 경로의 수율 예측이 아니다.
+- AiZynthFinder 4.4.1 Python 3.12 CPU 환경 설치 완료. CLI 시작 오류로 발견된 PyArrow/NumPy 충돌은 PyArrow 19.0.1로 해결했다. 공개 정책, 템플릿, ZINC 재고 파일 다운로드와 체크섬 검증을 마쳤고, 비약물 smoke input으로 라우트 실행을 확인했다.
+- Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. ASKCOS v1/v2 공식 CPU 모델 파일도 각각 약 137 MiB/2.08 GiB로 다운로드해 SHA-256 및 tar 무결성 검사를 마치고 무시 대상 모델 경로에 추출했다. ASKCOS와 Parrot 실행은 WSL2/Docker 시스템 준비 관문을 기다린다.
+- 세부 명령, 해시, 환경, 오류 및 해결 과정은 `logs/`에 기록한다. 다운로드된 모델/데이터와 설치 파일은 Git에서 제외된다.
+- ASKCOS 설치 및 가중치 용량 조사, SynthEx 오프라인 데모 실패 및 해결 시도는 `logs/`에 기록했다. 현재 Solar Pro 4는 호출하지 않는다.

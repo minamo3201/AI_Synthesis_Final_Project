@@ -1,0 +1,2 @@
+model,dataset,split,n_train,n_test,MAE_percentage_points,R2,saved_checkpoint_eval_R2,note
+Yield-BERT,Dreher & Doyle Buchwald-Hartwig HTE,FullCV_01 (train rows 0-2766; test rows 2767-3954),2767,1188,4.209542229610333,0.948236850367721,0.9485352411687722,Saved eval_results.txt reference; not a drug-specific estimate

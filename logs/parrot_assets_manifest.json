@@ -1,0 +1,73 @@
+{
+  "status": "verified",
+  "parrot_commit": "0fb2325567e21011589641544e32427c8244e2a9",
+  "download_script": "skill/synthesis-report/scripts/fetch_parrot_archives.py",
+  "extract_script": "skill/synthesis-report/scripts/extract_parrot_archives.py",
+  "assets": [
+    {
+      "file": "USPTO_condition_final.zip",
+      "google_drive_id": "1aX70qzZrJ9TZ9KpqnvUVR8WBxiTwXOsI",
+      "compressed_bytes": 535725467,
+      "sha256": "34033a3522784111d5eed4e566a06895f0564dd59325724cce6a2f3e241b006c",
+      "zip_crc": "ok",
+      "zip_entries": 19,
+      "uncompressed_bytes": 2328646025,
+      "extracted_directory": "dataset\\source_dataset\\USPTO_condition_final",
+      "extracted_file_count": 18,
+      "extracted_bytes": 2328646025,
+      "status": "verified"
+    },
+    {
+      "file": "pretrain_data.zip",
+      "google_drive_id": "1uEqpkF4tPTlLIPdTyWJdXows7hKQbAAc",
+      "compressed_bytes": 51340437,
+      "sha256": "3d36eb53b02d024623db137671432d259f4cabbd73a7d919ecff7e6f980ddf96",
+      "zip_crc": "ok",
+      "zip_entries": 5,
+      "uncompressed_bytes": 394814076,
+      "extracted_directory": "dataset\\pretrain_data",
+      "extracted_file_count": 4,
+      "extracted_bytes": 394814076,
+      "status": "verified"
+    },
+    {
+      "file": "Parrot_train_in_USPTO_Condition_enhance.zip",
+      "google_drive_id": "1gFV2KdVKaLCTeb3nrzopyYHXbM0G_cr_",
+      "compressed_bytes": 100979102,
+      "sha256": "ecd8d06cf76a66f8d59cc0259d90f9a8083f0851ff693fda4d09554b8b35610c",
+      "zip_crc": "ok",
+      "zip_entries": 11,
+      "uncompressed_bytes": 109982892,
+      "extracted_directory": "outputs\\Parrot_train_in_USPTO_Condition_enhance",
+      "extracted_file_count": 10,
+      "extracted_bytes": 109982892,
+      "status": "verified"
+    },
+    {
+      "file": "best_rcm_model_pretrain.zip",
+      "google_drive_id": "1bVB89ByGkYjiUtbvEcp1mgwmoKy5Ka2b",
+      "compressed_bytes": 72423029,
+      "sha256": "9d34cb7f62022cb8e6a51dc414a66459a6458ad5243d608cd7fe5f8dd5d99aed",
+      "zip_crc": "ok",
+      "zip_entries": 11,
+      "uncompressed_bytes": 79643317,
+      "extracted_directory": "outputs\\best_rcm_model_pretrain",
+      "extracted_file_count": 10,
+      "extracted_bytes": 79643317,
+      "status": "verified"
+    },
+    {
+      "file": "best_mlm_model_pretrain.zip",
+      "google_drive_id": "1DmHILXSOhUuAzqF0JmRTx1EcOOQ7Bm5O",
+      "compressed_bytes": 72480315,
+      "sha256": "fc8bed00505a3c713be5452614a5ec1ce3fe0ddc2ef552d50f0de5834a9e0a22",
+      "zip_crc": "ok",
+      "zip_entries": 11,
+      "uncompressed_bytes": 79658175,
+      "extracted_directory": "outputs\\best_mlm_uspto_pretrain",
+      "extracted_file_count": 10,
+      "extracted_bytes": 79658175,
+      "status": "verified"
+    }
+  ]
+}

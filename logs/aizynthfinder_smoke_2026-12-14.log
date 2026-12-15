@@ -1,0 +1,91 @@
+2026-12-14 23:57:03,530 - aizynthfinder - INFO - Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_model.onnx to uspto
+2026-12-14 23:57:04,069 - aizynthfinder - INFO - Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_templates.csv.gz to uspto
+2026-12-14 23:57:04,585 - aizynthfinder - INFO - Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_model.onnx to ringbreaker
+2026-12-14 23:57:04,654 - aizynthfinder - INFO - Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_templates.csv.gz to ringbreaker
+2026-12-14 23:57:04,701 - aizynthfinder - INFO - Loading filter policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_filter_model.onnx to uspto
+2026-12-14 23:57:26,179 - aizynthfinder - INFO - Loading stock from InMemoryInchiKeyQuery to zinc
+2026-12-14 23:57:26,179 - aizynthfinder - INFO - Selected as stock: zinc
+2026-12-14 23:57:26,181 - aizynthfinder - INFO - Compounds in stock: 17422831
+2026-12-14 23:57:26,181 - aizynthfinder - INFO - Selected as expansion policy: uspto
+2026-12-14 23:57:26,181 - aizynthfinder - INFO - Selected as filter policy: uspto
+2026-12-14 23:57:26,203 - aizynthfinder - DEBUG - Excluding the target compound from the stock
+2026-12-14 23:57:26,203 - aizynthfinder - DEBUG - Defining tree root:  CC(=O)c1ccccc1
+2026-12-14 23:57:26,203 - aizynthfinder - DEBUG - MCTS mode: single-objective
+2026-12-14 23:57:26,208 - aizynthfinder - DEBUG - Starting search
+2026-12-14 23:57:28,590 - aizynthfinder - DEBUG - Reaction CC(O)c1ccccc1>>CC(=O)c1ccccc1 was rejected because it re-generated molecule not in stock
+2026-12-14 23:57:28,594 - aizynthfinder - DEBUG - retro reaction from template [C:1]-[C@@H;D3;+0:2](-[OH;D1;+0:3])-[c:4]>>[C:1]-[C;H0;D3;+0:2](=[O;H0;D1;+0:3])-[c:4] on molecule CC(O)c1ccccc1 did not produce any reactants
+2026-12-14 23:57:28,594 - aizynthfinder - DEBUG - retro reaction from template [C;D1;H3:3]-[C@H;D3;+0:2](-[OH;D1;+0:1])-[c:4]1:[c:5]:[c:6]:[c:7]:[c:8]:[c:9]:1>>C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C(=O)-[O;H0;D2;+0:1]-[CH;D3;+0:2](-[C;D1;H3:3])-[c:4]1:[c:5]:[c:6]:[c:7]:[c:8]:[c:9]:1 on molecule CC(O)c1ccccc1 did not produce any reactants
+2026-12-14 23:57:28,594 - aizynthfinder - DEBUG - retro reaction from template [C;D1;H3:1]-[C@H;D3;+0:2](-[OH;D1;+0:3])-[c:4]>>[C;D1;H3:1]-[C;H0;D3;+0:2](=[O;H0;D1;+0:3])-[c:4] on molecule CC(O)c1ccccc1 did not produce any reactants
+2026-12-14 23:57:28,641 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[Mg;H0;D2;+0:5]-[c;H0;D3;+0:2](:[c:3]):[c:4]>>[Br;H0;D1;+0:1]-[c;H0;D3;+0:2](:[c:3]):[c:4].[Mg;H0;D0;+0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,654 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:2](-[C:3])-[C;D1;H3:4]>>Br-P(-Br)-[Br;H0;D1;+0:1].O-[CH;D3;+0:2](-[C:3])-[C;D1;H3:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,659 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[c;H0;D3;+0:3](:[c:2]):[c:4]>>Br-[Br;H0;D1;+0:1].[c:2]:[cH;D2;+0:3]:[c:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,660 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:3]-[CH2;D2;+0:1]-[C:2]>>O-[CH2;D2;+0:1]-[C:2].O=C1-C-C-C(=O)-N-1-[Br;H0;D1;+0:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,660 - aizynthfinder - DEBUG - retro reaction from template [c:2]:[cH;D2;+0:1]:[c:3]>>N-[c;H0;D3;+0:1](:[c:2]):[c:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,668 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:3]-[CH2;D2;+0:1]-[C:2]>>O-[CH2;D2;+0:1]-[C:2].[BrH;D0;+0:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,671 - aizynthfinder - DEBUG - retro reaction from template [#7:2]-[CH2;D2;+0:1]-[C:3]>>O=[C;H0;D3;+0:1](-[#7:2])-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,672 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:4]-[c;H0;D3;+0:1](:[c:2]):[c:3]>>N-[c;H0;D3;+0:1](:[c:2]):[c:3].[BrH;D0;+0:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,672 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH2;D2;+0:1]-[c:3]>>O=[C;H0;D3;+0:1](-[C:2])-[c:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,672 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:3](-[C;D1;H3:2])-[C:4]=[O;D1;H0:5]>>O=C1-C-C-C(=O)-N-1-[Br;H0;D1;+0:1].[C;D1;H3:2]-[CH2;D2;+0:3]-[C:4]=[O;D1;H0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,672 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:2](-[C:3])-[C;D1;H3:4]>>Br-C(-Br)(-Br)-[Br;H0;D1;+0:1].O-[CH;D3;+0:2](-[C:3])-[C;D1;H3:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,672 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH2;D2;+0:1]-[C:3]>>O-[CH;D3;+0:1](-[C:2])-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,688 - aizynthfinder - DEBUG - retro reaction from template [CH3;D1;+0:1]-[S;H0;D2;+0:2]-[c:3]>>I-[CH3;D1;+0:1].[SH;D1;+0:2]-[c:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,692 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[O;H0;D2;+0:5]-[C;D1;H3:4]>>O-[C;H0;D3;+0:1](-[C:2])=[O;D1;H0:3].[C;D1;H3:4]-[OH;D1;+0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,694 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH2;D2;+0:2]-[C:3]>>Br-P(-Br)-[Br;H0;D1;+0:1].O-[CH2;D2;+0:2]-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,694 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:3](-[C:2])-[C:4]=[O;D1;H0:5]>>Br-[Br;H0;D1;+0:1].[C:2]-[CH2;D2;+0:3]-[C:4]=[O;D1;H0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,702 - aizynthfinder - DEBUG - retro reaction from template [B;H0;D3;+0:4]1-[O;H0;D2;+0:3]-[C;H0;D4;+0:1]-[C;H0;D4;+0:2]-[O;H0;D2;+0:5]-1>>O-[C;H0;D4;+0:1]-[C;H0;D4;+0:2]-O.[OH;D1;+0:3]-[B;H0;D3;+0:4]-[OH;D1;+0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,707 - aizynthfinder - DEBUG - retro reaction from template [#7;a:3]:[c;H0;D3;+0:2](-[Br;H0;D1;+0:1]):[c:4]>>Br-[Br;H0;D1;+0:1].N-[c;H0;D3;+0:2](:[#7;a:3]):[c:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,708 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[c;H0;D3;+0:3](:[c:2]):[c:4]>>O=C1-C-C-C(=O)-N-1-[Br;H0;D1;+0:1].[c:2]:[cH;D2;+0:3]:[c:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,708 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:2](-[C:3])-[c:4]>>Br-P(-Br)-[Br;H0;D1;+0:1].O-[CH;D3;+0:2](-[C:3])-[c:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,708 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:3](-[C;D1;H3:2])-[c:4]>>O=C1-C-C-C(=O)-N-1-[Br;H0;D1;+0:1].[C;D1;H3:2]-[CH2;D2;+0:3]-[c:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,708 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH2;D2;+0:1]-[C;D1;H3:3]>>O-C(=O)-[CH;D3;+0:1](-[C:2])-[C;D1;H3:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,720 - aizynthfinder - DEBUG - retro reaction from template [Br;D1;H0:5]-[CH;D3;+0:2](-[C:1])-[C:3]=[O;D1;H0:4]>>[C:1]-[CH2;D2;+0:2]-[C:3]=[O;D1;H0:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,720 - aizynthfinder - DEBUG - retro reaction from template [C:3]-[CH;D2;+0:2]=[CH2;D1;+0:1]>>Br-[CH2;D2;+0:1]-[CH2;D2;+0:2]-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,720 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:4]-[CH;D3;+0:1](-[C;D1;H3:2])-[c:3]>>O-[CH;D3;+0:1](-[C;D1;H3:2])-[c:3].[BrH;D0;+0:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,720 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[C;H0;D4;+0:3](-[C:2])(-[C:4])-[C:5]>>Br-[Br;H0;D1;+0:1].[C:2]-[CH;D3;+0:3](-[C:4])-[C:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,720 - aizynthfinder - DEBUG - retro reaction from template [c:2]:[cH;D2;+0:1]:[c:3]:[cH;D2;+0:4]:[c:5]>>Cl-[c;H0;D3;+0:1](:[c:2]):[c:3]:[c;H0;D3;+0:4](-Cl):[c:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,736 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:3]-[CH2;D2;+0:1]-[C:2]>>C-c1:c:c:c(-S(=O)(=O)-O-[CH2;D2;+0:1]-[C:2]):c:c:1.[BrH;D0;+0:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,738 - aizynthfinder - DEBUG - retro reaction from template [C;D1;H3:1]-[CH;D3;+0:2](-[OH;D1;+0:3])-[C:4]-[CH;D3;+0:5](-[C;D1;H3:6])-[OH;D1;+0:7]>>[C;D1;H3:1]-[C;H0;D3;+0:2](=[O;H0;D1;+0:3])-[C:4]-[C;H0;D3;+0:5](-[C;D1;H3:6])=[O;H0;D1;+0:7] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,738 - aizynthfinder - DEBUG - retro reaction from template [#7;a:2]:[cH;D2;+0:1]:[c:3]>>O-C(=O)-[c;H0;D3;+0:1](:[#7;a:2]):[c:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,738 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:3](-[C:2])-[C:4]=[O;D1;H0:5]>>[BrH;D0;+0:1].[C:2]-[CH2;D2;+0:3]-[C:4]=[O;D1;H0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,738 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH;D3;+0:4](-[C:3]=[O;D1;H0:2])-[C:5]=[O;D1;H0:6]>>Br-[Br;H0;D1;+0:1].[O;D1;H0:2]=[C:3]-[CH2;D2;+0:4]-[C:5]=[O;D1;H0:6] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,752 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH2;D2;+0:2]-[C:3]>>Br-P(-[Br;H0;D1;+0:1])(-c1:c:c:c:c:c:1)(-c1:c:c:c:c:c:1)-c1:c:c:c:c:c:1.O-[CH2;D2;+0:2]-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,755 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[C;H0;D3;+0:1](-[C;D1;H3:3])=[CH2;D1;+0:4]>>O-[C;H0;D4;+0:1](-[C:2])(-[C;D1;H3:3])-[CH3;D1;+0:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,757 - aizynthfinder - DEBUG - retro reaction from template [C:1]-[C;H0;D3;+0:2](=[O;H0;D1;+0:3])-[C:4]=[O;D1;H0:5]>>[C:1]-[CH;D3;+0:2](-[OH;D1;+0:3])-[C:4]=[O;D1;H0:5] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,759 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[C;H0;D2;+0:3]#[C:2]>>Br-[Br;H0;D1;+0:1].[C:2]#[CH;D1;+0:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,763 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH2;D2;+0:1]-[C:3]>>O=[C;H0;D3;+0:1](-[C:2])-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,766 - aizynthfinder - DEBUG - retro reaction from template [#7;a:2]:[c:3]:[c;H0;D3;+0:4](-[Br;H0;D1;+0:1]):[c:5]:[#7;a:6]>>O=C1-C-C-C(=O)-N-1-[Br;H0;D1;+0:1].[#7;a:2]:[c:3]:[cH;D2;+0:4]:[c:5]:[#7;a:6] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,768 - aizynthfinder - DEBUG - retro reaction from template [c:2]:[c;H0;D3;+0:1](:[c:3])-[c;H0;D3;+0:4](:[c:5]):[c:6]>>Br-[c;H0;D3;+0:1](:[c:2]):[c:3].O-B(-O)-[c;H0;D3;+0:4](:[c:5]):[c:6] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,768 - aizynthfinder - DEBUG - retro reaction from template [C:3]1-[C:2]-[NH;D2;+0:1]-[C:15]-[C:14]-[NH;D2;+0:13]-[C:12]-[C:11]-[NH;D2;+0:10]-[C:9]-[C:8]-[NH;D2;+0:7]-[C:6]-[C:5]-[NH;D2;+0:4]-1>>C-c1:c:c:c(-S(=O)(=O)-[N;H0;D3;+0:1]2-[C:2]-[C:3]-[N;H0;D3;+0:4](-S(=O)(=O)-c3:c:c:c(-C):c:c:3)-[C:5]-[C:6]-[N;H0;D3;+0:7](-S(=O)(=O)-c3:c:c:c(-C):c:c:3)-[C:8]-[C:9]-[N;H0;D3;+0:10](-S(=O)(=O)-c3:c:c:c(-C):c:c:3)-[C:11]-[C:12]-[N;H0;D3;+0:13](-S(=O)(=O)-c3:c:c:c(-C):c:c:3)-[C:14]-[C:15]-2):c:c:1 on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,768 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[C;H0;D4;+0:3](-[C:2])(-[C:4])-[C:5]=[O;D1;H0:6]>>Br-[Br;H0;D1;+0:1].[C:2]-[CH;D3;+0:3](-[C:4])-[C:5]=[O;D1;H0:6] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,768 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:1]-[CH2;D2;+0:2]-[C:3]>>Br-[Br;H0;D1;+0:1].O-[CH2;D2;+0:2]-[C:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,786 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:3]-[CH2;D2;+0:1]-[C:2]>>Cl-[CH2;D2;+0:1]-[C:2].[BrH;D0;+0:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,788 - aizynthfinder - DEBUG - retro reaction from template [Br;H0;D1;+0:4]-[CH;D3;+0:1](-[C:2])-[C:3]>>O-[CH;D3;+0:1](-[C:2])-[C:3].[BrH;D0;+0:4] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,790 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH3;D1;+0:1]>>C-C-[CH2;D2;+0:1]-[C:2] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,792 - aizynthfinder - DEBUG - retro reaction from template [C:1]-[CH;D3;+0:2](-[C:3])-[CH;D3;+0:4](-[C:5])-[C;D1;H3:6]>>[C:1]-[C;H0;D3;+0:2](-[C:3])=[C;H0;D3;+0:4](-[C:5])-[C;D1;H3:6] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,796 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[C;H0;D3;+0:1](=[O;D1;H0:3])-[O;H0;D2;+0:8]-[C:5](-[C;D1;H3:4])(-[C;D1;H3:6])-[C;D1;H3:7]>>Cl-[C;H0;D3;+0:1](-[C:2])=[O;D1;H0:3].[C;D1;H3:4]-[C:5](-[C;D1;H3:6])(-[C;D1;H3:7])-[OH;D1;+0:8] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,798 - aizynthfinder - DEBUG - retro reaction from template [#7;a:2]:[cH;D2;+0:1]:[c:3]>>C-C-O-C(=O)-[c;H0;D3;+0:1](:[#7;a:2]):[c:3] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,804 - aizynthfinder - DEBUG - retro reaction from template [c;H0;D3;+0:2]-[c;H0;D3;+0:1]1:[n;H0;D2;+0:5]:[c;H0;D3;+0:6]:[c;H0;D3;+0:7]:[n;H0;D2;+0:8]:[c;H0;D3;+0:3]:1-[c;H0;D3;+0:4]>>O=[C;H0;D3;+0:1](-[c;H0;D3;+0:2])-[C;H0;D3;+0:3](=O)-[c;H0;D3;+0:4].[NH2;D1;+0:5]-[c;H0;D3;+0:6]:[c;H0;D3;+0:7]-[NH2;D1;+0:8] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,808 - aizynthfinder - DEBUG - retro reaction from template [C:2]-[CH3;D1;+0:1]>>Cl-[CH2;D2;+0:1]-[C:2] on molecule C[Mg]Br did not produce any reactants
+2026-12-14 23:57:28,808 - aizynthfinder - DEBUG - Returning None from promising_child() because there were no applicable action
+2026-12-14 23:57:28,824 - aizynthfinder - DEBUG - Found first solved route
+2026-12-14 23:57:28,824 - aizynthfinder - DEBUG - Search completed
+2026-12-14 23:57:28,835 - aizynthfinder - INFO - Trees saved to results\model_smoke_tests\aizynthfinder\acetophenone.json
+2026-12-14 23:57:28,837 - aizynthfinder - INFO - target: CC(=O)c1ccccc1
+search time: 2.615898370742798
+first solution time: 2.615898370742798
+first solution iteration: 2
+number of nodes: 4
+max transforms: 2
+max children: 2
+number of routes: 2
+number of solved routes: 1
+top score: 0.9976287063411217
+is solved: True
+number of steps: 1
+number of precursors: 2
+number of precursors in stock: 2
+precursors in stock: CC(=O)Cl, c1ccccc1
+precursors not in stock:
+precursors availability: zinc;zinc
+policy used counts: {'uspto': 3}
+profiling: {'expansion_calls': 3, 'reactants_generations': 57, 'iterations': 2}

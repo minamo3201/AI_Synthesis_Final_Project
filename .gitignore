@@ -30,7 +30,9 @@ __pycache__/
 !/logs/
 !/logs/**
 
-# Model checkpoints, weights, datasets and archives (takes precedence over deliverable paths)
+# Model checkpoints, weights, datasets and archives. At the project root these
+# patterns exclude files inside /models and /reference. Re-allow curated
+# report artifacts below; explicit /results weight exclusions follow later.
 *.pt
 *.pth
 *.ckpt
@@ -48,6 +50,25 @@ __pycache__/
 *.tar.gz
 *.7z
 
+# Model weights/data are excluded from submitted results, while generated
+# predictions, figures, logs, Skill files and reports remain trackable.
+/results/**/*.pt
+/results/**/*.pth
+/results/**/*.ckpt
+/results/**/*.safetensors
+/results/**/*.onnx
+/results/**/*.h5
+/results/**/*.keras
+/results/**/*.pkl
+/results/**/*.pickle
+/results/**/*.joblib
+/results/**/*.model
+/results/**/*.bin
+/results/**/*.zip
+/results/**/*.tar
+/results/**/*.tar.gz
+/results/**/*.7z
+
 # Credentials and private key material (takes precedence over deliverable paths)
 .env
 .env.*
@@ -62,3 +83,23 @@ id_rsa*
 # Re-assert artifact/cache exclusions after deliverable-path allow rules.
 **/__pycache__/
 *.py[cod]
+
+# Keep the requested deliverable directories and exclude only model binaries there.
+!/results/
+!/results/**
+/results/**/*.pt
+/results/**/*.pth
+/results/**/*.ckpt
+/results/**/*.safetensors
+/results/**/*.onnx
+/results/**/*.h5
+/results/**/*.keras
+/results/**/*.pkl
+/results/**/*.pickle
+/results/**/*.joblib
+/results/**/*.model
+/results/**/*.bin
+/results/**/*.zip
+/results/**/*.tar
+/results/**/*.tar.gz
+/results/**/*.7z
