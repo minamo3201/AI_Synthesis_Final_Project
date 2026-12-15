@@ -25,7 +25,15 @@ The Docker installer HEAD request returned HTTP 200 and Last-Modified `Thu, 10 D
 ## Remaining setup sequence
 
 1. Confirm and, if needed, enable Intel Virtualization Technology (VT-x) in BIOS/UEFI. Do not save the firmware setting or restart until the user confirms that system change and any required restart.
-2. After user confirmation, first run this read-only query in elevated PowerShell: `Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux,VirtualMachinePlatform | Select-Object FeatureName,State`. Then, with confirmation for system installation, run `wsl --install -d Ubuntu-24.04`. Microsoft says `wsl --install` enables required Windows features and requires a restart; stop and ask before restarting.
+2. In elevated PowerShell, run this read-only query for both features (the cmdlet accepts one `FeatureName` per invocation):
+
+   ```powershell
+   'Microsoft-Windows-Subsystem-Linux','VirtualMachinePlatform' | ForEach-Object {
+       Get-WindowsOptionalFeature -Online -FeatureName $_ | Select-Object FeatureName,State
+   }
+   ```
+
+   After inspecting the states, run the approved system installation command `wsl --install -d Ubuntu-24.04`. Microsoft says this enables required Windows features and may require a restart; stop and ask before restarting.
 3. After restart, verify `wsl --version` and `wsl --list --verbose`, then complete Ubuntu's first-run account setup. Never record the Linux password.
 4. Windows 11 Home is outside the editions listed on Docker Desktop's current Windows requirements page. Prefer investigating Docker Engine installed from Docker's official Ubuntu apt repository inside Ubuntu 24.04 WSL. Docker Engine's official Ubuntu instructions explicitly support 64-bit Ubuntu Noble 24.04. This path does not require Docker Desktop, but installing packages and starting the Linux service require Ubuntu `sudo` privileges. Current Ubuntu WSL installations support systemd; verify `systemctl` inside the actual distro before relying on persistent service startup. Official references: [Docker Engine on Ubuntu](https://docs.docker.com/engine/install/ubuntu/) and [systemd in WSL](https://learn.microsoft.com/en-us/windows/wsl/systemd).
 5. After Docker Engine is available, build the ASKCOS CPU service image from its official repository. Its required model archives have already been downloaded, hash-verified, tar-checked and extracted under ignored model resources; do not fetch them again unless source startup checks prove a required file is absent. Run Parrot separately to control memory.

@@ -43,7 +43,9 @@ Pinned source is `e4ff392ef0e9bdd58799922444901d6e76e5e6fd`. The upstream checkp
 Before any WSL installation, administrator feature change or reboot, obtain user confirmation. Recommended elevated PowerShell read-only check:
 
 ```powershell
-Get-WindowsOptionalFeature -Online -FeatureName Microsoft-Windows-Subsystem-Linux,VirtualMachinePlatform | Select-Object FeatureName,State
+'Microsoft-Windows-Subsystem-Linux','VirtualMachinePlatform' | ForEach-Object {
+    Get-WindowsOptionalFeature -Online -FeatureName $_ | Select-Object FeatureName,State
+}
 ```
 
 After confirmation, the official Ubuntu 24.04 setup command is `wsl --install -d Ubuntu-24.04`; it may enable Windows features and require a reboot. Then verify `wsl --version` and `wsl --list --verbose`. Docker Desktop and model CPU tests remain subsequent gated/sequential steps.

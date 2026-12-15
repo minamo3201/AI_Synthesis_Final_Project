@@ -59,4 +59,5 @@
 - Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. ASKCOS v1/v2 공식 CPU 모델 파일도 각각 약 137 MiB/2.08 GiB로 다운로드해 SHA-256 및 tar 무결성 검사를 마치고 무시 대상 모델 경로에 추출했다. ASKCOS와 Parrot 실행은 WSL2/Docker 시스템 준비 관문을 기다린다.
 - 세부 명령, 해시, 환경, 오류 및 해결 과정은 `logs/`에 기록한다. 다운로드된 모델/데이터와 설치 파일은 Git에서 제외된다.
 - 후보 비교의 입력, 실제 AiZynthFinder 원본 출력, 요약 CSV/JSON, 구조 그림 및 해석은 `results/candidate_screening/`과 `report/candidate_screening_2026-12-15.md`에 기록한다. 이 결과만으로 최종 약물을 확정하지 않는다.
+- ASKCOS 및 Parrot용 Linux CPU 실행 wrapper와 timeout·자원 감시 절차를 준비했으나 아직 WSL 설치 전이라 실행하지 않았다. 후보 route에서 만든 조건 모델 입력 5건도 chemistry review 전용으로 표시했으며, ASKCOS/Parrot에는 아직 제출하지 않았다.
 - ASKCOS 설치 및 가중치 용량 조사, SynthEx 오프라인 데모 실패 및 해결 시도는 `logs/`에 기록했다. 현재 Solar Pro 4는 호출하지 않는다.

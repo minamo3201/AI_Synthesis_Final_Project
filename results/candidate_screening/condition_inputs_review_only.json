@@ -1,0 +1,111 @@
+{
+  "status": "review_only_not_executed",
+  "warning": "AiZynthFinder suggestions are unreviewed and every top-route reaction is classified Unrecognized; condition model use must wait for chemistry review.",
+  "candidates": [
+    {
+      "depth": 0,
+      "product_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "reactant_smiles": [
+        "CC(C)N1CC(O)C1",
+        "Oc1cccc2ccccc12"
+      ],
+      "forward_reaction_smiles": "CC(C)N1CC(O)C1.Oc1cccc2ccccc12>>CC(C)NCC(O)COc1cccc2ccccc12",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "5da9618ff02e8b3941eeb6a8a465f2beb594dc645ea052fbe594e07befd9a6e7",
+      "policy_probability": 0.6110000014305115,
+      "model_stock_precursors": [
+        true,
+        true
+      ],
+      "candidate_id": "propranolol",
+      "step_order_precursor_to_target": 1,
+      "raw_route": "results\\candidate_screening\\propranolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required"
+    },
+    {
+      "depth": 0,
+      "product_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "reactant_smiles": [
+        "CCNCC",
+        "Cc1cccc(C)c1NC(=O)CCl"
+      ],
+      "forward_reaction_smiles": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "f0c5bf5282c84f94a6c5c2ab052a7c8ba49e5008b67abf82ac6dabac2ea1ab48",
+      "policy_probability": 0.4162999987602234,
+      "model_stock_precursors": [
+        true,
+        true
+      ],
+      "candidate_id": "lidocaine",
+      "step_order_precursor_to_target": 1,
+      "raw_route": "results\\candidate_screening\\lidocaine\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required"
+    },
+    {
+      "depth": 2,
+      "product_smiles": "ClCC1CO1",
+      "reactant_smiles": [
+        "C=CCCl",
+        "O=C(OO)c1cccc(Cl)c1"
+      ],
+      "forward_reaction_smiles": "C=CCCl.O=C(OO)c1cccc(Cl)c1>>ClCC1CO1",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "ec8f21f3dccdcd83027e981599729510f316fbcc34985303aa5db86aedd9b19a",
+      "policy_probability": 0.3837999999523163,
+      "model_stock_precursors": [
+        true,
+        true
+      ],
+      "candidate_id": "metoprolol",
+      "step_order_precursor_to_target": 1,
+      "raw_route": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required"
+    },
+    {
+      "depth": 1,
+      "product_smiles": "COCCc1ccc(OCC2CO2)cc1",
+      "reactant_smiles": [
+        "ClCC1CO1",
+        "COCCc1ccc(O)cc1"
+      ],
+      "forward_reaction_smiles": "ClCC1CO1.COCCc1ccc(O)cc1>>COCCc1ccc(OCC2CO2)cc1",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "eb7af686b306bba61884e890b08fe3fd56e78f79ff59990397c85003436ccd71",
+      "policy_probability": 0.5633000135421753,
+      "model_stock_precursors": [
+        false,
+        true
+      ],
+      "candidate_id": "metoprolol",
+      "step_order_precursor_to_target": 2,
+      "raw_route": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required"
+    },
+    {
+      "depth": 0,
+      "product_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "reactant_smiles": [
+        "CC(C)N",
+        "COCCc1ccc(OCC2CO2)cc1"
+      ],
+      "forward_reaction_smiles": "CC(C)N.COCCc1ccc(OCC2CO2)cc1>>COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "435557c429637856abd8c2e8f0434635dc34919bb22120568d5a80a7d4e50da2",
+      "policy_probability": 0.8632000088691711,
+      "model_stock_precursors": [
+        true,
+        false
+      ],
+      "candidate_id": "metoprolol",
+      "step_order_precursor_to_target": 3,
+      "raw_route": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required"
+    }
+  ]
+}

@@ -33,6 +33,7 @@ The score values and all raw trees are in `results/candidate_screening/`. Propra
 ## Cross-model fit and remaining checks
 
 - Candidate route searches produced no reagent/solvent/temperature predictions. ASKCOS and Parrot have not yet run because WSL is not installed. No SynthEx strategy result exists; its Windows offline demo failed at source checkpoint digest verification and must be retried unchanged in Linux/WSL. Do not infer any condition result from the route planner.
+- Five precursor-to-target reaction SMILES were mechanically prepared from the saved route trees for later review at `results/candidate_screening/condition_inputs_review_only.csv`. RDKit parsing passed; all five are flagged review-only because the reaction template classes are unrecognized. They have not been submitted to a condition model.
 - Yield-BERT's verified evaluation is on a Buchwald–Hartwig HTE set. These planner outputs are labeled `Unrecognized`, not validated as Buchwald–Hartwig transformations. Therefore no candidate-specific Yield-BERT output is currently applicable as a yield estimate. No drug-route yield was run.
 - DRFP's saved result is an unrelated AstraZeneca reference benchmark. A candidate-route yield estimate would require exact reaction inputs, training-scope checks and applicability assessment; none was run in this screen.
 - AiZynthFinder's ZINC `in_stock` flag means presence in that model stock snapshot only. It is neither current commercial availability nor a procurement/price check.

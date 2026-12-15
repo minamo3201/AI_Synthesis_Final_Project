@@ -29,6 +29,7 @@ Updated: 2026-12-15 (Asia/Seoul)
 - Extracted verified ASKCOS v1/v2 archives under ignored model resources and checked actual file counts and expanded byte totals; retained original archives. Package installation, container build and inference are not yet performed.
 - Recomputed held-out MAE from stored rows: DRFP 225 rows / 20.804731 percentage points; Yield-BERT 1,188 rows / 4.209542 percentage points. These are benchmark results, not target-drug yield claims.
 - Preliminary target comparison: PubChem propranolol, lidocaine and metoprolol structures passed RDKit parsing and were sequentially searched on AiZynthFinder CPU. All three top routes are marked solved with terminal leaves in the ZINC snapshot: propranolol 1 step (2/2), lidocaine 1 step (2/2), metoprolol 3 steps (4/4). Every reaction class is `0.0 Unrecognized`; the outputs require chemistry review. No final target was chosen. Inputs, raw routes, timeout/status files, CSV/JSON summary and structure figure are in `results/candidate_screening/`; analysis is in `report/candidate_screening_2026-12-15.md`.
+- Prepared—but did not run—sequential Linux CPU execution wrappers: ASKCOS local Docker build/API smoke with cached retry, wall-clock limits and RAM/disk monitoring; Parrot CPU inference with live logs, wall-clock limits, memory/disk guards, hashes and output-state recording. Also prepared a portable copy of Parrot's CPU environment file (only the hard-coded machine prefix removed), ASKCOS README smoke JSON, and five review-only candidate reaction inputs. Both ASKCOS shell syntax and Python runner help/compile checks pass; WSL/Docker/Parrot are still unrun. Details: `logs/linux_execution_prep_2026-12-15.md`.
 
 ## Current blockers / gates
 
@@ -41,7 +42,7 @@ Updated: 2026-12-15 (Asia/Seoul)
 ## Next actions
 
   1. At a user-present elevated session, run the approved read-only WSL/VirtualMachinePlatform feature query, then install Ubuntu 24.04. If Windows requests restart, save work and ask first. Do not change BIOS/UEFI settings without approval.
-  2. In Ubuntu WSL, assess Docker Engine installation from Docker's official Ubuntu apt repository (supports Ubuntu 24.04); this avoids the current Windows Home Docker Desktop support gap. The Linux installation uses `sudo`. Then run ASKCOS CPU service and Parrot CPU inference sequentially with timeouts and memory monitoring.
+  2. In Ubuntu WSL, assess Docker Engine installation from Docker's official Ubuntu apt repository (supports Ubuntu 24.04); this avoids relying on the Windows Home Docker Desktop support matrix. The Linux installation uses `sudo`. Then run ASKCOS CPU service and Parrot CPU inference sequentially with timeouts and memory monitoring.
   3. Retry SynthEx's unchanged offline demo on Linux/WSL and record whether the Windows newline/digest issue is resolved. Live Gemini requires a key and may incur cost, so wait for explicit approval.
   4. Review candidate route chemistry and run condition models when available. Ask before final drug selection. Solar Pro 4 remains disabled. The authorized push through `a6d70da` is complete; any subsequent commits need review/authorization before another push.
 
