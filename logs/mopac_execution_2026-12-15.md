@@ -21,6 +21,7 @@ Date: 2026-12-15 (Asia/Seoul)
 - Remaining sequential command: for `4_2_methoxyethyl_phenol`, `epichlorohydrin`, `isopropylamine`, and `metoprolol_glycidyl_ether_intermediate`, each ran `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout --signal=INT --kill-after=15s 180s /home/<wsl-user>/envs/mopac_cpu/bin/mopac <name>.mop`; each printed exit 0 and normal MOPAC completion. Per-calculation `.stdout.log`, `.out`, `.arc` are retained.
 - All methods: `PM7 PRECISE GNORM=0.1 THREADS=1`, neutral gas-phase molecules; runs strictly sequential. WSL memory afterward: 7.0 GiB free/available, 2.0 GiB swap unused. C: remained ~96 GiB free.
 - Summary script `python skill\\synthesis-report\\scripts\\summarize_mopac_outputs.py` parsed all five outputs and verified normal-end markers, extracted Hf, gradient norm, HOMO/LUMO, dipole, and SHA-256 into `results/mopac_metoprolol/summary.json`.
+- Before commit, secret-pattern scan found no API-key/token/password patterns; username/path scan was clean, no deliverable exceeded 5 MiB, and ignore checks confirmed `models/` and `.venv/` stay excluded while results/reports remain trackable. `git diff --cached --check` flagged trailing spaces and final blank lines emitted by MOPAC's raw `.out`/`.arc` files and console logs. Raw calculation outputs were preserved byte-for-byte; warnings are logged rather than altering original evidence. Local commit: `3215f1b`.
 
 ## Interpretation safeguards
 
