@@ -1,0 +1,48 @@
+start=2026-12-15T15:46:26+09:00
+os=Ubuntu 24.04.5 LTS
+repo_commit=e4ff392ef0e9bdd58799922444901d6e76e5e6fd
+memory=7344896 kB
+disk=/dev/sdd       1007G  5.3G  951G   1% /
+C:\             217G  121G   97G  56% /mnt/c
+#=#=#                                                                          ##O#-#                                                                         ######################################################################## 100.0%
+downloading uv 0.12.9 x86_64-unknown-linux-gnu
+installing to /home/minal/.local/bin
+  uv
+  uvx
+everything's installed!
+uv 0.12.9 (x86_64-unknown-linux-gnu)
+Downloading cpython-3.11.16-linux-x86_64-gnu (download) (29.4MiB)
+ Downloaded cpython-3.11.16-linux-x86_64-gnu (download)
+Using CPython 3.11.16
+Creating virtual environment at: /home/minal/envs/synthex
+   Building synthex @ file:///mnt/c/Users/minal/AI_Synthesis_Final_Project/models/synthex-run
+Downloading numpy (17.4MiB)
+Downloading rdkit (33.2MiB)
+Downloading pydantic-core (2.0MiB)
+Downloading pillow (6.6MiB)
+      Built synthex @ file:///mnt/c/Users/minal/AI_Synthesis_Final_Project/models/synthex-run
+ Downloaded pydantic-core
+ Downloaded pillow
+ Downloaded numpy
+ Downloaded rdkit
+Prepared 10 packages in 15.80s
+Installed 10 packages in 33ms
+ + annotated-types==0.8.0
+ + numpy==1.26.4
+ + pillow==12.3.0
+ + pydantic==2.13.4
+ + pydantic-core==2.46.4
+ + pyyaml==6.0.3
+ + rdkit==2023.9.6
+ + synthex==0.1.0 (from file:///mnt/c/Users/minal/AI_Synthesis_Final_Project/models/synthex-run)
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.4
+SynthEx offline demo: PASS
+target: nature-demo (CCCC)
+completed stages: strategies -> routes -> reviewed_routes -> analyses -> stitched_routes
+route: 1 route with 1 step
+analysis: acceptable
+simulated LLM responses replayed: 5
+output: /mnt/c/Users/minal/AI_Synthesis_Final_Project/results/model_smoke_tests/synthex_wsl_demo_2026-12-15
+valid run-manifest-1.0: complete, 5 checkpoint(s)
+finish=2026-12-15T15:46:58+09:00

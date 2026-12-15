@@ -1,0 +1,91 @@
+{
+  "status": "chemistry_reviewed_for_exploratory_condition_inference",
+  "warning": "Literature precedent supports these reaction transformations but does not validate the model route, exact substrate scope, experimental conditions, or predicted conditions. All AiZynthFinder classes remain Unrecognized.",
+  "source_manifest": "results\\candidate_screening\\condition_inputs_review_only.json",
+  "selected_reactions": [
+    {
+      "depth": 0,
+      "product_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "reactant_smiles": [
+        "CCNCC",
+        "Cc1cccc(C)c1NC(=O)CCl"
+      ],
+      "forward_reaction_smiles": "CCNCC.Cc1cccc(C)c1NC(=O)CCl>>CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "f0c5bf5282c84f94a6c5c2ab052a7c8ba49e5008b67abf82ac6dabac2ea1ab48",
+      "policy_probability": 0.4162999987602234,
+      "model_stock_precursors": [
+        true,
+        true
+      ],
+      "candidate_id": "lidocaine",
+      "step_order_precursor_to_target": 1,
+      "raw_route": "results\\candidate_screening\\lidocaine\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required",
+      "chemistry_review": "literature_precedent_found; model reaction remains unvalidated",
+      "source": "https://patents.google.com/patent/CN110938012A/en",
+      "review": "Patent example explicitly reacts 2-chloro-N-(2,6-dimethylphenyl)acetamide with diethylamine to lidocaine. This is a documented final-stage disconnection; the model route starts from an advanced intermediate."
+    },
+    {
+      "depth": 1,
+      "product_smiles": "COCCc1ccc(OCC2CO2)cc1",
+      "reactant_smiles": [
+        "ClCC1CO1",
+        "COCCc1ccc(O)cc1"
+      ],
+      "forward_reaction_smiles": "ClCC1CO1.COCCc1ccc(O)cc1>>COCCc1ccc(OCC2CO2)cc1",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "eb7af686b306bba61884e890b08fe3fd56e78f79ff59990397c85003436ccd71",
+      "policy_probability": 0.5633000135421753,
+      "model_stock_precursors": [
+        false,
+        true
+      ],
+      "candidate_id": "metoprolol",
+      "step_order_precursor_to_target": 2,
+      "raw_route": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required",
+      "chemistry_review": "literature_precedent_found; model reaction remains unvalidated",
+      "source": "https://patents.google.com/patent/US6252113B1/en",
+      "review": "Patent describes O-alkylation of 4-(2-methoxyethyl)phenol with epichlorohydrin to the glycidyl ether intermediate."
+    },
+    {
+      "depth": 0,
+      "product_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "reactant_smiles": [
+        "CC(C)N",
+        "COCCc1ccc(OCC2CO2)cc1"
+      ],
+      "forward_reaction_smiles": "CC(C)N.COCCc1ccc(OCC2CO2)cc1>>COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "template_classification": "0.0 Unrecognized",
+      "template_hash": "435557c429637856abd8c2e8f0434635dc34919bb22120568d5a80a7d4e50da2",
+      "policy_probability": 0.8632000088691711,
+      "model_stock_precursors": [
+        true,
+        false
+      ],
+      "candidate_id": "metoprolol",
+      "step_order_precursor_to_target": 3,
+      "raw_route": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "forward_reaction_smiles_valid_rdkit": true,
+      "conditions_status": "not_provided_by_AiZynthFinder; review_required",
+      "chemistry_review": "literature_precedent_found; model reaction remains unvalidated",
+      "source": "https://patents.google.com/patent/US6252113B1/en",
+      "review": "Patent describes reaction of the glycidyl ether intermediate with isopropylamine to metoprolol."
+    }
+  ],
+  "excluded_reactions": [
+    {
+      "candidate_id": "propranolol",
+      "step": 1,
+      "reason": "No sufficiently direct precedent identified; excluded from condition inference."
+    },
+    {
+      "candidate_id": "metoprolol",
+      "step": 1,
+      "reason": "No sufficiently direct precedent identified; excluded from condition inference."
+    }
+  ]
+}

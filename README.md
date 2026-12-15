@@ -31,7 +31,7 @@
 - 여섯 공식 저장소를 `models/`에 shallow clone하고 현재 커밋을 기록했다.
 - `git fsck`에서 로컬 객체 검사 오류를 발견하지 못했다. 단, 이는 전체 원격 이력이 아니라 내려받은 shallow 객체 범위에 대한 확인이다.
 - 교수님 예시 ZIP을 분석했다. 예시는 일부 모델의 과거 출력과 후처리 코드/보고서 형식을 제공하지만 모델 실행 코드는 포함하지 않는다.
-- DRFP와 Yield-BERT는 공식 held-out 데이터로 CPU 벤치마크를 실행했고, 저장된 예측 행에서 MAE를 재검산했다. AiZynthFinder는 비약물 smoke route 이후 propranolol, lidocaine, metoprolol 후보를 순차 CPU 검색했다. 세 후보 모두 해결 경로를 반환했지만 반응 분류가 `Unrecognized`여서 화학 검토가 필요하며, 이를 최종 물질 선정으로 간주하지 않는다. Parrot 공개 데이터·체크포인트는 확보했지만 WSL2가 준비되지 않아 미실행이다. ASKCOS 공식 가중치는 SHA-256/tar 검증 후 추출했지만 컨테이너와 추론은 WSL2/Linux Docker Engine 대기 상태다. Windows 11 Home은 Docker Desktop의 현재 공식 지원 에디션 목록에 없어 Ubuntu WSL 안의 Docker Engine을 우선 검토한다. SynthEx CLI의 schema/chemistry 검증과 schema export는 성공했으며, 오프라인 데모는 Windows 체크포인트 해시 오류로 실패했다. 원인은 공식 소스의 digest 검사와 Windows 텍스트 개행 저장 차이로 추적했으며, 소스를 수정하거나 검증을 우회하지 않았다. 최종 대상 물질 선정과 보고서는 아직 진행하지 않았다.
+- DRFP와 Yield-BERT는 공식 held-out 데이터로 CPU 벤치마크를 실행했고, 저장된 예측 행에서 MAE를 재검산했다. AiZynthFinder는 비약물 smoke route 이후 propranolol, lidocaine, metoprolol 후보를 순차 CPU 검색했다. 세 후보 모두 solved route를 반환했지만 반응 분류가 `Unrecognized`여서 독립 화학 검토를 병행한다. Parrot은 Ubuntu 24.04.5 WSL2에서 CPU 환경을 구성하고 공식 demo 3건과 문헌 검토된 후보 반응 3건을 실제 실행했다. SynthEx의 잠금 환경은 Linux에서 설치됐고, 시뮬레이션 offline demo와 5개 checkpoint 무결성 검증이 통과했다. 이는 실제 약물 route나 Gemini 호출 결과가 아니다. ASKCOS 공식 모델 파일은 SHA-256/tar 검증 후 추출되어 있으나, Docker Engine 설치는 Ubuntu sudo 비밀번호 직접 입력을 기다려 현재 inference는 미실행이다. Windows 11 Home에서 Docker Desktop 지원은 확인되지 않아 Docker Engine in Ubuntu WSL을 우선 검토한다.
 - 예시의 실제 실행 여부, 버전 차이 및 PC 환경에 맞춘 설치 계획: [교수님 예시 분석 및 환경 계획](report/example_analysis_and_environment_plan.md).
 - 현재 저장소 조사: [모델 저장소 환경 목록](report/repository_environment_inventory.md).
 
@@ -51,13 +51,13 @@
 - `skill/`, `results/`, `report/`, `logs/`: 재현 가능한 제출물과 작업 기록으로 추적 대상.
 - 가상환경, 비밀 키, credential, 대용량 체크포인트와 학습 데이터는 저장소에 넣지 않는다. 필요한 모델 자산은 공식 경로와 해시를 문서화한다.
 
-## 실행 업데이트 (2026-12-14)
+## 실행 업데이트 (2026-12-15)
 
 - DRFP: 공식 AZ split 0 held-out 벤치마크에서 MAE 20.804731 percentage points, R² 0.231522. 결과는 `results/drfp_reference_dataset/`에 있다.
 - Yield-BERT: 공식 Buchwald–Hartwig `FullCV_01` 분할에서 2,767 train / 1,188 held-out, MAE 4.209542 percentage points, R² 0.948237. 저장 체크포인트의 평가 R² 0.948535와 대조했으며, 상세 결과는 `results/yieldbert_reference_dataset/`에 있다. 이 평가는 HTE 벤치마크이지 특정 약물 경로의 수율 예측이 아니다.
 - AiZynthFinder 4.4.1 Python 3.12 CPU 환경 설치 완료. CLI 시작 오류로 발견된 PyArrow/NumPy 충돌은 PyArrow 19.0.1로 해결했다. 공개 정책, 템플릿, ZINC 재고 파일 다운로드와 체크섬 검증을 마쳤고, 비약물 smoke input으로 라우트 실행을 확인했다.
-- Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. ASKCOS v1/v2 공식 CPU 모델 파일도 각각 약 137 MiB/2.08 GiB로 다운로드해 SHA-256 및 tar 무결성 검사를 마치고 무시 대상 모델 경로에 추출했다. ASKCOS와 Parrot 실행은 WSL2/Docker 시스템 준비 관문을 기다린다.
+- Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. Ubuntu 24.04.5 WSL2 안에 격리된 Python 3.7.15/PyTorch 1.13.1 CPU 환경을 설치해 실제 추론을 했다. 공식 demo와 문헌 근거를 확인한 후보 반응 3건의 raw 조건 결과·checkpoint/data/config 해시를 저장했다. ASKCOS v1/v2 공식 CPU 모델 파일도 크기·SHA-256·tar 검증을 마치고 추출해 재사용 중이다. ASKCOS 컨테이너 설치는 sudo 비밀번호 직접 입력 후 진행한다.
 - 세부 명령, 해시, 환경, 오류 및 해결 과정은 `logs/`에 기록한다. 다운로드된 모델/데이터와 설치 파일은 Git에서 제외된다.
 - 후보 비교의 입력, 실제 AiZynthFinder 원본 출력, 요약 CSV/JSON, 구조 그림 및 해석은 `results/candidate_screening/`과 `report/candidate_screening_2026-12-15.md`에 기록한다. 이 결과만으로 최종 약물을 확정하지 않는다.
-- ASKCOS 및 Parrot용 Linux CPU 실행 wrapper와 timeout·자원 감시 절차를 준비했으나 아직 WSL 설치 전이라 실행하지 않았다. 후보 route에서 만든 조건 모델 입력 5건도 chemistry review 전용으로 표시했으며, ASKCOS/Parrot에는 아직 제출하지 않았다.
-- ASKCOS 설치 및 가중치 용량 조사, SynthEx 오프라인 데모 실패 및 해결 시도는 `logs/`에 기록했다. 현재 Solar Pro 4는 호출하지 않는다.
+- ASKCOS Linux CPU wrapper는 Docker Engine 대기 상태다. Parrot과 SynthEx WSL 실행 wrapper는 각각 사용됐다. 문헌 검토에서 지지되는 Lidocaine 1단계와 Metoprolol 2단계만 Parrot 조건 탐색에 포함했다. Propranolol과 의심스러운 epichlorohydrin 생성은 제외했다.
+- ASKCOS 준비, Parrot/SynthEx 실행 및 실패/수정은 `logs/`에 기록했다. 후보 순위 제안은 `report/candidate_selection_proposal_2026-12-15.md`에 있다. 이는 최종 물질 확정이 아니며, Solar Pro 4는 호출하지 않았다.

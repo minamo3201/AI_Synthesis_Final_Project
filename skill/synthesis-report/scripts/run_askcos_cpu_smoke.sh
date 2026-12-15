@@ -18,6 +18,7 @@ BUILD_LOG="$LOG_DIR/askcos_docker_build_$RUN_ID.log"
 SERVICE_LOG="$LOG_DIR/askcos_docker_service_$RUN_ID.log"
 RESOURCE_LOG="$LOG_DIR/askcos_docker_resources_$RUN_ID.log"
 STATUS="$RESULT_DIR/status_$RUN_ID.json"
+LOW_MEM_MARKER="$STATUS.lowmem"
 started=0
 recorded_stop=0
 monitor_pid=""
@@ -38,6 +39,10 @@ cleanup() {
   if [[ "$started" == 1 ]]; then
     docker logs "$CONTAINER" > "$SERVICE_LOG" 2>&1 || true
     docker rm -f "$CONTAINER" >/dev/null 2>&1 || true
+  fi
+  if [[ -s "$LOW_MEM_MARKER" ]]; then
+    write_status "failed_low_memory" "$(cat "$LOW_MEM_MARKER")"
+    recorded_stop=1
   fi
   if [[ $rc -ne 0 && "$recorded_stop" != 1 ]]; then
     write_status "failed" "exit_code_$rc"
@@ -66,8 +71,24 @@ for required in \
 done
 
 available_kib="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+total_kib="$(awk '/^MemTotal:/ {print $2}' /proc/meminfo)"
 if [[ -n "$available_kib" && "$available_kib" -lt 4194304 ]]; then
   write_status "not_run_low_memory" "MemAvailable_below_4_GiB"
+  recorded_stop=1
+  exit 8
+fi
+if [[ -z "$total_kib" ]] || [[ "$total_kib" -lt 5242880 ]]; then
+  write_status "not_run_low_memory" "WSL_total_RAM_below_5_GiB_or_unavailable"
+  recorded_stop=1
+  exit 8
+fi
+# Reserve 2 GiB for the WSL kernel, Docker daemon, and other user processes;
+# cap the ASKCOS container at 6 GiB even if WSL is later given more RAM.
+container_memory_kib=$(( total_kib - 2097152 ))
+(( container_memory_kib > 6291456 )) && container_memory_kib=6291456
+container_memory_mib=$(( container_memory_kib / 1024 ))
+if [[ "$container_memory_mib" -lt 3072 ]]; then
+  write_status "not_run_low_memory" "safe_container_limit_below_3_GiB"
   recorded_stop=1
   exit 8
 fi
@@ -109,7 +130,7 @@ else
 fi
 IMAGE_ID="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
 
-docker run -d --memory=8g --cpus=4 --name "$CONTAINER" -p 127.0.0.1:9901:9901 \
+docker run -d --memory="${container_memory_mib}m" --cpus=2 --name "$CONTAINER" -p 127.0.0.1:9901:9901 \
   -v "$REPO/app/resources:/app/context_recommender/app/resources" "$IMAGE" >/dev/null
 started=1
 monitor_resources() {
@@ -117,6 +138,13 @@ monitor_resources() {
     printf 'UTC=%s\n' "$(date -u +%FT%TZ)"
     free -h
     docker stats --no-stream --format 'container={{.Name}} memory={{.MemUsage}} cpu={{.CPUPerc}}' "$CONTAINER" 2>&1 || true
+    available_now_kib="$(awk '/^MemAvailable:/ {print $2}' /proc/meminfo)"
+    if [[ -n "$available_now_kib" && "$available_now_kib" -lt 2097152 ]]; then
+      echo "Host MemAvailable below 2 GiB at $(date -u +%FT%TZ); stopping ASKCOS container." | tee -a "$RESOURCE_LOG"
+      echo "MemAvailable_below_2_GiB" > "$LOW_MEM_MARKER"
+      docker stop --time 10 "$CONTAINER" >/dev/null 2>&1 || true
+      break
+    fi
     sleep 15
   done
 }
@@ -125,12 +153,18 @@ monitor_pid=$!
 
 ready=0
 for attempt in $(seq 1 180); do
+  [[ -s "$LOW_MEM_MARKER" ]] && break
   if curl --silent --show-error --fail --max-time 10 http://127.0.0.1:9901/health > "$HEALTH"; then
     ready=1
     break
   fi
   sleep 5
 done
+if [[ -s "$LOW_MEM_MARKER" ]]; then
+  write_status "failed_low_memory" "$(cat "$LOW_MEM_MARKER")"
+  recorded_stop=1
+  exit 8
+fi
 if [[ "$ready" != 1 ]]; then
   echo "ASKCOS health endpoint did not become ready within 15 minutes." >&2
   docker logs "$CONTAINER" >&2 || true

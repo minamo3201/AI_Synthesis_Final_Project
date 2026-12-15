@@ -18,7 +18,9 @@ Prepared `skill/synthesis-report/scripts/run_askcos_cpu_smoke.sh` without modify
 - mounts the already-extracted model resource tree (no model re-download), starts a CPU image with 8 GiB RAM / 4 CPU limits on localhost only, polls `/health` for at most 15 minutes, monitors host/container memory every 15 seconds, then retries the official README v2-FP sample POST with bounded curl retries/timeouts;
 - stores response, request, response SHA-256, status and build/service/resource logs under project deliverable paths and removes only the container it created.
 
-The request is the public example in the ASKCOS README, saved at `skill/synthesis-report/inputs/askcos_readme_v2_fp_smoke.json`. This is a technical smoke input, not candidate chemistry. Shell syntax was checked with Git for Windows Bash `-n`; execution was not attempted because Docker/WSL are absent.
+The request is the public example in the ASKCOS README, saved at `skill/synthesis-report/inputs/askcos_readme_v2_fp_smoke.json`. This is a technical smoke input, not candidate chemistry. Initial shell syntax was checked with Git for Windows Bash `-n`; WSL execution was not attempted because Docker is absent.
+
+After confirming this WSL reports 7.6 GiB total RAM, the wrapper was adjusted before first execution: it now reserves 2 GiB for the WSL kernel/daemon, caps the container at the lower of the remaining memory or 6 GiB, uses two CPUs, and stops the container if host MemAvailable falls below 2 GiB. The modified script passed `bash -n` inside Ubuntu WSL. This is a code check only; Docker build/service/inference remain unrun pending sudo-authenticated Docker Engine setup.
 
 ## Parrot CPU environment and runner
 
