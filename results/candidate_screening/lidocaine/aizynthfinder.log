@@ -1,0 +1,33 @@
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_model.onnx to uspto
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_templates.csv.gz to uspto
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_model.onnx to ringbreaker
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_templates.csv.gz to ringbreaker
+Loading filter policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_filter_model.onnx to uspto
+Loading stock from InMemoryInchiKeyQuery to zinc
+Selected as stock: zinc
+Compounds in stock: 17422831
+Selected as expansion policy: uspto
+Selected as filter policy: uspto
+Trees saved to <PROJECT_ROOT>\results\candidate_screening\lidocaine\aizynthfinder.json
+target: CCN(CC)CC(=O)Nc1c(C)cccc1C
+search time: 1.4868800640106201
+first solution time: 1.4868800640106201
+first solution iteration: 1
+number of nodes: 2
+max transforms: 1
+max children: 1
+number of routes: 1
+number of solved routes: 1
+top score: 0.9976287063411217
+is solved: True
+number of steps: 1
+number of precursors: 2
+number of precursors in stock: 2
+precursors in stock: Cc1cccc(C)c1NC(=O)CCl, CCNCC
+precursors not in stock:
+precursors availability: zinc;zinc
+policy used counts: {'uspto': 1}
+profiling: {'expansion_calls': 1, 'reactants_generations': 1, 'iterations': 1}
+
+
+  0%|          | 0/40 [00:00<?, ?it/s]

@@ -1,0 +1,40 @@
+{
+  "purpose": "Preliminary, non-final target comparison using PubChem structures and actual AiZynthFinder CPU searches. No candidate is selected by this file.",
+  "candidates": [
+    {
+      "id": "propranolol",
+      "name": "Propranolol (unspecified stereochemistry)",
+      "pubchem_cid": 4946,
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4946",
+      "smiles": "CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O"
+    },
+    {
+      "id": "lidocaine",
+      "name": "Lidocaine",
+      "pubchem_cid": 3676,
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3676",
+      "smiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C"
+    },
+    {
+      "id": "metoprolol",
+      "name": "Metoprolol (unspecified stereochemistry)",
+      "pubchem_cid": 4171,
+      "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4171",
+      "smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O"
+    }
+  ],
+  "model": {
+    "name": "AiZynthFinder",
+    "version": "4.4.1",
+    "repository": "https://github.com/MolecularAI/aizynthfinder",
+    "branch": "master",
+    "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+    "environment": ".venv/aizynthfinder",
+    "device": "CPU",
+    "iteration_limit": 40,
+    "time_limit_seconds": 60,
+    "wrapper_timeout_seconds": 90,
+    "max_transforms": 6,
+    "return_first": true
+  }
+}

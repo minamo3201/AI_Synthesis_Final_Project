@@ -1,0 +1,110 @@
+{
+  "inputs": {
+    "purpose": "Preliminary, non-final target comparison using PubChem structures and actual AiZynthFinder CPU searches. No candidate is selected by this file.",
+    "candidates": [
+      {
+        "id": "propranolol",
+        "name": "Propranolol (unspecified stereochemistry)",
+        "pubchem_cid": 4946,
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4946",
+        "smiles": "CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O"
+      },
+      {
+        "id": "lidocaine",
+        "name": "Lidocaine",
+        "pubchem_cid": 3676,
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/3676",
+        "smiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C"
+      },
+      {
+        "id": "metoprolol",
+        "name": "Metoprolol (unspecified stereochemistry)",
+        "pubchem_cid": 4171,
+        "pubchem_url": "https://pubchem.ncbi.nlm.nih.gov/compound/4171",
+        "smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O"
+      }
+    ],
+    "model": {
+      "name": "AiZynthFinder",
+      "version": "4.4.1",
+      "repository": "https://github.com/MolecularAI/aizynthfinder",
+      "branch": "master",
+      "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "environment": ".venv/aizynthfinder",
+      "device": "CPU",
+      "iteration_limit": 40,
+      "time_limit_seconds": 60,
+      "wrapper_timeout_seconds": 90,
+      "max_transforms": 6,
+      "return_first": true
+    }
+  },
+  "candidates": [
+    {
+      "id": "propranolol",
+      "name": "Propranolol (unspecified stereochemistry)",
+      "pubchem_cid": 4946,
+      "smiles": "CC(C)NCC(COC1=CC=CC2=CC=CC=C21)O",
+      "canonical_smiles": "CC(C)NCC(O)COc1cccc2ccccc12",
+      "formula": "C16H21NO2",
+      "status": "success",
+      "route_count": 2,
+      "top_route_solved": true,
+      "top_route_reaction_steps": 1,
+      "terminal_precursor_count": 2,
+      "terminal_precursors_in_stock": 2,
+      "all_terminal_precursors_in_stock": true,
+      "reaction_classes": [
+        "0.0 Unrecognized"
+      ],
+      "search_score": 0.9976287063411217,
+      "score_interpretation": "AiZynthFinder route-search score; not yield, probability, or experimental feasibility",
+      "result_path": "results\\candidate_screening\\propranolol\\aizynthfinder.json",
+      "status_path": "results\\candidate_screening\\propranolol\\aizynthfinder_status.json"
+    },
+    {
+      "id": "lidocaine",
+      "name": "Lidocaine",
+      "pubchem_cid": 3676,
+      "smiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+      "canonical_smiles": "CCN(CC)CC(=O)Nc1c(C)cccc1C",
+      "formula": "C14H22N2O",
+      "status": "success",
+      "route_count": 2,
+      "top_route_solved": true,
+      "top_route_reaction_steps": 1,
+      "terminal_precursor_count": 2,
+      "terminal_precursors_in_stock": 2,
+      "all_terminal_precursors_in_stock": true,
+      "reaction_classes": [
+        "0.0 Unrecognized"
+      ],
+      "search_score": 0.9976287063411217,
+      "score_interpretation": "AiZynthFinder route-search score; not yield, probability, or experimental feasibility",
+      "result_path": "results\\candidate_screening\\lidocaine\\aizynthfinder.json",
+      "status_path": "results\\candidate_screening\\lidocaine\\aizynthfinder_status.json"
+    },
+    {
+      "id": "metoprolol",
+      "name": "Metoprolol (unspecified stereochemistry)",
+      "pubchem_cid": 4171,
+      "smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O",
+      "canonical_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "formula": "C15H25NO3",
+      "status": "success",
+      "route_count": 4,
+      "top_route_solved": true,
+      "top_route_reaction_steps": 3,
+      "terminal_precursor_count": 4,
+      "terminal_precursors_in_stock": 4,
+      "all_terminal_precursors_in_stock": true,
+      "reaction_classes": [
+        "0.0 Unrecognized"
+      ],
+      "search_score": 0.9865529289315002,
+      "score_interpretation": "AiZynthFinder route-search score; not yield, probability, or experimental feasibility",
+      "result_path": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+      "status_path": "results\\candidate_screening\\metoprolol\\aizynthfinder_status.json"
+    }
+  ]
+}

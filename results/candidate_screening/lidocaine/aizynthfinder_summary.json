@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "input_smiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+  "raw_output": "results\\candidate_screening\\lidocaine\\aizynthfinder.json",
+  "stdout_log": "results\\candidate_screening\\lidocaine\\aizynthfinder.log",
+  "route_count": 2,
+  "top_route_solved": true,
+  "top_route_steps": 1,
+  "top_route_precursors": 2,
+  "top_route_precursors_in_stock": 2,
+  "top_route_search_score": 0.9976287063411217,
+  "score_note": "AiZynthFinder search score; not yield or experimental probability",
+  "model": "AiZynthFinder",
+  "version": "4.4.1"
+}

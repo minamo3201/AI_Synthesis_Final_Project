@@ -5,12 +5,13 @@ Updated: 2026-12-15 (Asia/Seoul)
 ## Current state
 
 - Correct root: `AI_Synthesis_Final_Project`.
-- Git branch: `main`; `origin` points at `https://github.com/minamo3201/AI_Synthesis_Final_Project.git`; read-only `git ls-remote --heads origin` returned no branch refs. Initial local commit: `0985cda`.
+- Git branch: `main`; `origin` points at `https://github.com/minamo3201/AI_Synthesis_Final_Project.git`; initial local commit: `0985cda`.
+- User authorized push of local commits; pre-push source/large-object scan passed and remote `main` now points to `a6d70dadd5c36c55032d22277ede720143a7edba`. Later commits, if any, are not yet pushed.
 - Six official source clones are present under `models/`; their commits and shallow/object-integrity checks are in `logs/repository_verification.md`.
 - Professor ZIP is extracted under `reference/` and ignored from Git. Its model results are reference-only.
 - `skill/synthesis-report/SKILL.md` and four professor-provided post-processing scripts are in the project-owned Skill directory.
 - Project reports currently contain environment inventories and planning, not the final chemistry report.
-- Host: Windows build 26300, Windows 11 Home per user environment, Python 3.12.10 x64 and Python 3.7.3 x86 only; RAM 15.69 GB, Intel Iris Xe, no NVIDIA CUDA. Conda, uv, Docker are not on PATH; WSL is not installed. Hypervisor/VBS is reported running while WMI virtualization capability flags were false, so firmware status is conflicting and not conclusively disabled. C: had about 106 GiB free at latest read-only check.
+- Host: CIM confirms Windows 11 Home, build 26300, SKU 101; registry's `ProductName=Windows 10 Home` is stale but `EditionID=Core` also confirms Home. Python 3.12.10 x64 and Python 3.7.3 x86 only; RAM 15.69 GB, Intel Iris Xe, no NVIDIA CUDA. Conda, uv, Docker are not on PATH; WSL is not installed. Hypervisor is active while WMI virtualization capability flags are false, so firmware status is conflicting. Feature-state queries require elevation; no UAC prompt, install, reboot, or BIOS change was attempted while user is away. Docker's current requirements list excludes Home; official Docker Desktop compatibility therefore remains unsupported/unestablished on this edition.
 - DRFP, Yield-BERT, AiZynthFinder, and SynthEx have isolated Python environments under ignored project/model paths. DRFP and Yield-BERT held-out metrics were recomputed from 225 and 1,188 stored prediction rows and matched recorded MAE. AiZynthFinder public assets were hash-verified; a non-drug smoke run found a solved one-step route. Parrot public archives were downloaded, CRC-checked, and extracted. ASKCOS official v1/v2 archives passed size, ETag, SHA-256, tar integrity and safe-path checks, then extracted under ignored resources: v1 8 files / 155,027,017 bytes; v2 27 files / 3,128,613,535 bytes. ASKCOS remains uninstalled/unrun pending WSL/Docker. SynthEx schemas, ReactionJSON/RouteJSON validation, transforms, and schema export ran on CPU; its supplied end-to-end offline demo fails on Windows at raw checkpoint SHA-256 verification, so it produced no accepted route result. No selected-drug inference yet.
 - Solar Pro 4 quota is reported exhausted; do not call it. Final report must wait for user confirmation when all other work is complete.
 
@@ -27,20 +28,22 @@ Updated: 2026-12-15 (Asia/Seoul)
 - Inspected ASKCOS container/dependency/model paths. Its official Dockerfile targets a Linux CPU service; official v1/v2 model archives have been downloaded and integrity-checked (see the next bullet).
 - Extracted verified ASKCOS v1/v2 archives under ignored model resources and checked actual file counts and expanded byte totals; retained original archives. Package installation, container build and inference are not yet performed.
 - Recomputed held-out MAE from stored rows: DRFP 225 rows / 20.804731 percentage points; Yield-BERT 1,188 rows / 4.209542 percentage points. These are benchmark results, not target-drug yield claims.
+- Preliminary target comparison: PubChem propranolol, lidocaine and metoprolol structures passed RDKit parsing and were sequentially searched on AiZynthFinder CPU. All three top routes are marked solved with terminal leaves in the ZINC snapshot: propranolol 1 step (2/2), lidocaine 1 step (2/2), metoprolol 3 steps (4/4). Every reaction class is `0.0 Unrecognized`; the outputs require chemistry review. No final target was chosen. Inputs, raw routes, timeout/status files, CSV/JSON summary and structure figure are in `results/candidate_screening/`; analysis is in `report/candidate_screening_2026-12-15.md`.
 
 ## Current blockers / gates
 
 - Local Git commits use project-only nonpersonal identity `Codex (AI Synthesis Project) <codex@localhost>`; no email or user/host identity is exposed.
-- WSL2/Docker system setup is needed for ASKCOS and Parrot. Official installers are prepared and signature-verified, but not run. WSL is absent. Hypervisor/VBS is active but WMI flags conflict; optional-feature inspection failed without elevation. Do not change firmware settings or reboot without confirmation.
+- WSL2/Ubuntu setup is needed for ASKCOS and Parrot. User authorized installation, but the available shell is not elevated: Windows optional-feature queries returned “requires elevation.” No UAC window was opened and no install/reboot was forced while the user is away. At a user-present elevated session, run the read-only feature check then `wsl --install -d Ubuntu-24.04`; if restart is requested, save state and ask before reboot. Windows 11 Home is not listed in Docker's current Windows WSL-backend support table; investigate official Docker Engine inside Ubuntu as the alternative. Details: `logs/wsl_and_remote_push_2026-12-15.md`.
 - Yield-BERT completed a CPU run on the official `FullCV_01` held-out set: 2,767 training / 1,188 test rows, MAE 4.209542 percentage points, R-squared 0.948237. Saved checkpoint reference R-squared is 0.948535. Result JSON, scatter figure, summary CSV, runner, and pinned environment are saved. This is an HTE benchmark, not a drug-route estimate.
 - User authorized official project downloads up to 5 GB per file and package installs. Downloads above 5 GB, paid APIs, and credentials/login still require confirmation.
 - Final drug selection and final Solar Pro 4 report generation require user confirmation.
 
 ## Next actions
 
-  1. Obtain confirmation before administrator WSL setup and any required reboot. First run the elevated read-only optional-feature check to resolve WSL/VirtualMachinePlatform states; install Ubuntu 24.04 only after confirmation. Then install Docker Desktop and run ASKCOS CPU service and Parrot CPU inference sequentially.
-  3. Resume SynthEx troubleshooting or request a Gemini key/budget only if live planning is needed; no API call is permitted without credentials/paid-use confirmation.
-  4. Prepare candidate comparison criteria, but ask before final drug selection. Keep Solar Pro 4 and GitHub push gated.
+  1. At a user-present elevated session, run the approved read-only WSL/VirtualMachinePlatform feature query, then install Ubuntu 24.04. If Windows requests restart, save work and ask first. Do not change BIOS/UEFI settings without approval.
+  2. In Ubuntu WSL, assess Docker Engine installation from Docker's official Ubuntu apt repository (supports Ubuntu 24.04); this avoids the current Windows Home Docker Desktop support gap. The Linux installation uses `sudo`. Then run ASKCOS CPU service and Parrot CPU inference sequentially with timeouts and memory monitoring.
+  3. Retry SynthEx's unchanged offline demo on Linux/WSL and record whether the Windows newline/digest issue is resolved. Live Gemini requires a key and may incur cost, so wait for explicit approval.
+  4. Review candidate route chemistry and run condition models when available. Ask before final drug selection. Solar Pro 4 remains disabled. The authorized push through `a6d70da` is complete; any subsequent commits need review/authorization before another push.
 
 
 ## DRFP benchmark completed 2026-12-14

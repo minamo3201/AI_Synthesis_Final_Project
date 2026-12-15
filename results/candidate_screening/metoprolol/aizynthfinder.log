@@ -1,0 +1,33 @@
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_model.onnx to uspto
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_templates.csv.gz to uspto
+Loading template-based expansion policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_model.onnx to ringbreaker
+Loading templates from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_ringbreaker_templates.csv.gz to ringbreaker
+Loading filter policy model from <PROJECT_ROOT>\.cache\model-assets\aizynthfinder\uspto_filter_model.onnx to uspto
+Loading stock from InMemoryInchiKeyQuery to zinc
+Selected as stock: zinc
+Compounds in stock: 17422831
+Selected as expansion policy: uspto
+Selected as filter policy: uspto
+Trees saved to <PROJECT_ROOT>\results\candidate_screening\metoprolol\aizynthfinder.json
+target: COCCc1ccc(OCC(O)CNC(C)C)cc1
+search time: 1.6306188106536865
+first solution time: 1.6306188106536865
+first solution iteration: 1
+number of nodes: 4
+max transforms: 3
+max children: 1
+number of routes: 1
+number of solved routes: 1
+top score: 0.9865529289315002
+is solved: True
+number of steps: 3
+number of precursors: 4
+number of precursors in stock: 4
+precursors in stock: CC(C)N, COCCc1ccc(O)cc1, C=CCCl, O=C(OO)c1cccc(Cl)c1
+precursors not in stock:
+precursors availability: zinc;zinc;zinc;zinc
+policy used counts: {'uspto': 3}
+profiling: {'expansion_calls': 3, 'reactants_generations': 3, 'iterations': 1}
+
+
+  0%|          | 0/40 [00:00<?, ?it/s]

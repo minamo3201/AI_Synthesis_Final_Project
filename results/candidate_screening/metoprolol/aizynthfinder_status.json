@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "input_smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O",
+  "elapsed_process_timeout_seconds": 90,
+  "result": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+  "summary": "results\\candidate_screening\\metoprolol\\aizynthfinder_summary.json",
+  "log": "results\\candidate_screening\\metoprolol\\aizynthfinder.log"
+}

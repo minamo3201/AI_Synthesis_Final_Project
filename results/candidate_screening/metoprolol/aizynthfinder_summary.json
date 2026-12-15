@@ -1,0 +1,15 @@
+{
+  "status": "success",
+  "input_smiles": "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O",
+  "raw_output": "results\\candidate_screening\\metoprolol\\aizynthfinder.json",
+  "stdout_log": "results\\candidate_screening\\metoprolol\\aizynthfinder.log",
+  "route_count": 4,
+  "top_route_solved": true,
+  "top_route_steps": 3,
+  "top_route_precursors": 4,
+  "top_route_precursors_in_stock": 4,
+  "top_route_search_score": 0.9865529289315002,
+  "score_note": "AiZynthFinder search score; not yield or experimental probability",
+  "model": "AiZynthFinder",
+  "version": "4.4.1"
+}

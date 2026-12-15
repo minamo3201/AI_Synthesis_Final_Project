@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "input_smiles": "CCN(CC)CC(=O)NC1=C(C=CC=C1C)C",
+  "elapsed_process_timeout_seconds": 90,
+  "result": "results\\candidate_screening\\lidocaine\\aizynthfinder.json",
+  "summary": "results\\candidate_screening\\lidocaine\\aizynthfinder_summary.json",
+  "log": "results\\candidate_screening\\lidocaine\\aizynthfinder.log"
+}
