@@ -1,0 +1,7 @@
+Phase=build; UTC=2026-12-15T14:53:06Z; RAM=
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       789Mi       6.0Gi       4.1Mi       1.0Gi       6.8Gi
+Swap:          2.0Gi       328Ki       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             217G  128G   89G  60% /mnt/c
+Reusing image with verified source commit d3422bf7681d6dd62abec214ac2ddbb319d6031f.

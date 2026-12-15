@@ -24,6 +24,14 @@ Lidocaine은 강한 대안이다. 다만 확보된 AiZynth 경로는 advanced ch
 
 이 제안은 **사용자 확인을 기다리는 잠정 순위**다. ASKCOS 실행 가능 여부와 추가 독립 합성 자료를 확인한 뒤 최종 선정 요청을 해야 한다. 실제 제조 가능성, 안전성 또는 최적 공정을 입증한 결과가 아니다.
 
+## 2026-12-16 ASKCOS 및 특허 수율 추가 증거
+
+ASKCOS Docker CPU inference가 Metoprolol 두 문헌 단계에서 모두 성공했다. Glycidylation 반응의 top-1 condition에는 물과 sodium hydroxide가 포함되고, epoxide-opening 반응의 top-1 condition은 추가 agent가 없다. Parrot의 동일 두 반응 top-1 결과는 각각 물/수산화나트륨, isopropanol이다. 이들은 조건 추천이며 점수는 수율이 아니다. ASKCOS 온도 단위는 응답에서 확인되지 않았다.
+
+US6252113B1은 glycidyl ether 중간체의 이론 수율 약 80%(GC 순도 98%)와 metoprolol base의 이론 수율 약 95%(순도 96%)를 보고한다. 해당 값은 실험 특허 데이터이고 모델 출력이 아니다. 응답 원본과 비교는 `report/metoprolol_model_patent_comparison_2026-12-16.md` 및 `results/candidate_screening/metoprolol_model_patent_condition_comparison.csv`를 본다.
+
+이에 따라 Metoprolol의 문헌 지지되는 두-step 사례가 더 강해졌지만, **최종 약물은 여전히 확정되지 않았다**. ASKCOS 결과가 특허를 독립적으로 재현하거나 실험 수율을 예측했다고 주장하지 않는다.
+
 ## 출처 및 원자료
 
 - AiZynthFinder raw trees and summary: `results/candidate_screening/`

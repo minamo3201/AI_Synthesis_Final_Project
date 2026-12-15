@@ -90,3 +90,13 @@ failures.md                실패, 미실행, 원인, 해결 시도
 - DRFP 공식 AZ split 0 held-out 결과: `results/drfp_reference_dataset/heldout_metrics.json`. 비교표와 MAE 그림은 같은 폴더에 있다. 이 벤치마크는 약물 경로별 수율 예측이 아니다.
 - Yield-BERT 공식 `FullCV_01_split_2768` checkpoint를 사용해 Buchwald–Hartwig HTE held-out 1,188건을 CPU에서 실행했다. 결과는 `results/yieldbert_reference_dataset/heldout_metrics.json`, 그림은 `benchmark_prediction_scatter.png`다. MAE는 4.209542 percentage points, R²는 0.948237이며 checkpoint의 저장 평가 R² 0.948535는 참고값으로 별도 표시한다.
 - 이 두 실행은 공식 데이터의 벤치마크다. 선택된 약물의 합성 결과로 전용하거나 재해석하지 않는다.
+
+# 2026-12-16 추가 실행 기록
+
+- ASKCOS context recommender source commit `d3422bf7681d6dd62abec214ac2ddbb319d6031f`를 기존 Docker image/weights로 WSL2 CPU에서 실행했다. `/health` 및 README input smoke, Metoprolol glycidylation, epoxide opening 각각의 inference 요청이 성공했고 각 응답은 top-10 조건 목록이다. 원본 request/response/status/hash는 `results/model_smoke_tests/askcos/`에 저장했다.
+- ASKCOS Docker build에서 BuildKit이 `buildx` plugin 부재로 실패했다. project runner가 plugin을 확인해 legacy builder fallback을 선택하도록 수정했고, 이후 이미지 build와 API inference가 성공했다. Docker image/build/service/resource log는 `logs/askcos_docker_*.log`에 남아 있다. 빌드 중 일부 upstream pinned dependency incompatibility 경고가 있었고 service runtime에서 SciPy/NumPy warning도 보였다. 수정은 upstream clone이 아니라 project runner 한정이다.
+- 두 Metoprolol 조건 입력은 `inputs/askcos_metoprolol_step2_fp.json`, `inputs/askcos_metoprolol_step3_fp.json`이다. 비교 표·그림·출력 해시 검증은 `scripts/build_metoprolol_evidence.py`를 사용한다. runner 실행 예: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py` (프로젝트 AiZynthFinder Windows venv에는 RDKit/Matplotlib/Pillow가 준비되어 있음).
+- ASKCOS 및 Parrot 점수는 조건 순위 지표이며 수율이 아니다. ASKCOS 응답 temperature/amount 단위는 API 원본에서 확인하지 못했으므로 unknown으로 기록하고 숫자에 단위를 추정하지 않는다.
+- US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
+- 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 후보는 확정하지 않았고 Solar Pro 4 및 paid API를 호출하지 않았다.
+- 최종 근거자료가 준비되면 Solar Pro 4가 이 Skill과 evidence를 읽고 최종 Markdown 보고서를 생성한다. 최종 문장을 사람이 직접 편집하지 않는다. Solar 생성 후 프로젝트 변환기 `skill/synthesis-report/scripts/md_to_docx.py`로 DOCX를 만들고 `validate_docx_artifact.py`로 이미지/표 존재와 파일 열림을 확인한다. Report converter 환경은 `environments/report-docx-windows.lock.txt`에 고정한다. PDF로 변환한 후 렌더된 페이지 수가 20 이하인지 별도 확인한다. 현재 converter smoke test는 supporting analysis 문서만 사용했고 최종 보고서를 생성하지 않았다.

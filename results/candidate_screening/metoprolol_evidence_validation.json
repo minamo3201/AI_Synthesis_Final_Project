@@ -1,0 +1,51 @@
+{
+  "status": "success",
+  "date": "2026-12-16",
+  "checks": [
+    {
+      "evidence": "results\\model_smoke_tests\\askcos\\metoprolol_step2_response_20261215_145218_14390.json",
+      "status": "success",
+      "response_count": 10,
+      "sha256": "55c1f18f96b3fef4457cd18f4098723ca7de94e116290dcf26f1c370fa7140e4",
+      "status_record": "results\\model_smoke_tests\\askcos\\status_20261215_145218_14390.json"
+    },
+    {
+      "evidence": "results\\model_smoke_tests\\askcos\\metoprolol_step3_response_20261215_145306_14911.json",
+      "status": "success",
+      "response_count": 10,
+      "sha256": "1a41352684da3aa659bd772a06a0286066a435fac27715489b4a2040a41ad51c",
+      "status_record": "results\\model_smoke_tests\\askcos\\status_20261215_145306_14911.json"
+    },
+    {
+      "evidence": "results\\mopac_metoprolol\\metoprolol.out",
+      "status": "success",
+      "gradient_norm": 0.09361,
+      "sha256": "1d55f622818bf1f74693128013f5ce974efc8558e9fca5367bca73ac60da88f9"
+    },
+    {
+      "evidence": "results\\mopac_metoprolol\\4_2_methoxyethyl_phenol.out",
+      "status": "success",
+      "gradient_norm": 0.09726,
+      "sha256": "d1e5743435168ccce77eb362d2063d58b26b9fffdc5f1a3f566cc8bbb42cad7b"
+    },
+    {
+      "evidence": "results\\mopac_metoprolol\\epichlorohydrin.out",
+      "status": "success",
+      "gradient_norm": 0.06998,
+      "sha256": "8dcc1f9d07313d77b96cf1754d862820f0224de7358f6ecf55a10385788a66e4"
+    },
+    {
+      "evidence": "results\\mopac_metoprolol\\isopropylamine.out",
+      "status": "success",
+      "gradient_norm": 0.07571,
+      "sha256": "2fc0a6afc2f32354034ba55245c53006f613517e4924cad132cb3f48e7cd39fd"
+    },
+    {
+      "evidence": "results\\mopac_metoprolol\\metoprolol_glycidyl_ether_intermediate.out",
+      "status": "success",
+      "gradient_norm": 0.09558,
+      "sha256": "da55c578dcdd32307dee31e2c98465b2a882a3f08b124b9ab35c969083eb8780"
+    }
+  ],
+  "interpretation": "Raw output hashes and recorded completion markers verified; no new model or MOPAC calculations were run."
+}

@@ -1,0 +1,14 @@
+Phase=build; UTC=2026-12-15T14:41:39Z; RAM=
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       603Mi       6.8Gi       4.2Mi       370Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             217G  122G   95G  57% /mnt/c
+Docker build attempt 1/2; cached layers are retained for retry.
+ERROR: BuildKit is enabled but the buildx component is missing or broken.
+       Install the buildx component to build images with BuildKit:
+       https://docs.docker.com/go/buildx/
+Docker build attempt 2/2; cached layers are retained for retry.
+ERROR: BuildKit is enabled but the buildx component is missing or broken.
+       Install the buildx component to build images with BuildKit:
+       https://docs.docker.com/go/buildx/

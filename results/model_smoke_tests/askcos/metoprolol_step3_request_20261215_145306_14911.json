@@ -1,0 +1,5 @@
+{
+  "smiles": "CC(C)N.COCCc1ccc(OCC2CO2)cc1>>COCCc1ccc(OCC(O)CNC(C)C)cc1",
+  "reagents": [],
+  "n_conditions": 10
+}

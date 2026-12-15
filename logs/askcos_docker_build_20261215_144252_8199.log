@@ -1,0 +1,1277 @@
+Phase=build; UTC=2026-12-15T14:42:52Z; RAM=
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       594Mi       6.8Gi       4.2Mi       370Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             217G  122G   95G  57% /mnt/c
+Docker buildx is unavailable; falling back to the built-in legacy builder.
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            BuildKit is currently disabled; enable it by removing the DOCKER_BUILDKIT=0
+            environment-variable.
+
+Sending build context to Docker daemon  286.2kB
+
+Step 1/13 : FROM docker.io/mambaorg/micromamba:2.9.0-debian13-slim
+2.9.0-debian13-slim: Pulling from mambaorg/micromamba
+cb50145d14de: Pulling fs layer
+6de623500de5: Pulling fs layer
+914a57f33049: Pulling fs layer
+a1f3d0c992dd: Pulling fs layer
+c08ab6871d56: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+56793f3e1de8: Pulling fs layer
+79d7675448ad: Pulling fs layer
+5e7b4b46d28f: Pulling fs layer
+dc0436b4ef3e: Pulling fs layer
+f2be67225471: Pulling fs layer
+cb50145d14de: Download complete
+5e7b4b46d28f: Download complete
+6de623500de5: Download complete
+c08ab6871d56: Download complete
+79d7675448ad: Download complete
+914a57f33049: Download complete
+a1f3d0c992dd: Download complete
+4f4fb700ef54: Download complete
+56793f3e1de8: Download complete
+44136fa355b3: Download complete
+6f866c72dce6: Download complete
+dc0436b4ef3e: Download complete
+f2be67225471: Download complete
+f2be67225471: Pull complete
+dc0436b4ef3e: Pull complete
+5e7b4b46d28f: Pull complete
+6de623500de5: Pull complete
+c08ab6871d56: Pull complete
+79d7675448ad: Pull complete
+914a57f33049: Pull complete
+a1f3d0c992dd: Pull complete
+4f4fb700ef54: Pull complete
+56793f3e1de8: Pull complete
+cb50145d14de: Pull complete
+Digest: sha256:7b93def90e48d6d7744938e31c29172e03b19bc9f56f0db512039f18efd21529
+Status: Downloaded newer image for mambaorg/micromamba:2.9.0-debian13-slim
+ ---> 7b93def90e48
+Step 2/13 : USER root
+ ---> Running in 887a8b1d8bc9
+ ---> Removed intermediate container 887a8b1d8bc9
+ ---> 22236487cf8f
+Step 3/13 : ARG MAMBA_DOCKERFILE_ACTIVATE=1
+ ---> Running in f44649c589c6
+ ---> Removed intermediate container f44649c589c6
+ ---> ddd3c1cb8ba5
+Step 4/13 : RUN apt update && apt -y install git gcc g++ make patchelf
+ ---> Running in e02305ff1ff2
+[91m
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+[0mGet:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 Packages [9679 kB]
+Get:5 http://deb.debian.org/debian trixie-updates/main amd64 Packages [1108 B]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 Packages [329 kB]
+Fetched 10.2 MB in 3s (3746 kB/s)
+Reading package lists...
+Building dependency tree...
+Reading state information...
+12 packages can be upgraded. Run 'apt list --upgradable' to see them.
+[91m
+WARNING: apt does not have a stable CLI interface. Use with caution in scripts.
+
+[0mReading package lists...
+Building dependency tree...
+Reading state information...
+Upgrading:
+  libc-bin  libc6  libssl3t64  openssl-provider-legacy
+
+Installing:
+  g++  gcc  git  make  patchelf
+
+Installing dependencies:
+  adduser                    liberror-perl             libquadmath0
+  binutils                   libexpat1                 librtmp1
+  binutils-common            libffi8                   libsasl2-2
+  binutils-x86-64-linux-gnu  libfido2-1                libsasl2-modules
+  ca-certificates            libgcc-14-dev             libsasl2-modules-db
+  cpp                        libgdbm-compat4t64        libsframe1
+  cpp-14                     libgdbm6t64               libssh2-1t64
+  cpp-14-x86-64-linux-gnu    libgnutls30t64            libstdc++-14-dev
+  cpp-x86-64-linux-gnu       libgomp1                  libtasn1-6
+  g++-14                     libgprofng0               libtsan2
+  g++-14-x86-64-linux-gnu    libgssapi-krb5-2          libubsan1
+  g++-x86-64-linux-gnu       libhwasan0                libunistring5
+  gcc-14                     libidn2-0                 libx11-6
+  gcc-14-x86-64-linux-gnu    libisl23                  libx11-data
+  gcc-x86-64-linux-gnu       libitm1                   libxau6
+  git-man                    libjansson4               libxcb1
+  krb5-locales               libk5crypto3              libxdmcp6
+  less                       libkeyutils1              libxext6
+  libasan8                   libkrb5-3                 libxmuu1
+  libatomic1                 libkrb5support0           linux-libc-dev
+  libbinutils                libldap-common            manpages
+  libbrotli1                 libldap2                  manpages-dev
+  libc-dev-bin               liblsan0                  netbase
+  libc6-dev                  libmpc3                   openssh-client
+  libcbor0.10                libmpfr6                  openssl
+  libcc1-0                   libnghttp2-14             patch
+  libcom-err2                libnghttp3-9              perl
+  libcrypt-dev               libngtcp2-16              perl-modules-5.40
+  libctf-nobfd0              libngtcp2-crypto-gnutls8  publicsuffix
+  libctf0                    libp11-kit0               rpcsvc-proto
+  libcurl3t64-gnutls         libperl5.40               xauth
+  libedit2                   libpsl5t64
+
+Suggested packages:
+  liblocale-gettext-perl  git-cvs
+  cron                    git-mediawiki
+  quota                   git-svn
+  binutils-doc            libc-devtools
+  gprofng-gui             glibc-doc
+  binutils-gold           gdbm-l10n
+  cpp-doc                 gnutls-bin
+  gcc-14-locales          krb5-doc
+  cpp-14-doc              krb5-user
+  g++-multilib            sensible-utils
+  g++-14-multilib         libsasl2-modules-gssapi-mit
+  gcc-14-doc              | libsasl2-modules-gssapi-heimdal
+  gcc-multilib            libsasl2-modules-ldap
+  autoconf                libsasl2-modules-otp
+  automake                libsasl2-modules-sql
+  libtool                 libstdc++-14-doc
+  flex                    make-doc
+  bison                   man-browser
+  gdb                     keychain
+  gcc-doc                 libpam-ssh
+  gcc-14-multilib         monkeysphere
+  gdb-x86-64-linux-gnu    ssh-askpass
+  gettext-base            ed
+  git-doc                 diffutils-doc
+  git-email               perl-doc
+  git-gui                 libterm-readline-gnu-perl
+  gitk                    | libterm-readline-perl-perl
+  gitweb                  libtap-harness-archive-perl
+
+Summary:
+  Upgrading: 4, Installing: 100, Removing: 0, Not Upgrading: 8
+  Download size: 111 MB
+  Space needed: 420 MB / 1019 GB available
+
+Get:1 http://deb.debian.org/debian-security trixie-security/main amd64 libc6 amd64 2.41-12+deb13u6 [2853 kB]
+Get:2 http://deb.debian.org/debian-security trixie-security/main amd64 libc-bin amd64 2.41-12+deb13u6 [640 kB]
+Get:3 http://deb.debian.org/debian trixie/main amd64 libexpat1 amd64 2.9.0-1~deb13u1 [126 kB]
+Get:4 http://deb.debian.org/debian trixie/main amd64 adduser all 3.152 [191 kB]
+Get:5 http://deb.debian.org/debian-security trixie-security/main amd64 openssl-provider-legacy amd64 3.5.10-1~deb13u1 [326 kB]
+Get:6 http://deb.debian.org/debian-security trixie-security/main amd64 libssl3t64 amd64 3.5.10-1~deb13u1 [2472 kB]
+Get:7 http://deb.debian.org/debian trixie/main amd64 less amd64 668-1 [161 kB]
+Get:8 http://deb.debian.org/debian trixie/main amd64 netbase all 6.5 [12.4 kB]
+Get:9 http://deb.debian.org/debian-security trixie-security/main amd64 openssl amd64 3.5.10-1~deb13u1 [1524 kB]
+Get:10 http://deb.debian.org/debian trixie/main amd64 ca-certificates all 20250419+deb13u1 [161 kB]
+Get:11 http://deb.debian.org/debian-security trixie-security/main amd64 krb5-locales all 1.21.3-5+deb13u2 [102 kB]
+Get:12 http://deb.debian.org/debian trixie/main amd64 manpages all 6.9.1-1 [1393 kB]
+Get:13 http://deb.debian.org/debian trixie/main amd64 libedit2 amd64 3.1-20250104-1 [93.8 kB]
+Get:14 http://deb.debian.org/debian trixie/main amd64 libcbor0.10 amd64 0.10.2-2 [28.3 kB]
+Get:15 http://deb.debian.org/debian trixie/main amd64 libfido2-1 amd64 1.15.0-1+b1 [78.7 kB]
+Get:16 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5support0 amd64 1.21.3-5+deb13u2 [34.0 kB]
+Get:17 http://deb.debian.org/debian trixie/main amd64 libcom-err2 amd64 1.47.2-3+b12 [25.0 kB]
+Get:18 http://deb.debian.org/debian-security trixie-security/main amd64 libk5crypto3 amd64 1.21.3-5+deb13u2 [82.0 kB]
+Get:19 http://deb.debian.org/debian trixie/main amd64 libkeyutils1 amd64 1.6.3-6 [9456 B]
+Get:20 http://deb.debian.org/debian-security trixie-security/main amd64 libkrb5-3 amd64 1.21.3-5+deb13u2 [328 kB]
+Get:21 http://deb.debian.org/debian-security trixie-security/main amd64 libgssapi-krb5-2 amd64 1.21.3-5+deb13u2 [139 kB]
+Get:22 http://deb.debian.org/debian trixie/main amd64 openssh-client amd64 1:10.0p1-7+deb13u4 [990 kB]
+Get:23 http://deb.debian.org/debian trixie/main amd64 perl-modules-5.40 all 5.40.1-6+deb13u1 [3014 kB]
+Get:24 http://deb.debian.org/debian trixie/main amd64 libgdbm6t64 amd64 1.24-2 [75.2 kB]
+Get:25 http://deb.debian.org/debian trixie/main amd64 libgdbm-compat4t64 amd64 1.24-2 [50.3 kB]
+Get:26 http://deb.debian.org/debian trixie/main amd64 libperl5.40 amd64 5.40.1-6+deb13u1 [4326 kB]
+Get:27 http://deb.debian.org/debian trixie/main amd64 perl amd64 5.40.1-6+deb13u1 [268 kB]
+Get:28 http://deb.debian.org/debian trixie/main amd64 libsframe1 amd64 2.44-3 [78.4 kB]
+Get:29 http://deb.debian.org/debian trixie/main amd64 binutils-common amd64 2.44-3 [2509 kB]
+Get:30 http://deb.debian.org/debian trixie/main amd64 libbinutils amd64 2.44-3 [534 kB]
+Get:31 http://deb.debian.org/debian trixie/main amd64 libgprofng0 amd64 2.44-3 [808 kB]
+Get:32 http://deb.debian.org/debian trixie/main amd64 libctf-nobfd0 amd64 2.44-3 [156 kB]
+Get:33 http://deb.debian.org/debian trixie/main amd64 libctf0 amd64 2.44-3 [88.6 kB]
+Get:34 http://deb.debian.org/debian trixie/main amd64 libjansson4 amd64 2.14-2+b3 [39.8 kB]
+Get:35 http://deb.debian.org/debian trixie/main amd64 binutils-x86-64-linux-gnu amd64 2.44-3 [1014 kB]
+Get:36 http://deb.debian.org/debian trixie/main amd64 binutils amd64 2.44-3 [265 kB]
+Get:37 http://deb.debian.org/debian trixie/main amd64 libisl23 amd64 0.27-1 [659 kB]
+Get:38 http://deb.debian.org/debian trixie/main amd64 libmpfr6 amd64 4.2.2-1 [729 kB]
+Get:39 http://deb.debian.org/debian trixie/main amd64 libmpc3 amd64 1.3.1-1+b3 [52.2 kB]
+Get:40 http://deb.debian.org/debian trixie/main amd64 cpp-14-x86-64-linux-gnu amd64 14.2.0-19 [11.0 MB]
+Get:41 http://deb.debian.org/debian trixie/main amd64 cpp-14 amd64 14.2.0-19 [1280 B]
+Get:42 http://deb.debian.org/debian trixie/main amd64 cpp-x86-64-linux-gnu amd64 4:14.2.0-1 [4840 B]
+Get:43 http://deb.debian.org/debian trixie/main amd64 cpp amd64 4:14.2.0-1 [1568 B]
+Get:44 http://deb.debian.org/debian trixie/main amd64 libcc1-0 amd64 14.2.0-19 [42.8 kB]
+Get:45 http://deb.debian.org/debian trixie/main amd64 libgomp1 amd64 14.2.0-19 [137 kB]
+Get:46 http://deb.debian.org/debian trixie/main amd64 libitm1 amd64 14.2.0-19 [26.0 kB]
+Get:47 http://deb.debian.org/debian trixie/main amd64 libatomic1 amd64 14.2.0-19 [9308 B]
+Get:48 http://deb.debian.org/debian trixie/main amd64 libasan8 amd64 14.2.0-19 [2725 kB]
+Get:49 http://deb.debian.org/debian trixie/main amd64 liblsan0 amd64 14.2.0-19 [1204 kB]
+Get:50 http://deb.debian.org/debian trixie/main amd64 libtsan2 amd64 14.2.0-19 [2460 kB]
+Get:51 http://deb.debian.org/debian trixie/main amd64 libubsan1 amd64 14.2.0-19 [1074 kB]
+Get:52 http://deb.debian.org/debian trixie/main amd64 libhwasan0 amd64 14.2.0-19 [1488 kB]
+Get:53 http://deb.debian.org/debian trixie/main amd64 libquadmath0 amd64 14.2.0-19 [145 kB]
+Get:54 http://deb.debian.org/debian trixie/main amd64 libgcc-14-dev amd64 14.2.0-19 [2672 kB]
+Get:55 http://deb.debian.org/debian trixie/main amd64 gcc-14-x86-64-linux-gnu amd64 14.2.0-19 [21.4 MB]
+Get:56 http://deb.debian.org/debian trixie/main amd64 gcc-14 amd64 14.2.0-19 [540 kB]
+Get:57 http://deb.debian.org/debian trixie/main amd64 gcc-x86-64-linux-gnu amd64 4:14.2.0-1 [1436 B]
+Get:58 http://deb.debian.org/debian trixie/main amd64 gcc amd64 4:14.2.0-1 [5136 B]
+Get:59 http://deb.debian.org/debian-security trixie-security/main amd64 libc-dev-bin amd64 2.41-12+deb13u6 [61.0 kB]
+Get:60 http://deb.debian.org/debian-security trixie-security/main amd64 linux-libc-dev all 6.12.121-1 [3173 kB]
+Get:61 http://deb.debian.org/debian trixie/main amd64 libcrypt-dev amd64 1:4.4.38-1 [119 kB]
+Get:62 http://deb.debian.org/debian trixie/main amd64 rpcsvc-proto amd64 1.4.3-1 [63.3 kB]
+Get:63 http://deb.debian.org/debian-security trixie-security/main amd64 libc6-dev amd64 2.41-12+deb13u6 [1993 kB]
+Get:64 http://deb.debian.org/debian trixie/main amd64 libstdc++-14-dev amd64 14.2.0-19 [2376 kB]
+Get:65 http://deb.debian.org/debian trixie/main amd64 g++-14-x86-64-linux-gnu amd64 14.2.0-19 [12.1 MB]
+Get:66 http://deb.debian.org/debian trixie/main amd64 g++-14 amd64 14.2.0-19 [22.5 kB]
+Get:67 http://deb.debian.org/debian trixie/main amd64 g++-x86-64-linux-gnu amd64 4:14.2.0-1 [1200 B]
+Get:68 http://deb.debian.org/debian trixie/main amd64 g++ amd64 4:14.2.0-1 [1344 B]
+Get:69 http://deb.debian.org/debian trixie/main amd64 libbrotli1 amd64 1.1.0-2+deb13u1 [304 kB]
+Get:70 http://deb.debian.org/debian trixie/main amd64 libunistring5 amd64 1.3-2 [477 kB]
+Get:71 http://deb.debian.org/debian trixie/main amd64 libidn2-0 amd64 2.3.8-2 [109 kB]
+Get:72 http://deb.debian.org/debian trixie/main amd64 libffi8 amd64 3.4.8-2 [24.1 kB]
+Get:73 http://deb.debian.org/debian trixie/main amd64 libp11-kit0 amd64 0.25.5-3 [425 kB]
+Get:74 http://deb.debian.org/debian trixie/main amd64 libtasn1-6 amd64 4.20.0-2+deb13u1 [50.1 kB]
+Get:75 http://deb.debian.org/debian trixie/main amd64 libgnutls30t64 amd64 3.8.9-3+deb13u4 [1469 kB]
+Get:76 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules-db amd64 2.1.28+dfsg1-9 [19.8 kB]
+Get:77 http://deb.debian.org/debian trixie/main amd64 libsasl2-2 amd64 2.1.28+dfsg1-9 [57.5 kB]
+Get:78 http://deb.debian.org/debian trixie/main amd64 libldap2 amd64 2.6.10+dfsg-1 [194 kB]
+Get:79 http://deb.debian.org/debian trixie/main amd64 libnghttp2-14 amd64 1.64.0-1.1+deb13u2 [75.4 kB]
+Get:80 http://deb.debian.org/debian trixie/main amd64 libnghttp3-9 amd64 1.8.0-1 [67.7 kB]
+Get:81 http://deb.debian.org/debian trixie/main amd64 libngtcp2-16 amd64 1.11.0-1+deb13u1 [132 kB]
+Get:82 http://deb.debian.org/debian trixie/main amd64 libngtcp2-crypto-gnutls8 amd64 1.11.0-1+deb13u1 [29.5 kB]
+Get:83 http://deb.debian.org/debian trixie/main amd64 libpsl5t64 amd64 0.21.2-1.1+b1 [57.2 kB]
+Get:84 http://deb.debian.org/debian trixie/main amd64 librtmp1 amd64 2.4+20151223.gitfa8646d.1-2+b5 [58.8 kB]
+Get:85 http://deb.debian.org/debian trixie/main amd64 libssh2-1t64 amd64 1.11.1-1+deb13u2 [245 kB]
+Get:86 http://deb.debian.org/debian trixie/main amd64 libcurl3t64-gnutls amd64 8.14.1-2+deb13u7 [385 kB]
+Get:87 http://deb.debian.org/debian trixie/main amd64 liberror-perl all 0.17030-1 [26.9 kB]
+Get:88 http://deb.debian.org/debian trixie/main amd64 git-man all 1:2.47.3-0+deb13u1 [2205 kB]
+Get:89 http://deb.debian.org/debian trixie/main amd64 git amd64 1:2.47.3-0+deb13u1 [8862 kB]
+Get:90 http://deb.debian.org/debian trixie/main amd64 libldap-common all 2.6.10+dfsg-1 [35.1 kB]
+Get:91 http://deb.debian.org/debian trixie/main amd64 libsasl2-modules amd64 2.1.28+dfsg1-9 [66.7 kB]
+Get:92 http://deb.debian.org/debian trixie/main amd64 libxau6 amd64 1:1.0.11-1 [20.4 kB]
+Get:93 http://deb.debian.org/debian trixie/main amd64 libxdmcp6 amd64 1:1.1.5-1 [27.8 kB]
+Get:94 http://deb.debian.org/debian trixie/main amd64 libxcb1 amd64 1.17.0-2+b1 [144 kB]
+Get:95 http://deb.debian.org/debian trixie/main amd64 libx11-data all 2:1.8.12-1 [343 kB]
+Get:96 http://deb.debian.org/debian trixie/main amd64 libx11-6 amd64 2:1.8.12-1 [815 kB]
+Get:97 http://deb.debian.org/debian trixie/main amd64 libxext6 amd64 2:1.3.4-1+b3 [50.4 kB]
+Get:98 http://deb.debian.org/debian trixie/main amd64 libxmuu1 amd64 2:1.1.3-3+b4 [21.9 kB]
+Get:99 http://deb.debian.org/debian trixie/main amd64 make amd64 4.4.1-2 [463 kB]
+Get:100 http://deb.debian.org/debian trixie/main amd64 manpages-dev all 6.9.1-1 [2122 kB]
+Get:101 http://deb.debian.org/debian trixie/main amd64 patch amd64 2.8-2+deb13u1 [134 kB]
+Get:102 http://deb.debian.org/debian trixie/main amd64 patchelf amd64 0.18.0-1.4 [99.7 kB]
+Get:103 http://deb.debian.org/debian trixie/main amd64 publicsuffix all 20250328.1952-0.1 [296 kB]
+Get:104 http://deb.debian.org/debian trixie/main amd64 xauth amd64 1:1.1.2-1.1 [35.9 kB]
+[91mdebconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+[0m[91mdebconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8, <STDIN> line 104.)
+debconf: falling back to frontend: Teletype
+[0m[91mdebconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+[0mPreconfiguring packages ...
+Fetched 111 MB in 27s (4070 kB/s)
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4951 files and directories currently installed.)
+Preparing to unpack .../libc6_2.41-12+deb13u6_amd64.deb ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Unpacking libc6:amd64 (2.41-12+deb13u6) over (2.41-12+deb13u4) ...
+Setting up libc6:amd64 (2.41-12+deb13u6) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (Can't locate Term/ReadLine.pm in @INC (you may need to install the Term::ReadLine module) (@INC entries checked: /etc/perl /usr/local/lib/x86_64-linux-gnu/perl/5.40.1 /usr/local/share/perl/5.40.1 /usr/lib/x86_64-linux-gnu/perl5/5.40 /usr/share/perl5 /usr/lib/x86_64-linux-gnu/perl-base /usr/lib/x86_64-linux-gnu/perl/5.40 /usr/share/perl/5.40 /usr/local/lib/site_perl) at /usr/share/perl5/Debconf/FrontEnd/Readline.pm line 8.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4951 files and directories currently installed.)
+Preparing to unpack .../libc-bin_2.41-12+deb13u6_amd64.deb ...
+Unpacking libc-bin (2.41-12+deb13u6) over (2.41-12+deb13u4) ...
+Setting up libc-bin (2.41-12+deb13u6) ...
+Selecting previously unselected package libexpat1:amd64.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 4951 files and directories currently installed.)
+Preparing to unpack .../libexpat1_2.9.0-1~deb13u1_amd64.deb ...
+Unpacking libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Selecting previously unselected package adduser.
+Preparing to unpack .../archives/adduser_3.152_all.deb ...
+Unpacking adduser (3.152) ...
+Setting up adduser (3.152) ...
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5045 files and directories currently installed.)
+Preparing to unpack .../openssl-provider-legacy_3.5.10-1~deb13u1_amd64.deb ...
+Unpacking openssl-provider-legacy (3.5.10-1~deb13u1) over (3.5.7-1~deb13u3) ...
+Setting up openssl-provider-legacy (3.5.10-1~deb13u1) ...
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5045 files and directories currently installed.)
+Preparing to unpack .../libssl3t64_3.5.10-1~deb13u1_amd64.deb ...
+Unpacking libssl3t64:amd64 (3.5.10-1~deb13u1) over (3.5.7-1~deb13u3) ...
+Setting up libssl3t64:amd64 (3.5.10-1~deb13u1) ...
+Selecting previously unselected package less.
+(Reading database ...
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 5045 files and directories currently installed.)
+Preparing to unpack .../00-less_668-1_amd64.deb ...
+Unpacking less (668-1) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../01-netbase_6.5_all.deb ...
+Unpacking netbase (6.5) ...
+Selecting previously unselected package openssl.
+Preparing to unpack .../02-openssl_3.5.10-1~deb13u1_amd64.deb ...
+Unpacking openssl (3.5.10-1~deb13u1) ...
+Selecting previously unselected package ca-certificates.
+Preparing to unpack .../03-ca-certificates_20250419+deb13u1_all.deb ...
+Unpacking ca-certificates (20250419+deb13u1) ...
+Selecting previously unselected package krb5-locales.
+Preparing to unpack .../04-krb5-locales_1.21.3-5+deb13u2_all.deb ...
+Unpacking krb5-locales (1.21.3-5+deb13u2) ...
+Selecting previously unselected package manpages.
+Preparing to unpack .../05-manpages_6.9.1-1_all.deb ...
+Unpacking manpages (6.9.1-1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../06-libedit2_3.1-20250104-1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20250104-1) ...
+Selecting previously unselected package libcbor0.10:amd64.
+Preparing to unpack .../07-libcbor0.10_0.10.2-2_amd64.deb ...
+Unpacking libcbor0.10:amd64 (0.10.2-2) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../08-libfido2-1_1.15.0-1+b1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.15.0-1+b1) ...
+Selecting previously unselected package libkrb5support0:amd64.
+Preparing to unpack .../09-libkrb5support0_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libcom-err2:amd64.
+Preparing to unpack .../10-libcom-err2_1.47.2-3+b12_amd64.deb ...
+Unpacking libcom-err2:amd64 (1.47.2-3+b12) ...
+Selecting previously unselected package libk5crypto3:amd64.
+Preparing to unpack .../11-libk5crypto3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libkeyutils1:amd64.
+Preparing to unpack .../12-libkeyutils1_1.6.3-6_amd64.deb ...
+Unpacking libkeyutils1:amd64 (1.6.3-6) ...
+Selecting previously unselected package libkrb5-3:amd64.
+Preparing to unpack .../13-libkrb5-3_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package libgssapi-krb5-2:amd64.
+Preparing to unpack .../14-libgssapi-krb5-2_1.21.3-5+deb13u2_amd64.deb ...
+Unpacking libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../15-openssh-client_1%3a10.0p1-7+deb13u4_amd64.deb ...
+Unpacking openssh-client (1:10.0p1-7+deb13u4) ...
+Selecting previously unselected package perl-modules-5.40.
+Preparing to unpack .../16-perl-modules-5.40_5.40.1-6+deb13u1_all.deb ...
+Unpacking perl-modules-5.40 (5.40.1-6+deb13u1) ...
+Selecting previously unselected package libgdbm6t64:amd64.
+Preparing to unpack .../17-libgdbm6t64_1.24-2_amd64.deb ...
+Unpacking libgdbm6t64:amd64 (1.24-2) ...
+Selecting previously unselected package libgdbm-compat4t64:amd64.
+Preparing to unpack .../18-libgdbm-compat4t64_1.24-2_amd64.deb ...
+Unpacking libgdbm-compat4t64:amd64 (1.24-2) ...
+Selecting previously unselected package libperl5.40:amd64.
+Preparing to unpack .../19-libperl5.40_5.40.1-6+deb13u1_amd64.deb ...
+Unpacking libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../20-perl_5.40.1-6+deb13u1_amd64.deb ...
+Unpacking perl (5.40.1-6+deb13u1) ...
+Selecting previously unselected package libsframe1:amd64.
+Preparing to unpack .../21-libsframe1_2.44-3_amd64.deb ...
+Unpacking libsframe1:amd64 (2.44-3) ...
+Selecting previously unselected package binutils-common:amd64.
+Preparing to unpack .../22-binutils-common_2.44-3_amd64.deb ...
+Unpacking binutils-common:amd64 (2.44-3) ...
+Selecting previously unselected package libbinutils:amd64.
+Preparing to unpack .../23-libbinutils_2.44-3_amd64.deb ...
+Unpacking libbinutils:amd64 (2.44-3) ...
+Selecting previously unselected package libgprofng0:amd64.
+Preparing to unpack .../24-libgprofng0_2.44-3_amd64.deb ...
+Unpacking libgprofng0:amd64 (2.44-3) ...
+Selecting previously unselected package libctf-nobfd0:amd64.
+Preparing to unpack .../25-libctf-nobfd0_2.44-3_amd64.deb ...
+Unpacking libctf-nobfd0:amd64 (2.44-3) ...
+Selecting previously unselected package libctf0:amd64.
+Preparing to unpack .../26-libctf0_2.44-3_amd64.deb ...
+Unpacking libctf0:amd64 (2.44-3) ...
+Selecting previously unselected package libjansson4:amd64.
+Preparing to unpack .../27-libjansson4_2.14-2+b3_amd64.deb ...
+Unpacking libjansson4:amd64 (2.14-2+b3) ...
+Selecting previously unselected package binutils-x86-64-linux-gnu.
+Preparing to unpack .../28-binutils-x86-64-linux-gnu_2.44-3_amd64.deb ...
+Unpacking binutils-x86-64-linux-gnu (2.44-3) ...
+Selecting previously unselected package binutils.
+Preparing to unpack .../29-binutils_2.44-3_amd64.deb ...
+Unpacking binutils (2.44-3) ...
+Selecting previously unselected package libisl23:amd64.
+Preparing to unpack .../30-libisl23_0.27-1_amd64.deb ...
+Unpacking libisl23:amd64 (0.27-1) ...
+Selecting previously unselected package libmpfr6:amd64.
+Preparing to unpack .../31-libmpfr6_4.2.2-1_amd64.deb ...
+Unpacking libmpfr6:amd64 (4.2.2-1) ...
+Selecting previously unselected package libmpc3:amd64.
+Preparing to unpack .../32-libmpc3_1.3.1-1+b3_amd64.deb ...
+Unpacking libmpc3:amd64 (1.3.1-1+b3) ...
+Selecting previously unselected package cpp-14-x86-64-linux-gnu.
+Preparing to unpack .../33-cpp-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+Unpacking cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+Selecting previously unselected package cpp-14.
+Preparing to unpack .../34-cpp-14_14.2.0-19_amd64.deb ...
+Unpacking cpp-14 (14.2.0-19) ...
+Selecting previously unselected package cpp-x86-64-linux-gnu.
+Preparing to unpack .../35-cpp-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+Unpacking cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../36-cpp_4%3a14.2.0-1_amd64.deb ...
+Unpacking cpp (4:14.2.0-1) ...
+Selecting previously unselected package libcc1-0:amd64.
+Preparing to unpack .../37-libcc1-0_14.2.0-19_amd64.deb ...
+Unpacking libcc1-0:amd64 (14.2.0-19) ...
+Selecting previously unselected package libgomp1:amd64.
+Preparing to unpack .../38-libgomp1_14.2.0-19_amd64.deb ...
+Unpacking libgomp1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libitm1:amd64.
+Preparing to unpack .../39-libitm1_14.2.0-19_amd64.deb ...
+Unpacking libitm1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libatomic1:amd64.
+Preparing to unpack .../40-libatomic1_14.2.0-19_amd64.deb ...
+Unpacking libatomic1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libasan8:amd64.
+Preparing to unpack .../41-libasan8_14.2.0-19_amd64.deb ...
+Unpacking libasan8:amd64 (14.2.0-19) ...
+Selecting previously unselected package liblsan0:amd64.
+Preparing to unpack .../42-liblsan0_14.2.0-19_amd64.deb ...
+Unpacking liblsan0:amd64 (14.2.0-19) ...
+Selecting previously unselected package libtsan2:amd64.
+Preparing to unpack .../43-libtsan2_14.2.0-19_amd64.deb ...
+Unpacking libtsan2:amd64 (14.2.0-19) ...
+Selecting previously unselected package libubsan1:amd64.
+Preparing to unpack .../44-libubsan1_14.2.0-19_amd64.deb ...
+Unpacking libubsan1:amd64 (14.2.0-19) ...
+Selecting previously unselected package libhwasan0:amd64.
+Preparing to unpack .../45-libhwasan0_14.2.0-19_amd64.deb ...
+Unpacking libhwasan0:amd64 (14.2.0-19) ...
+Selecting previously unselected package libquadmath0:amd64.
+Preparing to unpack .../46-libquadmath0_14.2.0-19_amd64.deb ...
+Unpacking libquadmath0:amd64 (14.2.0-19) ...
+Selecting previously unselected package libgcc-14-dev:amd64.
+Preparing to unpack .../47-libgcc-14-dev_14.2.0-19_amd64.deb ...
+Unpacking libgcc-14-dev:amd64 (14.2.0-19) ...
+Selecting previously unselected package gcc-14-x86-64-linux-gnu.
+Preparing to unpack .../48-gcc-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+Unpacking gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+Selecting previously unselected package gcc-14.
+Preparing to unpack .../49-gcc-14_14.2.0-19_amd64.deb ...
+Unpacking gcc-14 (14.2.0-19) ...
+Selecting previously unselected package gcc-x86-64-linux-gnu.
+Preparing to unpack .../50-gcc-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+Unpacking gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../51-gcc_4%3a14.2.0-1_amd64.deb ...
+Unpacking gcc (4:14.2.0-1) ...
+Selecting previously unselected package libc-dev-bin.
+Preparing to unpack .../52-libc-dev-bin_2.41-12+deb13u6_amd64.deb ...
+Unpacking libc-dev-bin (2.41-12+deb13u6) ...
+Selecting previously unselected package linux-libc-dev.
+Preparing to unpack .../53-linux-libc-dev_6.12.121-1_all.deb ...
+Unpacking linux-libc-dev (6.12.121-1) ...
+Selecting previously unselected package libcrypt-dev:amd64.
+Preparing to unpack .../54-libcrypt-dev_1%3a4.4.38-1_amd64.deb ...
+Unpacking libcrypt-dev:amd64 (1:4.4.38-1) ...
+Selecting previously unselected package rpcsvc-proto.
+Preparing to unpack .../55-rpcsvc-proto_1.4.3-1_amd64.deb ...
+Unpacking rpcsvc-proto (1.4.3-1) ...
+Selecting previously unselected package libc6-dev:amd64.
+Preparing to unpack .../56-libc6-dev_2.41-12+deb13u6_amd64.deb ...
+Unpacking libc6-dev:amd64 (2.41-12+deb13u6) ...
+Selecting previously unselected package libstdc++-14-dev:amd64.
+Preparing to unpack .../57-libstdc++-14-dev_14.2.0-19_amd64.deb ...
+Unpacking libstdc++-14-dev:amd64 (14.2.0-19) ...
+Selecting previously unselected package g++-14-x86-64-linux-gnu.
+Preparing to unpack .../58-g++-14-x86-64-linux-gnu_14.2.0-19_amd64.deb ...
+Unpacking g++-14-x86-64-linux-gnu (14.2.0-19) ...
+Selecting previously unselected package g++-14.
+Preparing to unpack .../59-g++-14_14.2.0-19_amd64.deb ...
+Unpacking g++-14 (14.2.0-19) ...
+Selecting previously unselected package g++-x86-64-linux-gnu.
+Preparing to unpack .../60-g++-x86-64-linux-gnu_4%3a14.2.0-1_amd64.deb ...
+Unpacking g++-x86-64-linux-gnu (4:14.2.0-1) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../61-g++_4%3a14.2.0-1_amd64.deb ...
+Unpacking g++ (4:14.2.0-1) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../62-libbrotli1_1.1.0-2+deb13u1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Selecting previously unselected package libunistring5:amd64.
+Preparing to unpack .../63-libunistring5_1.3-2_amd64.deb ...
+Unpacking libunistring5:amd64 (1.3-2) ...
+Selecting previously unselected package libidn2-0:amd64.
+Preparing to unpack .../64-libidn2-0_2.3.8-2_amd64.deb ...
+Unpacking libidn2-0:amd64 (2.3.8-2) ...
+Selecting previously unselected package libffi8:amd64.
+Preparing to unpack .../65-libffi8_3.4.8-2_amd64.deb ...
+Unpacking libffi8:amd64 (3.4.8-2) ...
+Selecting previously unselected package libp11-kit0:amd64.
+Preparing to unpack .../66-libp11-kit0_0.25.5-3_amd64.deb ...
+Unpacking libp11-kit0:amd64 (0.25.5-3) ...
+Selecting previously unselected package libtasn1-6:amd64.
+Preparing to unpack .../67-libtasn1-6_4.20.0-2+deb13u1_amd64.deb ...
+Unpacking libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Selecting previously unselected package libgnutls30t64:amd64.
+Preparing to unpack .../68-libgnutls30t64_3.8.9-3+deb13u4_amd64.deb ...
+Unpacking libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../69-libsasl2-modules-db_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../70-libsasl2-2_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libldap2:amd64.
+Preparing to unpack .../71-libldap2_2.6.10+dfsg-1_amd64.deb ...
+Unpacking libldap2:amd64 (2.6.10+dfsg-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../72-libnghttp2-14_1.64.0-1.1+deb13u2_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Selecting previously unselected package libnghttp3-9:amd64.
+Preparing to unpack .../73-libnghttp3-9_1.8.0-1_amd64.deb ...
+Unpacking libnghttp3-9:amd64 (1.8.0-1) ...
+Selecting previously unselected package libngtcp2-16:amd64.
+Preparing to unpack .../74-libngtcp2-16_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libngtcp2-crypto-gnutls8:amd64.
+Preparing to unpack .../75-libngtcp2-crypto-gnutls8_1.11.0-1+deb13u1_amd64.deb ...
+Unpacking libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Selecting previously unselected package libpsl5t64:amd64.
+Preparing to unpack .../76-libpsl5t64_0.21.2-1.1+b1_amd64.deb ...
+Unpacking libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../77-librtmp1_2.4+20151223.gitfa8646d.1-2+b5_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Selecting previously unselected package libssh2-1t64:amd64.
+Preparing to unpack .../78-libssh2-1t64_1.11.1-1+deb13u2_amd64.deb ...
+Unpacking libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Selecting previously unselected package libcurl3t64-gnutls:amd64.
+Preparing to unpack .../79-libcurl3t64-gnutls_8.14.1-2+deb13u7_amd64.deb ...
+Unpacking libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../80-liberror-perl_0.17030-1_all.deb ...
+Unpacking liberror-perl (0.17030-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../81-git-man_1%3a2.47.3-0+deb13u1_all.deb ...
+Unpacking git-man (1:2.47.3-0+deb13u1) ...
+Selecting previously unselected package git.
+Preparing to unpack .../82-git_1%3a2.47.3-0+deb13u1_amd64.deb ...
+Unpacking git (1:2.47.3-0+deb13u1) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../83-libldap-common_2.6.10+dfsg-1_all.deb ...
+Unpacking libldap-common (2.6.10+dfsg-1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../84-libsasl2-modules_2.1.28+dfsg1-9_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../85-libxau6_1%3a1.0.11-1_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.11-1) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../86-libxdmcp6_1%3a1.1.5-1_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.5-1) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../87-libxcb1_1.17.0-2+b1_amd64.deb ...
+Unpacking libxcb1:amd64 (1.17.0-2+b1) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../88-libx11-data_2%3a1.8.12-1_all.deb ...
+Unpacking libx11-data (2:1.8.12-1) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../89-libx11-6_2%3a1.8.12-1_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.8.12-1) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../90-libxext6_2%3a1.3.4-1+b3_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1+b3) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../91-libxmuu1_2%3a1.1.3-3+b4_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3+b4) ...
+Selecting previously unselected package make.
+Preparing to unpack .../92-make_4.4.1-2_amd64.deb ...
+Unpacking make (4.4.1-2) ...
+Selecting previously unselected package manpages-dev.
+Preparing to unpack .../93-manpages-dev_6.9.1-1_all.deb ...
+Unpacking manpages-dev (6.9.1-1) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../94-patch_2.8-2+deb13u1_amd64.deb ...
+Unpacking patch (2.8-2+deb13u1) ...
+Selecting previously unselected package patchelf.
+Preparing to unpack .../95-patchelf_0.18.0-1.4_amd64.deb ...
+Unpacking patchelf (0.18.0-1.4) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../96-publicsuffix_20250328.1952-0.1_all.deb ...
+Unpacking publicsuffix (20250328.1952-0.1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../97-xauth_1%3a1.1.2-1.1_amd64.deb ...
+Unpacking xauth (1:1.1.2-1.1) ...
+Setting up libexpat1:amd64 (2.9.0-1~deb13u1) ...
+Setting up libxau6:amd64 (1:1.0.11-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.5-1) ...
+Setting up libkeyutils1:amd64 (1.6.3-6) ...
+Setting up libxcb1:amd64 (1.17.0-2+b1) ...
+Setting up libgdbm6t64:amd64 (1.24-2) ...
+Setting up libgdbm-compat4t64:amd64 (1.24-2) ...
+Setting up libcbor0.10:amd64 (0.10.2-2) ...
+Setting up manpages (6.9.1-1) ...
+Setting up libbrotli1:amd64 (1.1.0-2+deb13u1) ...
+Setting up libedit2:amd64 (3.1-20250104-1) ...
+Setting up libsasl2-modules:amd64 (2.1.28+dfsg1-9) ...
+Setting up binutils-common:amd64 (2.44-3) ...
+Setting up libnghttp2-14:amd64 (1.64.0-1.1+deb13u2) ...
+Setting up less (668-1) ...
+Setting up linux-libc-dev (6.12.121-1) ...
+Setting up libctf-nobfd0:amd64 (2.44-3) ...
+Setting up krb5-locales (1.21.3-5+deb13u2) ...
+Setting up libcom-err2:amd64 (1.47.2-3+b12) ...
+Setting up libgomp1:amd64 (14.2.0-19) ...
+Setting up libldap-common (2.6.10+dfsg-1) ...
+Setting up libsframe1:amd64 (2.44-3) ...
+Setting up libjansson4:amd64 (2.14-2+b3) ...
+Setting up libkrb5support0:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-modules-db:amd64 (2.1.28+dfsg1-9) ...
+Setting up rpcsvc-proto (1.4.3-1) ...
+Setting up libx11-data (2:1.8.12-1) ...
+Setting up make (4.4.1-2) ...
+Setting up libmpfr6:amd64 (4.2.2-1) ...
+Setting up libquadmath0:amd64 (14.2.0-19) ...
+Setting up libunistring5:amd64 (1.3-2) ...
+Setting up libmpc3:amd64 (1.3.1-1+b3) ...
+Setting up libatomic1:amd64 (14.2.0-19) ...
+Setting up patch (2.8-2+deb13u1) ...
+Setting up libk5crypto3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libsasl2-2:amd64 (2.1.28+dfsg1-9) ...
+Setting up libnghttp3-9:amd64 (1.8.0-1) ...
+Setting up libubsan1:amd64 (14.2.0-19) ...
+Setting up libffi8:amd64 (3.4.8-2) ...
+Setting up perl-modules-5.40 (5.40.1-6+deb13u1) ...
+Setting up libhwasan0:amd64 (14.2.0-19) ...
+Setting up libcrypt-dev:amd64 (1:4.4.38-1) ...
+Setting up libasan8:amd64 (14.2.0-19) ...
+Setting up libtasn1-6:amd64 (4.20.0-2+deb13u1) ...
+Setting up git-man (1:2.47.3-0+deb13u1) ...
+Setting up libx11-6:amd64 (2:1.8.12-1) ...
+Setting up netbase (6.5) ...
+Setting up libngtcp2-16:amd64 (1.11.0-1+deb13u1) ...
+Setting up libkrb5-3:amd64 (1.21.3-5+deb13u2) ...
+Setting up libssh2-1t64:amd64 (1.11.1-1+deb13u2) ...
+Setting up libtsan2:amd64 (14.2.0-19) ...
+Setting up libbinutils:amd64 (2.44-3) ...
+Setting up patchelf (0.18.0-1.4) ...
+Setting up libfido2-1:amd64 (1.15.0-1+b1) ...
+Setting up libisl23:amd64 (0.27-1) ...
+Setting up libc-dev-bin (2.41-12+deb13u6) ...
+Setting up openssl (3.5.10-1~deb13u1) ...
+Setting up publicsuffix (20250328.1952-0.1) ...
+Setting up libcc1-0:amd64 (14.2.0-19) ...
+Setting up libldap2:amd64 (2.6.10+dfsg-1) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3+b4) ...
+Setting up liblsan0:amd64 (14.2.0-19) ...
+Setting up libitm1:amd64 (14.2.0-19) ...
+Setting up libctf0:amd64 (2.44-3) ...
+Setting up manpages-dev (6.9.1-1) ...
+Setting up libxext6:amd64 (2:1.3.4-1+b3) ...
+Setting up libidn2-0:amd64 (2.3.8-2) ...
+Setting up libperl5.40:amd64 (5.40.1-6+deb13u1) ...
+Setting up ca-certificates (20250419+deb13u1) ...
+debconf: unable to initialize frontend: Dialog
+debconf: (TERM is not set, so the dialog frontend is not usable.)
+debconf: falling back to frontend: Readline
+debconf: unable to initialize frontend: Readline
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Teletype
+debconf: unable to initialize frontend: Teletype
+debconf: (This frontend requires a controlling tty.)
+debconf: falling back to frontend: Noninteractive
+Updating certificates in /etc/ssl/certs...
+rehash: warning: skipping ca-certificates.crt, it does not contain exactly one certificate or CRL
+148 added, 0 removed; done.
+Setting up perl (5.40.1-6+deb13u1) ...
+Setting up libgprofng0:amd64 (2.44-3) ...
+Setting up libp11-kit0:amd64 (0.25.5-3) ...
+Setting up libgssapi-krb5-2:amd64 (1.21.3-5+deb13u2) ...
+Setting up cpp-14-x86-64-linux-gnu (14.2.0-19) ...
+Setting up cpp-14 (14.2.0-19) ...
+Setting up xauth (1:1.1.2-1.1) ...
+Setting up libc6-dev:amd64 (2.41-12+deb13u6) ...
+Setting up libgcc-14-dev:amd64 (14.2.0-19) ...
+Setting up libstdc++-14-dev:amd64 (14.2.0-19) ...
+Setting up binutils-x86-64-linux-gnu (2.44-3) ...
+Setting up cpp-x86-64-linux-gnu (4:14.2.0-1) ...
+Setting up libgnutls30t64:amd64 (3.8.9-3+deb13u4) ...
+Setting up openssh-client (1:10.0p1-7+deb13u4) ...
+Setting up libpsl5t64:amd64 (0.21.2-1.1+b1) ...
+Setting up binutils (2.44-3) ...
+Setting up liberror-perl (0.17030-1) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2+b5) ...
+Setting up cpp (4:14.2.0-1) ...
+Setting up gcc-14-x86-64-linux-gnu (14.2.0-19) ...
+Setting up libngtcp2-crypto-gnutls8:amd64 (1.11.0-1+deb13u1) ...
+Setting up gcc-x86-64-linux-gnu (4:14.2.0-1) ...
+Setting up libcurl3t64-gnutls:amd64 (8.14.1-2+deb13u7) ...
+Setting up gcc-14 (14.2.0-19) ...
+Setting up git (1:2.47.3-0+deb13u1) ...
+Setting up g++-14-x86-64-linux-gnu (14.2.0-19) ...
+Setting up g++-x86-64-linux-gnu (4:14.2.0-1) ...
+Setting up g++-14 (14.2.0-19) ...
+Setting up gcc (4:14.2.0-1) ...
+Setting up g++ (4:14.2.0-1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Processing triggers for libc-bin (2.41-12+deb13u6) ...
+Processing triggers for ca-certificates (20250419+deb13u1) ...
+Updating certificates in /etc/ssl/certs...
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+ ---> Removed intermediate container e02305ff1ff2
+ ---> 15d6bf698148
+Step 5/13 : RUN micromamba install -y python=3.8.17 pip=20.0.2 rdkit=2020.09.5 -c conda-forge
+ ---> Running in 6d5b967578ca
+Fetch Shard Index for conda-forge/linux-64                                                      ⧖ Starting
+Fetch Shard Index for conda-forge/linux-64                                                ✔ Done (0.3 sec)
+Fetch Shard Index for conda-forge/noarch                                                        ⧖ Starting
+Fetch Shard Index for conda-forge/noarch                                                  ✔ Done (0.3 sec)
+Fetching and Parsing Packages' Shards                                                           ⧖ Starting
+Fetching and Parsing Packages' Shards                                                    ✔ Done (10.2 sec)
+
+Resolving Environment                                                                           ⧖ Starting
+Resolving Environment                                                                     ✔ Done (0.5 sec)
+
+Transaction
+
+  Prefix: /opt/conda
+
+  Updating specs:
+
+   - python=3.8.17
+   - pip=20.0.2
+   - rdkit=2020.9.5
+
+
+[91mwarning  libmamba Security Warning: This transaction includes executing package scripts (pre/post-link/unlink) if present. These scripts can contain arbitrary code. Please ensure you trust the package sources.
+[0m  Package                         Version  Build                 Channel          Size
+────────────────────────────────────────────────────────────────────────────────────────
+  Install:
+────────────────────────────────────────────────────────────────────────────────────────
+
+  + _openmp_mutex                     4.5  20_gnu                conda-forge      29kB
+  + boost                          1.74.0  py38h2b96118_5        conda-forge     377kB
+  + boost-cpp                      1.74.0  h75c5d50_8            conda-forge      17MB
+  + brotli                          1.2.1  h505cf86_1            conda-forge      21kB
+  + brotli-bin                      1.2.1  h9908984_1            conda-forge      22kB
+  + bzip2                           1.0.8  hda65f42_10           conda-forge     258kB
+  + ca-certificates            2026.11.20  hbd8a1cb_0            conda-forge     124kB
+  + cairo                          1.16.0  ha61ee94_1012         conda-forge       2MB
+  + certifi                     2024.8.30  pyhd8ed1ab_0          conda-forge     164kB
+  + chardet                         5.2.0  py38h578d9bd_1        conda-forge     225kB
+  + contourpy                       1.1.1  py38h7f3f72f_1        conda-forge     222kB
+  + cycler                         0.12.1  pyhd8ed1ab_0          conda-forge      13kB
+  + font-ttf-dejavu-sans-mono        2.37  hab24e00_0            conda-forge     397kB
+  + font-ttf-inconsolata            3.000  h77eed37_0            conda-forge      97kB
+  + font-ttf-source-code-pro        2.038  h77eed37_0            conda-forge     701kB
+  + font-ttf-ubuntu                  0.83  h77eed37_4            conda-forge       2MB
+  + fontconfig                     2.18.4  h4db4eae_0            conda-forge     298kB
+  + fonts-conda-ecosystem               1  0                     conda-forge       4kB
+  + fonts-conda-forge                   1  hc364b38_1            conda-forge       4kB
+  + fonttools                      4.53.1  py38h2019614_0        conda-forge       2MB
+  + freetype                       2.15.0  ha770c72_0            conda-forge     175kB
+  + freetype-py                     2.3.0  pyhd8ed1ab_0          conda-forge      59kB
+  + greenlet                        3.0.3  py38h17151c0_0        conda-forge     210kB
+  + icu                              70.1  h27087fc_0            conda-forge      14MB
+  + importlib-resources             6.4.5  pyhd8ed1ab_0          conda-forge      10kB
+  + importlib_resources             6.4.5  pyhd8ed1ab_0          conda-forge      33kB
+  + kiwisolver                      1.4.5  py38h7f3f72f_1        conda-forge      73kB
+  + lcms2                            2.15  haa2dc70_1            conda-forge     242kB
+  + ld_impl_linux-64               2.46.1  default_hbd61a6d_103  conda-forge     742kB
+  + lerc                            4.3.0  he78707d_0            conda-forge     270kB
+  + libblas                        3.11.0  12_h4a7cf45_openblas  conda-forge      18kB
+  + libbrotlicommon                 1.2.1  h39a168f_1            conda-forge      81kB
+  + libbrotlidec                    1.2.1  ha411449_1            conda-forge      35kB
+  + libbrotlienc                    1.2.1  h018ffa1_1            conda-forge     298kB
+  + libcblas                       3.11.0  12_h0358290_openblas  conda-forge      18kB
+  + libdeflate                       1.25  hd45a770_1            conda-forge      74kB
+  + libexpat                       2.11.0  hd2095e1_0            conda-forge      84kB
+  + libffi                          3.7.0  h81df57d_1            conda-forge      68kB
+  + libfreetype                    2.15.0  ha770c72_0            conda-forge       9kB
+  + libfreetype6                   2.15.0  h5e6c136_0            conda-forge     402kB
+  + libgcc                         16.2.0  ha9f2e26_8            conda-forge       1MB
+  + libgcc-ng                      16.2.0  h69a702a_8            conda-forge      30kB
+  + libgfortran                    16.2.0  h69a702a_8            conda-forge      30kB
+  + libgfortran5                   16.2.0  h6b99dfc_8            conda-forge       3MB
+  + libglib                        2.90.2  hb382ddc_0            conda-forge       5MB
+  + libgomp                        16.2.0  he0feb66_8            conda-forge     642kB
+  + libiconv                         1.18  h0cb94f2_3            conda-forge     789kB
+  + libjpeg-turbo                 2.1.5.1  hd590300_1            conda-forge     496kB
+  + liblapack                      3.11.0  12_h47877c9_openblas  conda-forge      18kB
+  + liblzma                         5.8.5  h7cc23a3_0            conda-forge     116kB
+  + liblzma-devel                   5.8.5  h7cc23a3_0            conda-forge     571kB
+  + libnsl                          2.0.1  hb9d3cd8_1            conda-forge      34kB
+  + libopenblas                    0.3.34  pthreads_hf13c14d_2   conda-forge       7MB
+  + libpng                         1.6.59  h922cc85_0            conda-forge     317kB
+  + libsqlite                      3.53.4  h0737f62_102          conda-forge     970kB
+  + libstdcxx                      16.2.0  h934c35e_8            conda-forge       7MB
+  + libstdcxx-ng                   16.2.0  hdf11a46_8            conda-forge      30kB
+  + libtiff                         4.5.1  h8b53f26_1            conda-forge     417kB
+  + libuuid                        2.42.4  hcfc3c73_1            conda-forge      36kB
+  + libwebp-base                    1.6.0  hd42ef1d_1            conda-forge     428kB
+  + libxcb                           1.13  h7f98852_1004         conda-forge     400kB
+  + libzlib                         1.3.2  hc0fcb76_4            conda-forge      64kB
+  + matplotlib-base                 3.7.3  py38h58ed7fa_0        conda-forge       7MB
+  + munkres                         1.1.4  pyh9f0ad1d_0          conda-forge      12kB
+  + ncurses                           6.6  hdb14827_1            conda-forge     911kB
+  + numpy                          1.24.4  py38h59b608b_0        conda-forge       7MB
+  + openjpeg                        2.5.0  hfec8fc6_2            conda-forge     352kB
+  + openssl                         3.6.5  h781a0a9_0            conda-forge       3MB
+  + packaging                        26.2  pyhc364b38_0          conda-forge      92kB
+  + pandas                          2.0.3  py38h01efb38_1        conda-forge      12MB
+  + pcre2                           10.49  h8b3dc9c_0            conda-forge       1MB
+  + pillow                          9.5.0  py38h961100d_0        conda-forge      46MB
+  + pip                            20.0.2  py_2                  conda-forge       1MB
+  + pixman                         0.46.4  h54a6638_3            conda-forge     377kB
+  + pthread-stubs                     0.4  h7cc23a3_1004         conda-forge      10kB
+  + pycairo                        1.25.0  py38h1a1917b_1        conda-forge     115kB
+  + pyparsing                       3.1.4  pyhd8ed1ab_0          conda-forge      90kB
+  + python                         3.8.17  he550d4f_0_cpython    conda-forge      25MB
+  + python-dateutil                 2.9.0  pyhd8ed1ab_0          conda-forge     223kB
+  + python-tzdata                  2024.2  pyhd8ed1ab_0          conda-forge     143kB
+  + python_abi                        3.8  9_cp38                conda-forge       7kB
+  + pytz                           2024.2  pyhd8ed1ab_0          conda-forge     187kB
+  + rdkit                       2020.09.5  py38h2bca085_0        conda-forge      28MB
+  + readline                          8.3  h45f7bd0_2            conda-forge     377kB
+  + reportlab                       4.2.2  py38hfb59056_0        conda-forge       2MB
+  + rlpycairo                       0.2.0  pyhd8ed1ab_0          conda-forge      15kB
+  + setuptools                     75.3.0  pyhd8ed1ab_0          conda-forge     780kB
+  + six                            1.16.0  pyh6c4a22f_0          conda-forge      14kB
+  + sqlalchemy                     2.0.32  py38h2019614_0        conda-forge       3MB
+  + tk                             8.6.13  noxft_hd72426e_102    conda-forge       3MB
+  + typing-extensions              4.12.2  hd8ed1ab_0            conda-forge      10kB
+  + typing_extensions              4.12.2  pyha770c72_0          conda-forge      40kB
+  + unicodedata2                   15.1.0  py38h01eb140_0        conda-forge     374kB
+  + wheel                          0.45.1  pyhd8ed1ab_0          conda-forge      63kB
+  + xorg-kbproto                    1.0.7  hb9d3cd8_1003         conda-forge      30kB
+  + xorg-libice                     1.1.2  h280c20c_0            conda-forge      63kB
+  + xorg-libsm                      1.2.6  h0d788c3_1            conda-forge      31kB
+  + xorg-libx11                     1.8.4  h0b41bf4_0            conda-forge     830kB
+  + xorg-libxau                    1.0.12  h7cc23a3_2            conda-forge      19kB
+  + xorg-libxdmcp                   1.1.5  h7cc23a3_2            conda-forge      23kB
+  + xorg-libxext                    1.3.4  h0b41bf4_2            conda-forge      50kB
+  + xorg-libxrender                0.9.10  h7f98852_1003         conda-forge      33kB
+  + xorg-renderproto               0.11.1  hb9d3cd8_1003         conda-forge      12kB
+  + xorg-xextproto                  7.3.0  hb9d3cd8_1004         conda-forge      31kB
+  + xorg-xproto                    7.0.31  h7cc23a3_1009         conda-forge      76kB
+  + xz                              5.8.5  h82af818_0            conda-forge      24kB
+  + xz-gpl-tools                    5.8.5  h82af818_0            conda-forge      41kB
+  + xz-tools                        5.8.5  h7cc23a3_0            conda-forge      97kB
+  + zipp                           3.21.0  pyhd8ed1ab_0          conda-forge      22kB
+  + zstd                            1.5.7  hb78ec9c_7            conda-forge     601kB
+
+  Summary:
+
+  Install: 110 packages
+
+  Total download: 214MB
+
+────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+Transaction starting
+Linking libzlib-1.3.2-hc0fcb76_4
+Linking libgomp-16.2.0-he0feb66_8
+Linking zstd-1.5.7-hb78ec9c_7
+Linking _openmp_mutex-4.5-20_gnu
+Linking ld_impl_linux-64-2.46.1-default_hbd61a6d_103
+Linking libgcc-16.2.0-ha9f2e26_8
+Linking xorg-libxau-1.0.12-h7cc23a3_2
+Linking xorg-libxdmcp-1.1.5-h7cc23a3_2
+Linking xorg-libice-1.1.2-h280c20c_0
+Linking libdeflate-1.25-hd45a770_1
+Linking libgfortran5-16.2.0-h6b99dfc_8
+Linking libwebp-base-1.6.0-hd42ef1d_1
+Linking libbrotlicommon-1.2.1-h39a168f_1
+Linking pthread-stubs-0.4-h7cc23a3_1004
+Linking xorg-kbproto-1.0.7-hb9d3cd8_1003
+Linking xorg-xproto-7.0.31-h7cc23a3_1009
+Linking xorg-xextproto-7.3.0-hb9d3cd8_1004
+Linking xorg-renderproto-0.11.1-hb9d3cd8_1003
+Linking tk-8.6.13-noxft_hd72426e_102
+Linking libiconv-1.18-h0cb94f2_3
+Linking libexpat-2.11.0-hd2095e1_0
+Linking bzip2-1.0.8-hda65f42_10
+Linking libstdcxx-16.2.0-h934c35e_8
+Linking libpng-1.6.59-h922cc85_0
+Linking libnsl-2.0.1-hb9d3cd8_1
+Linking libuuid-2.42.4-hcfc3c73_1
+Linking libffi-3.7.0-h81df57d_1
+Linking libsqlite-3.53.4-h0737f62_102
+Linking liblzma-5.8.5-h7cc23a3_0
+Linking ncurses-6.6-hdb14827_1
+Linking libgcc-ng-16.2.0-h69a702a_8
+Linking libgfortran-16.2.0-h69a702a_8
+Linking libbrotlienc-1.2.1-h018ffa1_1
+Linking libbrotlidec-1.2.1-ha411449_1
+Linking pcre2-10.49-h8b3dc9c_0
+Linking lerc-4.3.0-he78707d_0
+Linking libstdcxx-ng-16.2.0-hdf11a46_8
+Linking pixman-0.46.4-h54a6638_3
+Linking libfreetype6-2.15.0-h5e6c136_0
+Linking xorg-libsm-1.2.6-h0d788c3_1
+Linking xz-tools-5.8.5-h7cc23a3_0
+Linking liblzma-devel-5.8.5-h7cc23a3_0
+Linking xz-gpl-tools-5.8.5-h82af818_0
+Linking readline-8.3-h45f7bd0_2
+Linking libjpeg-turbo-2.1.5.1-hd590300_1
+Linking libxcb-1.13-h7f98852_1004
+Linking libopenblas-0.3.34-pthreads_hf13c14d_2
+Linking brotli-bin-1.2.1-h9908984_1
+Linking libglib-2.90.2-hb382ddc_0
+Linking icu-70.1-h27087fc_0
+Linking libfreetype-2.15.0-ha770c72_0
+Linking xz-5.8.5-h82af818_0
+Linking xorg-libx11-1.8.4-h0b41bf4_0
+Linking libblas-3.11.0-12_h4a7cf45_openblas
+Linking brotli-1.2.1-h505cf86_1
+Linking freetype-2.15.0-ha770c72_0
+Linking fontconfig-2.18.4-h4db4eae_0
+Linking libtiff-4.5.1-h8b53f26_1
+Linking boost-cpp-1.74.0-h75c5d50_8
+Linking xorg-libxext-1.3.4-h0b41bf4_2
+Linking xorg-libxrender-0.9.10-h7f98852_1003
+Linking libcblas-3.11.0-12_h0358290_openblas
+Linking liblapack-3.11.0-12_h47877c9_openblas
+Linking lcms2-2.15-haa2dc70_1
+Linking openjpeg-2.5.0-hfec8fc6_2
+Linking ca-certificates-2026.11.20-hbd8a1cb_0
+Linking python_abi-3.8-9_cp38
+Linking font-ttf-dejavu-sans-mono-2.37-hab24e00_0
+Linking font-ttf-inconsolata-3.000-h77eed37_0
+Linking font-ttf-source-code-pro-2.038-h77eed37_0
+Linking font-ttf-ubuntu-0.83-h77eed37_4
+Linking fonts-conda-forge-1-hc364b38_1
+Linking fonts-conda-ecosystem-1-0
+Linking openssl-3.6.5-h781a0a9_0
+Linking cairo-1.16.0-ha61ee94_1012
+Linking python-3.8.17-he550d4f_0_cpython
+Linking wheel-0.45.1-pyhd8ed1ab_0
+Linking setuptools-75.3.0-pyhd8ed1ab_0
+Linking pip-20.0.2-py_2
+Linking zipp-3.21.0-pyhd8ed1ab_0
+Linking six-1.16.0-pyh6c4a22f_0
+Linking munkres-1.1.4-pyh9f0ad1d_0
+Linking cycler-0.12.1-pyhd8ed1ab_0
+Linking pyparsing-3.1.4-pyhd8ed1ab_0
+Linking packaging-26.2-pyhc364b38_0
+Linking certifi-2024.8.30-pyhd8ed1ab_0
+Linking typing_extensions-4.12.2-pyha770c72_0
+Linking python-tzdata-2024.2-pyhd8ed1ab_0
+Linking pytz-2024.2-pyhd8ed1ab_0
+Linking freetype-py-2.3.0-pyhd8ed1ab_0
+Linking importlib_resources-6.4.5-pyhd8ed1ab_0
+Linking python-dateutil-2.9.0-pyhd8ed1ab_0
+Linking typing-extensions-4.12.2-hd8ed1ab_0
+Linking importlib-resources-6.4.5-pyhd8ed1ab_0
+Linking unicodedata2-15.1.0-py38h01eb140_0
+Linking chardet-5.2.0-py38h578d9bd_1
+Linking kiwisolver-1.4.5-py38h7f3f72f_1
+Linking greenlet-3.0.3-py38h17151c0_0
+Linking numpy-1.24.4-py38h59b608b_0
+Linking pycairo-1.25.0-py38h1a1917b_1
+Linking pillow-9.5.0-py38h961100d_0
+Linking fonttools-4.53.1-py38h2019614_0
+Linking sqlalchemy-2.0.32-py38h2019614_0
+Linking contourpy-1.1.1-py38h7f3f72f_1
+Linking boost-1.74.0-py38h2b96118_5
+Linking pandas-2.0.3-py38h01efb38_1
+Linking matplotlib-base-3.7.3-py38h58ed7fa_0
+Linking rlpycairo-0.2.0-pyhd8ed1ab_0
+Linking reportlab-4.2.2-py38hfb59056_0
+Linking rdkit-2020.09.5-py38h2bca085_0
+
+Transaction finished
+
+ ---> Removed intermediate container 6d5b967578ca
+ ---> e2b966be8fa6
+Step 6/13 : RUN pip install     fastapi==0.95.1     pillow==10.1.0     protobuf==3.19.0     pydantic==1.10.12     rdchiral==1.1.0     requests==2.31.0     scikit-learn==1.0.2     scipy==1.7.3     tensorflow-cpu==2.7.4     urllib3==1.26.16     uvicorn==0.21.1     zipp==3.20.2
+ ---> Running in 336ceed98f9b
+Collecting fastapi==0.95.1
+  Downloading fastapi-0.95.1-py3-none-any.whl (56 kB)
+Collecting pillow==10.1.0
+  Downloading Pillow-10.1.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.5 MB)
+Collecting protobuf==3.19.0
+  Downloading protobuf-3.19.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.1 MB)
+Collecting pydantic==1.10.12
+  Downloading pydantic-1.10.12-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.2 MB)
+Collecting rdchiral==1.1.0
+  Downloading rdchiral-1.1.0-py3-none-any.whl (32 kB)
+Collecting requests==2.31.0
+  Downloading requests-2.31.0-py3-none-any.whl (62 kB)
+Collecting scikit-learn==1.0.2
+  Downloading scikit_learn-1.0.2-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26.7 MB)
+Collecting scipy==1.7.3
+  Downloading scipy-1.7.3-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (39.3 MB)
+Collecting tensorflow-cpu==2.7.4
+  Downloading tensorflow_cpu-2.7.4-cp38-cp38-manylinux2010_x86_64.whl (186.2 MB)
+Collecting urllib3==1.26.16
+  Downloading urllib3-1.26.16-py2.py3-none-any.whl (143 kB)
+Collecting uvicorn==0.21.1
+  Downloading uvicorn-0.21.1-py3-none-any.whl (57 kB)
+Collecting zipp==3.20.2
+  Downloading zipp-3.20.2-py3-none-any.whl (9.2 kB)
+Collecting starlette<0.27.0,>=0.26.1
+  Downloading starlette-0.26.1-py3-none-any.whl (66 kB)
+Requirement already satisfied: typing-extensions>=4.2.0 in /opt/conda/lib/python3.8/site-packages (from pydantic==1.10.12) (4.12.2)
+Collecting charset-normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp37-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (234 kB)
+Collecting idna<4,>=2.5
+  Downloading idna-3.15-py3-none-any.whl (72 kB)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.8/site-packages (from requests==2.31.0) (2024.8.30)
+Requirement already satisfied: numpy>=1.14.6 in /opt/conda/lib/python3.8/site-packages (from scikit-learn==1.0.2) (1.24.4)
+Collecting threadpoolctl>=2.0.0
+  Downloading threadpoolctl-3.5.0-py3-none-any.whl (18 kB)
+Collecting joblib>=0.11
+  Downloading joblib-1.4.2-py3-none-any.whl (301 kB)
+Collecting keras-preprocessing>=1.1.1
+  Downloading Keras_Preprocessing-1.1.2-py2.py3-none-any.whl (42 kB)
+Collecting libclang>=9.0.1
+  Downloading libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl (24.5 MB)
+Collecting google-pasta>=0.1.1
+  Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+Collecting gast<0.5.0,>=0.2.1
+  Downloading gast-0.4.0-py3-none-any.whl (9.8 kB)
+Collecting h5py>=2.9.0
+  Downloading h5py-3.11.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.3 MB)
+Collecting absl-py>=0.4.0
+  Downloading absl_py-2.3.1-py3-none-any.whl (135 kB)
+Collecting keras<2.8,>=2.7.0rc0
+  Downloading keras-2.7.0-py2.py3-none-any.whl (1.3 MB)
+Collecting flatbuffers<3.0,>=1.12
+  Downloading flatbuffers-2.0.7-py2.py3-none-any.whl (26 kB)
+Collecting tensorflow-estimator<2.8,~=2.7.0rc0
+  Downloading tensorflow_estimator-2.7.0-py2.py3-none-any.whl (463 kB)
+Collecting grpcio<2.0,>=1.24.3
+  Downloading grpcio-1.70.0-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.0 MB)
+Collecting astunparse>=1.6.0
+  Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Collecting tensorboard~=2.6
+  Downloading tensorboard-2.14.0-py3-none-any.whl (5.5 MB)
+Collecting wrapt>=1.11.0
+  Downloading wrapt-2.0.1-cp38-cp38-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (118 kB)
+Requirement already satisfied: wheel<1.0,>=0.32.0 in /opt/conda/lib/python3.8/site-packages (from tensorflow-cpu==2.7.4) (0.45.1)
+Collecting opt-einsum>=2.3.2
+  Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+Requirement already satisfied: six>=1.12.0 in /opt/conda/lib/python3.8/site-packages (from tensorflow-cpu==2.7.4) (1.16.0)
+Collecting tensorflow-io-gcs-filesystem>=0.21.0
+  Downloading tensorflow_io_gcs_filesystem-0.34.0-cp38-cp38-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (2.4 MB)
+Collecting termcolor>=1.1.0
+  Downloading termcolor-2.4.0-py3-none-any.whl (7.7 kB)
+Collecting h11>=0.8
+  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting click>=7.0
+  Downloading click-8.1.8-py3-none-any.whl (98 kB)
+Collecting anyio<5,>=3.4.0
+  Downloading anyio-4.5.2-py3-none-any.whl (89 kB)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-any.whl (2.4 kB)
+Collecting markdown>=2.6.8
+  Downloading Markdown-3.7-py3-none-any.whl (106 kB)
+Requirement already satisfied: setuptools>=41.0.0 in /opt/conda/lib/python3.8/site-packages (from tensorboard~=2.6->tensorflow-cpu==2.7.4) (75.3.0)
+Collecting google-auth-oauthlib<1.1,>=0.5
+  Downloading google_auth_oauthlib-1.0.0-py2.py3-none-any.whl (18 kB)
+Collecting werkzeug>=1.0.1
+  Downloading werkzeug-3.0.6-py3-none-any.whl (227 kB)
+Collecting google-auth<3,>=1.6.3
+  Downloading google_auth-2.50.0-py3-none-any.whl (246 kB)
+Collecting exceptiongroup>=1.0.2; python_version < "3.11"
+  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
+Collecting sniffio>=1.1
+  Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Collecting importlib-metadata>=4.4; python_version < "3.10"
+  Downloading importlib_metadata-8.5.0-py3-none-any.whl (26 kB)
+Collecting requests-oauthlib>=0.7.0
+  Downloading requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+Collecting MarkupSafe>=2.1.1
+  Downloading MarkupSafe-2.1.5-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (26 kB)
+Collecting pyasn1-modules>=0.2.1
+  Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+Collecting cryptography>=38.0.3
+  Downloading cryptography-47.0.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.7 MB)
+Collecting oauthlib>=3.0.0
+  Downloading oauthlib-3.3.1-py3-none-any.whl (160 kB)
+Collecting pyasn1<0.7.0,>=0.6.1
+  Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+Collecting cffi>=1.14; python_full_version == "3.8.*" and platform_python_implementation != "PyPy"
+  Downloading cffi-1.17.1-cp38-cp38-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (446 kB)
+Collecting pycparser
+  Downloading pycparser-2.23-py3-none-any.whl (118 kB)
+Installing collected packages: pydantic, exceptiongroup, sniffio, idna, anyio, starlette, fastapi, pillow, protobuf, rdchiral, charset-normalizer, urllib3, requests, scipy, threadpoolctl, joblib, scikit-learn, keras-preprocessing, libclang, google-pasta, gast, h5py, absl-py, keras, flatbuffers, tensorflow-estimator, grpcio, astunparse, tensorboard-data-server, zipp, importlib-metadata, markdown, oauthlib, requests-oauthlib, pyasn1, pyasn1-modules, pycparser, cffi, cryptography, google-auth, google-auth-oauthlib, MarkupSafe, werkzeug, tensorboard, wrapt, opt-einsum, tensorflow-io-gcs-filesystem, termcolor, tensorflow-cpu, h11, click, uvicorn
+[91mERROR: scipy 1.7.3 has requirement numpy<1.23.0,>=1.16.5, but you'll have numpy 1.24.4 which is incompatible.
+ERROR: cryptography 47.0.0 has requirement typing-extensions>=4.13.2; python_full_version < "3.11", but you'll have typing-extensions 4.12.2 which is incompatible.
+ERROR: tensorboard 2.14.0 has requirement protobuf>=3.19.6, but you'll have protobuf 3.19.0 which is incompatible.
+[0m  Attempting uninstall: pillow
+    Found existing installation: Pillow 9.5.0
+    Uninstalling Pillow-9.5.0:
+      Successfully uninstalled Pillow-9.5.0
+  Attempting uninstall: zipp
+    Found existing installation: zipp 3.21.0
+    Uninstalling zipp-3.21.0:
+      Successfully uninstalled zipp-3.21.0
+Successfully installed MarkupSafe-2.1.5 absl-py-2.3.1 anyio-4.5.2 astunparse-1.6.3 cffi-1.17.1 charset-normalizer-3.5.3 click-8.1.8 cryptography-47.0.0 exceptiongroup-1.3.2 fastapi-0.95.1 flatbuffers-2.0.7 gast-0.4.0 google-auth-2.50.0 google-auth-oauthlib-1.0.0 google-pasta-0.2.0 grpcio-1.70.0 h11-0.16.0 h5py-3.11.0 idna-3.15 importlib-metadata-8.5.0 joblib-1.4.2 keras-2.7.0 keras-preprocessing-1.1.2 libclang-18.1.1 markdown-3.7 oauthlib-3.3.1 opt-einsum-3.4.0 pillow-10.1.0 protobuf-3.19.0 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-2.23 pydantic-1.10.12 rdchiral-1.1.0 requests-2.31.0 requests-oauthlib-2.0.0 scikit-learn-1.0.2 scipy-1.7.3 sniffio-1.3.1 starlette-0.26.1 tensorboard-2.14.0 tensorboard-data-server-0.7.2 tensorflow-cpu-2.7.4 tensorflow-estimator-2.7.0 tensorflow-io-gcs-filesystem-0.34.0 termcolor-2.4.0 threadpoolctl-3.5.0 urllib3-1.26.16 uvicorn-0.21.1 werkzeug-3.0.6 wrapt-2.0.1 zipp-3.20.2
+ ---> Removed intermediate container 336ceed98f9b
+ ---> 00d4bae69752
+Step 7/13 : RUN find "$(python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"       -name '*.so*' -type f -exec patchelf --clear-execstack {} +
+ ---> Running in 8aa1fafc9676
+ ---> Removed intermediate container 8aa1fafc9676
+ ---> 0ac21ee5a8f6
+Step 8/13 : COPY . /app/context_recommender
+ ---> 580e82818c0a
+Step 9/13 : WORKDIR /app/context_recommender
+ ---> Running in d7a9e6b17069
+ ---> Removed intermediate container d7a9e6b17069
+ ---> b020dc6d844e
+Step 10/13 : EXPOSE 9901
+ ---> Running in 3f02d3e7e57f
+ ---> Removed intermediate container 3f02d3e7e57f
+ ---> 05c26be7a7b3
+Step 11/13 : ENV CUDA_VISIBLE_DEVICES 10
+ ---> Running in 0d088525df29
+ ---> Removed intermediate container 0d088525df29
+ ---> 2df6677444ff
+Step 12/13 : CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "9901"]
+ ---> Running in b8ea1f3c96ee
+ ---> Removed intermediate container b8ea1f3c96ee
+ ---> c47057da3a53
+Step 13/13 : LABEL org.opencontainers.image.revision=d3422bf7681d6dd62abec214ac2ddbb319d6031f
+ ---> Running in b5436b80c246
+ ---> Removed intermediate container b5436b80c246
+ ---> acb68cde31f9
+Successfully built acb68cde31f9
+Successfully tagged local/context_recommender:1.0-cpu-d3422bf

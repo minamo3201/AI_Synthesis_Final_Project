@@ -31,7 +31,7 @@
 - 여섯 공식 저장소를 `models/`에 shallow clone하고 현재 커밋을 기록했다.
 - `git fsck`에서 로컬 객체 검사 오류를 발견하지 못했다. 단, 이는 전체 원격 이력이 아니라 내려받은 shallow 객체 범위에 대한 확인이다.
 - 교수님 예시 ZIP을 분석했다. 예시는 일부 모델의 과거 출력과 후처리 코드/보고서 형식을 제공하지만 모델 실행 코드는 포함하지 않는다.
-- DRFP와 Yield-BERT는 공식 held-out 데이터로 CPU 벤치마크를 실행했고, 저장된 예측 행에서 MAE를 재검산했다. AiZynthFinder는 비약물 smoke route 이후 propranolol, lidocaine, metoprolol 후보를 순차 CPU 검색했다. 세 후보 모두 solved route를 반환했지만 반응 분류가 `Unrecognized`여서 독립 화학 검토를 병행한다. Parrot은 Ubuntu 24.04.5 WSL2에서 CPU 환경을 구성하고 공식 demo 3건과 문헌 검토된 후보 반응 3건을 실제 실행했다. SynthEx의 잠금 환경은 Linux에서 설치됐고, 시뮬레이션 offline demo와 5개 checkpoint 무결성 검증이 통과했다. 이는 실제 약물 route나 Gemini 호출 결과가 아니다. ASKCOS 공식 모델 파일은 SHA-256/tar 검증 후 추출되어 있으나, Docker Engine 설치는 Ubuntu sudo 비밀번호 직접 입력을 기다려 현재 inference는 미실행이다. Windows 11 Home에서 Docker Desktop 지원은 확인되지 않아 Docker Engine in Ubuntu WSL을 우선 검토한다.
+- DRFP와 Yield-BERT는 공식 held-out 데이터로 CPU 벤치마크를 실행했고, 저장된 예측 행에서 MAE를 재검산했다. AiZynthFinder는 비약물 smoke route 이후 propranolol, lidocaine, metoprolol 후보를 순차 CPU 검색했다. 세 후보 모두 solved route를 반환했지만 반응 분류가 `Unrecognized`여서 독립 화학 검토를 병행한다. Parrot은 Ubuntu 24.04.5 WSL2에서 CPU 환경을 구성하고 공식 demo 3건과 문헌 검토된 후보 반응 3건을 실제 실행했다. SynthEx의 잠금 환경은 Linux에서 설치됐고, 시뮬레이션 offline demo와 5개 checkpoint 무결성 검증이 통과했다. 이는 실제 약물 route나 Gemini 호출 결과가 아니다. ASKCOS는 2026-12-16에 Docker Engine을 통해 Metoprolol 두 반응을 실제 CPU 추론했으며, 상세 raw output은 결과 폴더를 참고한다. Windows 11 Home에서는 Docker Engine을 Ubuntu WSL 내부에서 사용한다.
 - 예시의 실제 실행 여부, 버전 차이 및 PC 환경에 맞춘 설치 계획: [교수님 예시 분석 및 환경 계획](report/example_analysis_and_environment_plan.md).
 - 현재 저장소 조사: [모델 저장소 환경 목록](report/repository_environment_inventory.md).
 
@@ -56,8 +56,17 @@
 - DRFP: 공식 AZ split 0 held-out 벤치마크에서 MAE 20.804731 percentage points, R² 0.231522. 결과는 `results/drfp_reference_dataset/`에 있다.
 - Yield-BERT: 공식 Buchwald–Hartwig `FullCV_01` 분할에서 2,767 train / 1,188 held-out, MAE 4.209542 percentage points, R² 0.948237. 저장 체크포인트의 평가 R² 0.948535와 대조했으며, 상세 결과는 `results/yieldbert_reference_dataset/`에 있다. 이 평가는 HTE 벤치마크이지 특정 약물 경로의 수율 예측이 아니다.
 - AiZynthFinder 4.4.1 Python 3.12 CPU 환경 설치 완료. CLI 시작 오류로 발견된 PyArrow/NumPy 충돌은 PyArrow 19.0.1로 해결했다. 공개 정책, 템플릿, ZINC 재고 파일 다운로드와 체크섬 검증을 마쳤고, 비약물 smoke input으로 라우트 실행을 확인했다.
-- Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. Ubuntu 24.04.5 WSL2 안에 격리된 Python 3.7.15/PyTorch 1.13.1 CPU 환경을 설치해 실제 추론을 했다. 공식 demo와 문헌 근거를 확인한 후보 반응 3건의 raw 조건 결과·checkpoint/data/config 해시를 저장했다. ASKCOS v1/v2 공식 CPU 모델 파일도 크기·SHA-256·tar 검증을 마치고 추출해 재사용 중이다. ASKCOS 컨테이너 설치는 sudo 비밀번호 직접 입력 후 진행한다.
+- Parrot 공개 학습자료와 체크포인트 다섯 파일을 공식 링크에서 내려받고 ZIP CRC를 검사했다. Ubuntu 24.04.5 WSL2 안에 격리된 Python 3.7.15/PyTorch 1.13.1 CPU 환경을 설치해 실제 추론을 했다. 공식 demo와 문헌 근거를 확인한 후보 반응 3건의 raw 조건 결과·checkpoint/data/config 해시를 저장했다. ASKCOS v1/v2 공식 CPU 모델 파일도 크기·SHA-256/tar 검증을 마치고 추출했다.
 - 세부 명령, 해시, 환경, 오류 및 해결 과정은 `logs/`에 기록한다. 다운로드된 모델/데이터와 설치 파일은 Git에서 제외된다.
 - 후보 비교의 입력, 실제 AiZynthFinder 원본 출력, 요약 CSV/JSON, 구조 그림 및 해석은 `results/candidate_screening/`과 `report/candidate_screening_2026-12-15.md`에 기록한다. 이 결과만으로 최종 약물을 확정하지 않는다.
-- ASKCOS Linux CPU wrapper는 Docker Engine 대기 상태다. Parrot과 SynthEx WSL 실행 wrapper는 각각 사용됐다. 문헌 검토에서 지지되는 Lidocaine 1단계와 Metoprolol 2단계만 Parrot 조건 탐색에 포함했다. Propranolol과 의심스러운 epichlorohydrin 생성은 제외했다.
+- Parrot과 SynthEx WSL 실행 wrapper는 각각 사용됐다. 문헌 검토에서 지지되는 Lidocaine 1단계와 Metoprolol 2단계만 Parrot 조건 탐색에 포함했다. Propranolol과 의심스러운 epichlorohydrin 생성은 제외했다.
 - ASKCOS 준비, Parrot/SynthEx 실행 및 실패/수정은 `logs/`에 기록했다. 후보 순위 제안은 `report/candidate_selection_proposal_2026-12-15.md`에 있다. 이는 최종 물질 확정이 아니며, Solar Pro 4는 호출하지 않았다.
+
+## 실행 업데이트 (2026-12-16)
+
+- Ubuntu 24.04 WSL2 새 세션에서 Docker 29.1.3 서비스, docker 그룹 권한 및 no-sudo `hello-world`를 재검증했다. 기존 `local/context_recommender:1.0-cpu-d3422bf` 이미지와 모델 assets를 사용해 ASKCOS README smoke와 Metoprolol 두 단계 모두 CPU 추론했다. 각 응답은 10개 조건이며 status/response/hash/resource logs를 보존했다. BuildKit의 missing buildx 오류는 project runner에서 legacy builder fallback으로 해결했다. 일부 dependency version warnings는 남아 있다.
+- ASKCOS와 Parrot의 top-ranked conditions를 US6252113B1 조건/실험 수율과 비교했다. 문헌 수율은 두 단계에서 약 80% 및 95% 이론 수율로 특허에 보고되었으며 model prediction이 아니다. 상세 표/해석: `report/metoprolol_model_patent_comparison_2026-12-16.md`.
+- 재현 가능한 evidence builder가 ASKCOS 2건과 MOPAC 5개 원본 output의 SHA-256/완료 표식을 검증하고 reaction route 및 MOPAC descriptor 그림을 생성했다. 상세 validation: `results/candidate_screening/metoprolol_evidence_validation.json`.
+- 프로젝트 AiZynthFinder venv의 RDKit/Matplotlib/Pillow로 분석 CSV와 그림을 만들고, 별도 `report-docx` venv의 `python-docx==1.2.0`로 supporting analysis Markdown→DOCX 변환을 검증했다(표 1개, 그림 2개). 이 smoke artifact는 삭제했다. LibreOffice/PDF renderer가 없어 PDF 페이지 수는 미검증이며 최종 보고서도 미생성이다.
+- SynthEx live Gemini API, EPI Suite web beta, BIOVIA Visualizer, Pi/Feynman runtime tests는 각각 비용·credential 또는 접근/미설치 사유로 미실행이다. OpenCode 1.19.6은 canonical Skill 발견만 로컬 CLI로 확인했다. 추가 분석과 채점 커버리지는 `report/additional_analyses_and_harness_review_2026-12-16.md`, `report/score_coverage_audit_2026-12-16.md`에 정리했다.
+- Metoprolol은 잠정 후보일 뿐 최종 물질을 확정하지 않았다. Solar Pro 4 및 paid API를 호출하지 않았고 GitHub push도 하지 않았다. 최종 DOCX/PDF는 승인/사용 가능 조건을 충족한 뒤 생성해야 한다.

@@ -11,9 +11,12 @@ RUN_ID="$(date -u +%Y%m%d_%H%M%S)_$$"
 IMAGE="local/context_recommender:1.0-cpu-d3422bf"
 ASKCOS_COMMIT="d3422bf7681d6dd62abec214ac2ddbb319d6031f"
 CONTAINER="askcos_context_recommender_smoke_$RUN_ID"
-REQUEST="$RESULT_DIR/readme_v2_fp_request_$RUN_ID.json"
-RESPONSE="$RESULT_DIR/readme_v2_fp_response_$RUN_ID.json"
-HEALTH="$RESULT_DIR/health_$RUN_ID.json"
+REQUEST_SOURCE="${1:-$PROJECT_ROOT/skill/synthesis-report/inputs/askcos_readme_v2_fp_smoke.json}"
+RUN_LABEL="${2:-readme_v2_fp}"
+[[ "$RUN_LABEL" =~ ^[A-Za-z0-9_-]+$ ]] || { echo "Invalid run label: $RUN_LABEL" >&2; exit 2; }
+REQUEST="$RESULT_DIR/${RUN_LABEL}_request_$RUN_ID.json"
+RESPONSE="$RESULT_DIR/${RUN_LABEL}_response_$RUN_ID.json"
+HEALTH="$RESULT_DIR/${RUN_LABEL}_health_$RUN_ID.json"
 BUILD_LOG="$LOG_DIR/askcos_docker_build_$RUN_ID.log"
 SERVICE_LOG="$LOG_DIR/askcos_docker_service_$RUN_ID.log"
 RESOURCE_LOG="$LOG_DIR/askcos_docker_resources_$RUN_ID.log"
@@ -24,6 +27,7 @@ recorded_stop=0
 monitor_pid=""
 
 mkdir -p "$RESULT_DIR" "$LOG_DIR"
+[[ -s "$REQUEST_SOURCE" ]] || { echo "Missing request file: $REQUEST_SOURCE" >&2; exit 4; }
 write_status() {
   local state="$1" detail="$2"
   printf '{"status":"%s","detail":"%s","source_commit":"%s","image":"%s","image_id":"%s","container":"%s","build_log":"%s","service_log":"%s","resource_log":"%s","request":"%s","response":"%s","response_sha256":"%s"}\n' \
@@ -114,15 +118,25 @@ if docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "Reusing image with verified source commit $existing_commit." | tee -a "$BUILD_LOG"
 else
   build_ok=0
-  for attempt in 1 2; do
-    echo "Docker build attempt $attempt/2; cached layers are retained for retry." | tee -a "$BUILD_LOG"
-    if DOCKER_BUILDKIT=1 BUILDKIT_PROGRESS=plain timeout --signal=TERM --kill-after=30s 3600s \
+  if docker buildx version >/dev/null 2>&1; then
+    for attempt in 1 2; do
+      echo "BuildKit Docker build attempt $attempt/2; cached layers are retained for retry." | tee -a "$BUILD_LOG"
+      if DOCKER_BUILDKIT=1 BUILDKIT_PROGRESS=plain timeout --signal=TERM --kill-after=30s 3600s \
+          docker build --label "org.opencontainers.image.revision=$ASKCOS_COMMIT" -f Dockerfile -t "$IMAGE" . 2>&1 | tee -a "$BUILD_LOG"; then
+        build_ok=1
+        break
+      fi
+      sleep 5
+    done
+  else
+    # Ubuntu's docker.io package may omit the separately packaged buildx plugin.
+    # Use Docker's built-in legacy builder without sudo or installing system packages.
+    echo "Docker buildx is unavailable; falling back to the built-in legacy builder." | tee -a "$BUILD_LOG"
+    if DOCKER_BUILDKIT=0 timeout --signal=TERM --kill-after=30s 3600s \
         docker build --label "org.opencontainers.image.revision=$ASKCOS_COMMIT" -f Dockerfile -t "$IMAGE" . 2>&1 | tee -a "$BUILD_LOG"; then
       build_ok=1
-      break
     fi
-    sleep 5
-  done
+  fi
   if [[ "$build_ok" != 1 ]]; then
     echo "Docker build failed after two attempts; see $BUILD_LOG" >&2
     exit 7
@@ -171,7 +185,8 @@ if [[ "$ready" != 1 ]]; then
   exit 6
 fi
 
-cp "$PROJECT_ROOT/skill/synthesis-report/inputs/askcos_readme_v2_fp_smoke.json" "$REQUEST"
+cp "$REQUEST_SOURCE" "$REQUEST"
+python3 -m json.tool "$REQUEST" >/dev/null
 curl --progress-bar --show-error --fail --max-time 600 --retry 2 --retry-all-errors \
   --retry-delay 5 --retry-max-time 1200 \
   http://127.0.0.1:9901/api/v2/condition/FP \
@@ -181,4 +196,4 @@ python3 -m json.tool "$RESPONSE" >/dev/null
 response_sha256="$(sha256sum "$RESPONSE" | awk '{print $1}')"
 write_status "success" "health_and_v2_fp_inference_completed" "$response_sha256"
 docker logs "$CONTAINER" > "$SERVICE_LOG" 2>&1 || true
-echo "ASKCOS smoke inference succeeded: ${RESPONSE#$PROJECT_ROOT/}"
+echo "ASKCOS inference succeeded ($RUN_LABEL): ${RESPONSE#$PROJECT_ROOT/}"

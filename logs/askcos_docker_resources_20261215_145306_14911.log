@@ -1,0 +1,10 @@
+UTC=2026-12-15T14:53:07Z
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       799Mi       5.9Gi       4.2Mi       1.0Gi       6.8Gi
+Swap:          2.0Gi       328Ki       2.0Gi
+container=askcos_context_recommender_smoke_20261215_145306_14911 memory=157.8MiB / 5.602GiB cpu=111.42%
+UTC=2026-12-15T14:53:23Z
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       3.2Gi       3.6Gi       4.2Mi       1.0Gi       4.4Gi
+Swap:          2.0Gi       328Ki       2.0Gi
+container=askcos_context_recommender_smoke_20261215_145306_14911 memory=2.506GiB / 5.602GiB cpu=11.64%

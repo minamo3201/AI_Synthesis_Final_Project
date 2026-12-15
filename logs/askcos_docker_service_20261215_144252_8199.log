@@ -1,0 +1,22 @@
+/opt/conda/lib/python3.8/site-packages/scipy/__init__.py:146: UserWarning: A NumPy version >=1.16.5 and <1.23.0 is required for this version of SciPy (detected version 1.24.4
+  warnings.warn(f"A NumPy version >={np_minversion} and <{np_maxversion}"
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:9901 (Press CTRL+C to quit)
+ContextConfig(model_path=PosixPath('app/resources/models/context/v1/model.json'), info_path=PosixPath('app/resources/models/context/v1'), weights_path=PosixPath('app/resources/models/context/v1/weights.h5'), ehs_score_path=PosixPath('app/resources/models/context/v1/ehs_solvent_scores.csv'))
+INFO:     172.17.0.1:46570 - "GET /health HTTP/1.1" 200 OK
+2026-12-15 14:49:09.641705: I tensorflow/core/platform/cpu_feature_guard.cc:151] This TensorFlow binary is optimized with oneAPI Deep Neural Network Library (oneDNN) to use the following CPU instructions in performance-critical operations:  AVX2 FMA
+To enable them in other operations, rebuild TensorFlow with the appropriate compiler flags.
+INFO:     172.17.0.1:54908 - "GET /health HTTP/1.1" 200 OK
+{'reagents_score': 0.4111717641353607, 'temperature': 326.8814967155456, 'reagents': {'CC(=O)O': 48.50162124633789}, 'reactants': {'CC(=O)O': 1.3716886043548584, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.21585021299853224, 'temperature': 318.35555575489997, 'reagents': {'O': 299.61602783203125, 'CC(=O)O': 43.887794494628906}, 'reactants': {'CC(=O)O': 1.3479365110397339, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.06425863522649511, 'temperature': 323.8372737050056, 'reagents': {'Cl': 6.798531532287598, 'CC(=O)O': 56.1410026550293}, 'reactants': {'CC(=O)O': 1.4041379690170288, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.026742154620893226, 'temperature': 347.75651766657825, 'reagents': {'O': 406.82232666015625, 'CC(=O)O': 44.637142181396484, 'O=P(O)(O)O': 11.79926586151123}, 'reactants': {'CC(=O)O': 1.3103107213974, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.023213429850688527, 'temperature': 353.9783702731132, 'reagents': {'CC(=O)O': 49.65359878540039, 'O=P(O)(O)O': 12.027264595031738}, 'reactants': {'CC(=O)O': 1.333399772644043, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.020338945287753044, 'temperature': 318.99800435900687, 'reagents': {'O': 346.7819519042969, 'Cl': 5.6835408210754395, 'CC(=O)O': 49.865169525146484}, 'reactants': {'CC(=O)O': 1.3696482181549072, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.013339135804584235, 'temperature': 312.71754012107846, 'reagents': {'CCOCC': 30.821704864501953, 'CC(=O)O': 44.0438232421875}, 'reactants': {'CC(=O)O': 1.3843318223953247, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.010235692932034524, 'temperature': 324.0396792054176, 'reagents': {'CC(=O)O': 45.25692367553711, 'CC(=O)OC(C)=O': 6.715359210968018}, 'reactants': {'CC(=O)O': 1.3700041770935059, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.009912439396358821, 'temperature': 321.17764068245884, 'reagents': {'O': 256.2107849121094, 'CC(=O)O': 46.23517608642578, 'N': 2.4853055477142334}, 'reactants': {'CC(=O)O': 1.3906183242797852, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+{'reagents_score': 0.005898172889899431, 'temperature': 306.4599344193935, 'reagents': {'O': 297.1422424316406, 'CCOCC': 33.546756744384766, 'CC(=O)O': 40.073490142822266}, 'reactants': {'CC(=O)O': 1.3603607416152954, 'Fc1ccccc1Nc1cccc2ccccc12': 1.0}}
+INFO:     172.17.0.1:46582 - "POST /api/v2/condition/FP HTTP/1.1" 200 OK
