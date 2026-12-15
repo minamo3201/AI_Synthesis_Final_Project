@@ -14,6 +14,16 @@ This is a screening record, not a final target selection. The molecules and stru
 
 The score values and all raw trees are in `results/candidate_screening/`. Propranolol and lidocaine both received 0.9976; metoprolol received 0.9866. These are AiZynthFinder route-search scores, **not yield predictions, probabilities, or experimental success estimates**. The candidate figure is `results/candidate_screening/candidate_structures.png`.
 
+## Independent route-chemistry cross-check
+
+Patent examples provide a useful plausibility check, but do not validate the model reaction or replace a literature review:
+
+- **Lidocaine:** the model's proposed final coupling of diethylamine with 2-chloro-N-(2,6-dimethylphenyl)acetamide is consistent with a documented lidocaine process. That process first prepares the chloroacetamide from 2,6-dimethylaniline and chloroacetyl chloride, then substitutes diethylamine. Thus the model's one-step route starts from a known advanced intermediate; it does not represent the full synthesis from simple raw materials. [CN110938012A](https://patents.google.com/patent/CN110938012A/en)
+- **Propranolol:** AiZynthFinder instead proposes naphthol plus N-isopropyl azetidinol in one reaction, classified by the model as unrecognized. Patent routes document naphthol etherification with epichlorohydrin to a glycidyl/epoxide intermediate, followed by isopropylamine ring opening. The model's stock-marked precursor route therefore differs from the documented route and needs stronger scrutiny. [GB2238786A](https://patents.google.com/patent/GB2238786A/en), [CN113511979A](https://patents.google.com/patent/CN113511979A/en)
+- **Metoprolol:** the route tree contains the common sequence from 4-(2-methoxyethyl)phenol through a glycidyl ether/epoxide to isopropylamine opening. A U.S. patent documents this phenol–epichlorohydrin step followed by isopropylamine. AiZynthFinder additionally proposes making epichlorohydrin from allyl chloride and m-chloroperoxybenzoic acid; this upstream model suggestion remains unverified and is not needed when epichlorohydrin is treated as a purchased reagent. [US20090247642A1](https://patents.google.com/patent/US20090247642A1/en), [US6252113B1](https://patents.google.com/patent/US6252113B1/en)
+
+For continued screening, lidocaine is a **provisional route-review lead** because the proposed final disconnection matches a documented final-stage operation. This is not a final target selection: the model label is still unrecognized, its precursor must be verified, condition predictions are not yet available, and the user must confirm the eventual drug choice.
+
 ## Execution record
 
 - Source: AiZynthFinder 4.4.1, official `master` commit `21ff546d5f22331b078390a2f12dc04defc3f39c`; existing verified CPU ONNX/template/ZINC assets were reused.
