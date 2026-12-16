@@ -24,7 +24,9 @@
     "results/epi_suite_route_materials/analysis.md",
     "results/mopac_metoprolol/summary.json",
     "results/yieldbert_reference_dataset/heldout_metrics.json",
-    "results/drfp_reference_dataset/heldout_metrics.json"
+    "results/drfp_reference_dataset/heldout_metrics.json",
+    "results/metoprolol/discovery_studio_visualizer_analysis.md",
+    "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py"
   ],
   "reference_only_local_files": [
     "reference/ai_synthesis_final_project_example/README.md"
@@ -42,7 +44,9 @@
       "failed",
       "unavailable",
       "success_estimate_with_qualification",
-      "success_existing_runs_hash_checked"
+      "success_existing_runs_hash_checked",
+      "success_visualization_only",
+      "success_static_sasa_proxy"
     ],
     "never_infer_status_from_demo": true
   },

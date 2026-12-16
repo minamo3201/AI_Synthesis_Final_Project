@@ -116,3 +116,14 @@ Updated: 2026-12-16 (Asia/Seoul)
 - OpenCode project Skill discovery and Pi RPC Skill enumeration were previously verified; Feynman diagnostics do not prove Skill execution. No cross-harness model call succeeded because provider authentication is absent.
 - Added `report/final_submission_readiness_2026-12-16.md` and `logs/final_submission_readiness_2026-12-16.md`. The one-line Solar prompt is not proof that an external interface can access local files; the actual Solar UI must receive the Skill/evidence. No Solar calls, final report, install, registration, or push occurred in this review.
 - Next: optional user-installed Discovery Studio visualization; then, after separate approval, one Solar Pro 4 max report generation, evidence/number review, DOCX conversion, Edge PDF rendering and actual <=20-page validation.
+
+## Discovery Studio output and reactive-site audit (2026-12-16)
+
+- User confirmed BIOVIA Discovery Studio Visualizer registration/install and reports opening the existing MOPAC PM7 Metoprolol SDF, displaying Ball and stick and CPK, and saving two images.
+- Installed-app registry confirms BIOVIA Discovery Studio 2025 Client 25.1.0. Actual files were named `metoprolol_DS_ball_stick.png.png` and `metoprolol_DS_CPK.png.png`; both are valid PNGs, respectively 1413×606 and 1408×622. Originals preserved; standard `.png` copies and separate whitespace-trimmed report images created and verified.
+- DS `Structure > Solvent Accessibility` metadata states protein-residue scope. We do not claim it computes small-molecule reaction-site accessibility. Qualitative site/steric notes are in `results/metoprolol/discovery_studio_visualizer_analysis.md`.
+- Added reproducible RDKit/FreeSASA static site-SASA proxy using four already-computed MOPAC PM7 geometries (phenolic O, epichlorohydrin chloromethyl C, glycidyl epoxide C, isopropylamine N). No MOPAC rerun. Numeric proxy is not DS output, molecular approach probability, barrier, rate, selectivity, or yield.
+- Updated Skill, evidence index and report manifest. Evidence preflight expanded to 59 paths with zero missing/errors; Skill audit remains 13/13; Solar API calls 0. Final report/docx/pdf remain absent.
+- An initial crop helper had an invalid Pillow API (`ImageChops.grayscale`) and stopped; corrected to `ImageOps.grayscale`. CPK had a one-pixel white capture border that defeated foreground detection; excluded it before cropping. Both original captures remain untouched.
+- Security review, local commit and authorized GitHub push for this update remain to be performed. No push has yet occurred for these new files.
+- Pre-push scan: 22 staged files, 468,176 bytes total, largest 73,958 bytes; blocked external/environment paths, credential/private-key/token patterns, personal profile paths, and >5 MB files all absent. `git diff --cached --check` passed. Local commit and push now follow.

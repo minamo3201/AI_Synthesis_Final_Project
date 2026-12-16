@@ -1,0 +1,43 @@
+isopropylamine | existing MOPAC PM7 geometry
+     RDKit          3D
+
+ 13 12  0  0  0  0  0  0  0  0999 V2000
+   -0.6616   -1.2138   -0.1867 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1244    0.1264    0.3046 C   0  0  0  0  0  0  0  0  0  0  0  0
+    1.3722    0.2483    0.0369 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8322    1.2139   -0.3678 N   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.7329   -1.3087    0.0223 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5156   -1.3354   -1.2661 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.1510   -2.0421    0.3164 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.2998    0.2054    1.3836 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.9214   -0.5522    0.5443 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.5968    0.1832   -1.0338 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.7615    1.2034    0.4066 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.8271    1.1613   -0.1527 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.5072    2.1102   -0.0076 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  2  4  1  0
+  1  5  1  0
+  1  6  1  0
+  1  7  1  0
+  2  8  1  0
+  3  9  1  0
+  3 10  1  0
+  3 11  1  0
+  4 12  1  0
+  4 13  1  0
+M  END
+>  <SASA>  (1)
+233.28748852652981
+
+>  <Geometry source>  (1)
+results/mopac_metoprolol/isopropylamine.out
+
+>  <Geometry source SHA-256>  (1)
+2fc0a6afc2f32354034ba55245c53006f613517e4924cad132cb3f48e7cd39fd
+
+>  <Use limitation>  (1)
+Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield.
+
+$$$$

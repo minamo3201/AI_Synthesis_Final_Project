@@ -12,11 +12,11 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 | 2 | 모델별 실행 환경·자산 확보 | 부분 완료 | CPU 환경 일부 구축 및 기존 결과 재사용. SynthEx 서비스는 자격 증명/API 필요, 실행하지 않음 |
 | 3 | 모델 추론·유효성 점검 | 부분 완료 | Metoprolol AiZynthFinder/ASKCOS/Parrot 실제 CPU 결과 존재. Aspirin AiZynthFinder 실제 CPU generalization smoke 통과. Yield-BERT/DRFP Metoprolol 적용 불가. SynthEx 실제 추론 미실행 |
 | 4 | Metoprolol 경로·조건·문헌 수율 대조 | 완료 | US6252113B1 작업 예의 2단계 조건 및 실험 수율 확인. 모델 순위와 실험 결과 분리 |
-| 5 | 추가 분석 | 부분 완료 | MOPAC, Metoprolol+핵심 경로 물질 7종 EPI Suite 요청 및 측정값 비교/오차 분석. Discovery Studio 미설치(사용자 등록 절차 필요) |
-| 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림 및 MOPAC 기하 SDF/PNG 제공. Discovery Studio 접근성 분석 불가 |
+| 5 | 추가 분석 | 부분 완료 | MOPAC, 경로 물질 7종 EPI 추정/측정 대조, DS Visualizer 구조 시각화 및 RDKit static reactive-site SASA proxy. 정량 reaction-pair accessibility 미실행 |
+| 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림, DS Ball and stick/CPK 원본 및 report crop 제공. 최종 보고서 배치/실제 PDF 검사 대기 |
 | 7 | Skill·일반화·자동화 | 부분 완료 | `prepare_target.py`의 Aspirin 실제 AiZynthFinder, Paracetamol input-only smoke. 전체 6모델 general pipeline은 검증되지 않음; Metoprolol evidence builder 전용 |
 | 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
-| 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | 지원 자료 Markdown→DOCX 변환과 검증기 양성/음성 테스트 완료. PDF renderer 미확인. 최종 산출물은 Solar Pro 4 대기 |
+| 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | Markdown→DOCX 및 Edge PDF 변환/20쪽 fixture 검증 완료. 실제 최종 산출물은 Solar Pro 4 대기 |
 | 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md`, `report/final_skill_readiness_audit_2026-12-16.md`; 최종 보고서/PDF 전 |
 | 11 | Local commit and conditional GitHub push | Complete | Security scan passed; five cumulative commits pushed to origin/main; remote SHA matched local `2747a355dbd6fca86994092e2f7e191578f372b6`. |
 | 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
@@ -70,3 +70,12 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [ ] User completes optional Discovery Studio registration/install and confirms SDF import/3D visualization if pursuing this bonus.
 - [ ] After separate approval, Solar Pro 4 max generates final Markdown; validate evidence/numbers, convert DOCX, Edge-render PDF, and verify actual page count <=20.
 - [ ] Final submission files and final security review/commit after report generation.
+
+## Discovery Studio images and static site-exposure review (2026-12-16)
+
+- [x] Confirmed BIOVIA Discovery Studio 2025 Client 25.1.0 from Windows installed-app metadata.
+- [x] Validated the user-provided Ball and stick and CPK PNGs. The actual filenames had doubled `.png.png`; originals preserved byte-for-byte, correctly named copies made, and separate report crops generated.
+- [x] Recorded DS as visualization-only. Installed menu metadata and official product docs indicate the built-in solvent-accessibility task is for protein residues; no small-molecule reaction accessibility score was claimed.
+- [x] Reused four existing MOPAC PM7 geometries to calculate a separate RDKit/FreeSASA static per-site SASA proxy and export SDFs for inspection. No MOPAC rerun; no DS SASA or reaction-trajectory calculation.
+- [x] Updated evidence index/manifest and Skill guidance. Input preflight now checks the expanded evidence graph (59 paths).
+- [ ] Run final sensitive-data/size/diff checks, local commit, then security-check and push this explicitly authorized update. Do not call Solar or create the final report.

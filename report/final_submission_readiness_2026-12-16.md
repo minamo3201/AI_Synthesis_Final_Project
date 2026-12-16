@@ -10,23 +10,21 @@
 | 합성 정보 다양성 (30) | 경로, 조건, 수율 정보의 비교 | AiZynthFinder 실제 경로, ASKCOS/Parrot 실제 조건 결과, 특허의 단계별 실험 조건·수율이 별도 근거로 있다. SynthEx live target 추론은 미실행, 오프라인 데모는 모의 실행이다. Yield-BERT/DRFP는 현재 반응에 유효한 수율을 제공하지 않았다. | 각 결과의 출처와 적용 범위 명시. 실험 수율과 모델 진단값을 혼합하지 않기 |
 | 가독성·화학 구조 이미지 (30) | 읽기 쉬운 보고서와 구조 이미지 | 구조 PNG, 경로/조건 그림, MOPAC 3D·descriptor 그림이 준비되어 있다. 최종 문서 배치와 PDF 렌더링은 미검증이다. | Solar 생성 문서의 그림 크기·표 줄바꿈·페이지 나눔을 확인 |
 | Skill 재현성 (20) | 물질 입력 Skill 및 Skill로 보고서 재생성 | canonical Skill, runner, 잠금 파일, 결과 manifest와 입력 검증기가 있다. 입력 manifest preflight 44개 파일 통과, Skill 감사 13/13 통과. Aspirin AiZynth 실제 smoke 및 별도 input-only 검사가 있으나 전체 6모델 clean-clone 재현은 아니다. | Solar Pro 4가 Skill과 evidence 파일에 실제 접근하는지 사용자 인터페이스에서 확인하고, 생성 뒤 후처리 검증 |
-| 추가 분석 (20) | OpenCode/Pi/Feynman, MOPAC, EPI Suite, Discovery Studio | MOPAC PM7 5개 고립 분자 계산, EPI Suite Web beta 추정 8개 물질, 하네스 설치/Skill 발견 진단이 있다. DS는 미설치·미실행. OpenCode/Pi/Feynman에서 동일 Skill을 이용한 LLM 모델 호출은 인증이 없어 미실행. | Discovery Studio를 사용자가 등록·설치한 뒤 3D 시각화. 추가 하네스 모델 호출은 사용자 계정/비용 승인 후에만 가능 |
+| 추가 분석 (20) | OpenCode/Pi/Feynman, MOPAC, EPI Suite, Discovery Studio | MOPAC PM7 5개 고립 분자 계산, EPI Suite 추정 8개 물질, DS Visualizer 2025의 두 3D 표현 및 RDKit static site-SASA proxy, 하네스 발견 진단이 있다. OpenCode/Pi/Feynman에서 동일 Skill로 추가 모델 호출은 인증이 없어 미실행. | DS 이미지는 시각화이며 reaction-accessibility 계산이 아니다. 반응물 간 접근 궤적·장벽은 미계산. 추가 하네스 호출은 인증 및 비용 조건 확인 필요 |
 
-이는 점수 예측이 아니라 현재 증거 상태 감사다. 추가 분석 배점 20점 중 일부 근거는 확보했지만 Discovery Studio 분석과 하네스 간 모델 호출 비교는 완료되지 않았다.
+이는 점수 예측이 아니라 현재 증거 상태 감사다. 추가 분석 배점 20점 중 일부 근거는 확보했지만 정량 reaction-accessibility와 하네스 간 모델 호출 비교는 미완료다.
 
-## Discovery Studio Visualizer 준비 상태
+## Discovery Studio Visualizer 결과 (추가 검증 기록)
 
-- 공식 다운로드 페이지는 무료 BIOVIA Discovery Studio Visualizer 다운로드를 안내하며 양식을 통한 등록을 요구한다. 에이전트는 등록이나 개인정보 입력을 하지 않았다. Visualizer는 구조 시각화와 기본 분석을 위한 무료 제품으로 안내되며, 고급 시뮬레이션은 별도 라이선스 제품 범위다.
+- Windows installed-app registry에서 BIOVIA Discovery Studio 2025 Client 25.1.0을 확인했다. 사용자가 기존 MOPAC SDF를 열고 Ball and stick 및 CPK를 저장했다고 보고했고 두 이미지를 실제 파일로 확인했다.
 - 준비된 입력은 `results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`다. 크기 4,122 bytes, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834a909376`, V2000 SDF의 원자/결합 수 44/44, 전하 0이다. 입력은 기존 MOPAC PM7 기체상 최적화 구조이며 실험 결정 구조가 아니다. 같은 좌표의 PNG도 `results/metoprolol/figures/metoprolol_mopac_pm7_3d.png`에 있다.
-- SDF는 BIOVIA 생태계의 MDL 구조 포맷으로 공식 자료에서 지원 포맷에 포함된다. Visualizer에서 실제 파일 열기/파싱은 아직 확인되지 않았으므로 설치 뒤 원자 수·결합·수소·중성 free-base 상태와 좌표를 대조해야 한다.
+- 원본 이미지 파일명에 `.png`가 중복되어 있었다. 원본은 그대로 보존하고 정상 확장자 복사본과 여백을 줄인 `_report.png`를 만들었다. 해상도·해시·절차는 `results/metoprolol/discovery_studio_visualizer_analysis.md` 및 실행 로그에 있다.
+- DS의 `Structure > Solvent Accessibility` 명령은 protein residue SAS 계산으로 설명되어 있어 소분자 반응부위의 정량 접근성으로 사용하지 않았다. 별도로 RDKit/FreeSASA의 단일 MOPAC conformer site-SASA proxy를 계산했다. 이는 DS 출력이나 반응물 pair 접근성, 전이상태, 반응성 예측이 아니다.
 
 사용자 직접 절차:
 
-1. [공식 Visualizer 다운로드 페이지](https://discover.3ds.com/discovery-studio-visualizer-download)에 접속해 본인 정보로 등록 양식을 제출하고 Windows 설치 파일을 직접 받는다. 계정 비밀번호나 개인정보를 프로젝트에 저장하거나 공유하지 않는다.
-2. 설치 프로그램의 게시자와 출처를 확인한 뒤 설치한다. 관리자 권한 요청이 표시되면 승인 없이 진행하지 말고 중단한다.
-3. Visualizer에서 `results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`를 연다. 입력 SHA-256, 프로그램 버전, 파싱된 원자/결합 수, 화면 표현과 조작을 기록한다.
-4. 3D ball-and-stick 또는 유사 표현으로 보기 좋게 배치하고 이미지로 내보낸다. 해당 파일을 `results/metoprolol/figures/`에 저장하고 캡션/로그에 “MOPAC PM7 기체상 최적화 구조의 시각화”라고 표시한다.
-5. Visualizer에서 실제 수행한 기능만 기술한다. 반응물 접근성 점수, 도킹, 결합 에너지, 결정 구조를 계산·검증한 것으로 주장하지 않는다. 설치 화면에서 해당 분석 기능이 확인되지 않으면 3D 시각화만 추가 분석으로 기록한다.
+1. 추가 구조를 시각화하려면 `results/metoprolol/reactive_site_accessibility/`의 출발물질·중간체 SDF를 Visualizer에서 열어 표현을 저장한다.
+2. protein-only Solvent Accessibility 메뉴를 소분자 reaction-site 점수로 보고하지 않는다. 반응물 간 3D approach/장벽 분석을 더하려면 별도의 검증된 방법과 계산 환경이 필요하다.
 
 공식 출처: [무료 다운로드 및 등록 안내](https://discover.3ds.com/discovery-studio-visualizer-download), [Visualizer 기능 소개](https://www.3ds.com/products/biovia/discovery-studio/visualization), [BIOVIA 포맷 자료(SDF 포함)](https://www.3ds.com/products/biovia/pipeline-pilot/chemistry-collections), [Visualizer가 무료 기본 시각화 도구이고 고급 계산은 별도 제품임을 설명하는 공식 안내](https://discover.3ds.com/biovia-discovery-studio-simulation).
 
@@ -64,4 +62,4 @@
 
 ## 판정
 
-근거·Skill·변환 검증 기능은 **준비됨**. 최종 제출은 **아직 준비 완료가 아님**: 교수님 ZIP 원본은 저장소에 없고 추출본만 있으며, Discovery Studio와 하네스 실행은 미완료이고 Solar 웹 인터페이스의 로컬 evidence 접근은 미검증이다. 가장 빠른 남은 순서는 (1) 보고서 생성 인터페이스에서 Skill/evidence 접근 보장, (2) 사용자 확인 후 Solar Pro 4 max 1회 생성, (3) 숫자·인용·구조/표 검사, (4) DOCX 변환, Edge PDF 출력, 실제 20쪽 검사다. Discovery Studio 시각화는 사용자가 등록·설치한 경우 별도로 수행할 가산점 보완이다.
+근거·Skill·변환 검증 기능은 **준비됨**. 최종 보고서 실행은 Solar 인터페이스가 로컬 Skill/evidence에 접근 가능함을 확인하고 사용자가 승인한 뒤에만 준비 완료다. 교수님 ZIP 원본은 저장소에 없고 추출본만 있다. DS 시각화와 RDKit 보조 proxy는 추가했지만 정량 reaction-accessibility와 다른 하네스 모델 호출은 미완료다. 남은 순서는 (1) Solar 인터페이스에서 Skill/evidence 접근 보장, (2) 승인 후 Solar Pro 4 max 1회 생성, (3) 숫자·인용·구조/표 검사, (4) DOCX 변환, Edge PDF 출력, 실제 20쪽 검사다.

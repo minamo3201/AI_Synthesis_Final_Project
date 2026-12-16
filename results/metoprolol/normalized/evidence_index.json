@@ -64,10 +64,37 @@
       ]
     },
     "discovery_studio_visualizer": {
-      "status": "not_run_registration_required",
+      "status": "success_visualization_only",
       "files": [
-        "report/additional_analyses_and_harness_review_2026-12-16.md"
+        "results/metoprolol/discovery_studio_visualizer_analysis.md",
+        "results/metoprolol/figures/metoprolol_DS_ball_stick.png.png",
+        "results/metoprolol/figures/metoprolol_DS_CPK.png.png",
+        "results/metoprolol/figures/metoprolol_DS_ball_stick.png",
+        "results/metoprolol/figures/metoprolol_DS_CPK.png",
+        "results/metoprolol/figures/metoprolol_DS_ball_stick_report.png",
+        "results/metoprolol/figures/metoprolol_DS_CPK_report.png",
+        "results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf",
+        "logs/discovery_studio_2026-12-16.md"
+      ],
+      "software": "BIOVIA Discovery Studio 2025 Client 25.1.0",
+      "related_evidence": [
+        "results/metoprolol/reactive_site_accessibility/analysis.json",
+        "results/metoprolol/reactive_site_accessibility/site_sasa.csv",
+        "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py"
       ]
+    },
+    "rdkit_reactive_site_sasa_proxy": {
+      "status": "success_static_sasa_proxy",
+      "files": [
+        "results/metoprolol/reactive_site_accessibility/analysis.json",
+        "results/metoprolol/reactive_site_accessibility/site_sasa.csv",
+        "results/metoprolol/reactive_site_accessibility/4_2_methoxyethyl_phenol.sdf",
+        "results/metoprolol/reactive_site_accessibility/epichlorohydrin.sdf",
+        "results/metoprolol/reactive_site_accessibility/metoprolol_glycidyl_ether_intermediate.sdf",
+        "results/metoprolol/reactive_site_accessibility/isopropylamine.sdf",
+        "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py"
+      ],
+      "interpretation_limit": "RDKit/FreeSASA static site exposure proxy from existing MOPAC geometry; not a Discovery Studio calculation or reaction accessibility prediction."
     }
   },
   "derived_figures": [

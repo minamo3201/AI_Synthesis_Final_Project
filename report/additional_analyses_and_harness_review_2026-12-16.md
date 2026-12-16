@@ -33,9 +33,9 @@ US6252113B1 source: [working example and claims](https://patents.google.com/pate
 
 ## Discovery Studio Visualizer
 
-- The official [free Visualizer download page](https://discover.3ds.com/discovery-studio-visualizer-download) requires user registration. The agent has not submitted a form or entered personal data and has not installed or executed the program.
-- Ready input: `results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf` (44 atoms, existing MOPAC PM7 final geometry). It is a gas-phase optimized conformer, not crystal/experimental structure. Existing view: `results/metoprolol/figures/metoprolol_mopac_pm7_3d.png`.
-- After user completes the registration/download and local installer steps, open Visualizer → File/Open → choose the SDF → inspect atom/bond parsing, hydrogens, protonation and geometry → display a 3D ball-and-stick model → save a screenshot and note program version, input SHA-256, operations, camera/representation and output path. Do not claim accessibility scores or docking unless the installed Visualizer exposes a defined method and its calculation is separately run. The current saved SDF only enables viewing.
+- Status updated after the user completed registration and installation: BIOVIA Discovery Studio 2025 Client 25.1.0 is listed in Windows installed-app metadata. User reports opening the existing SDF and saving Ball and stick and CPK views; both actual PNGs have been validated. See `results/metoprolol/discovery_studio_visualizer_analysis.md` and `logs/discovery_studio_2026-12-16.md` for exact file identities, crop derivatives and procedure boundaries.
+- The input `results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf` is the existing 44-atom MOPAC PM7 gas-phase optimized conformer, not crystal/experimental structure. Visualizer use is classified as 3D visualization only. No DS small-molecule reaction-accessibility calculation was run.
+- The installed `Structure > Solvent Accessibility` action describes protein-residue accessibility; this is not a validated small-molecule reaction-site score. A separate RDKit/FreeSASA single-conformer surface-exposure proxy was computed from existing PM7 outputs for the phenolic O, chloromethyl carbon, glycidyl epoxide carbon and isopropylamine N. It is explicitly not a Discovery Studio output or reaction-accessibility prediction; raw result and limitations are recorded in the dedicated analysis.
 
 ## OpenCode, Pi, Feynman harness reproducibility
 

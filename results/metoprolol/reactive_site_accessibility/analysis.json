@@ -1,0 +1,73 @@
+{
+  "status": "success_static_rdkit_sasa_proxy",
+  "target": "Metoprolol route reactants and intermediate",
+  "rdkit_version": "2023.09.6",
+  "mopac_recalculated": false,
+  "discovery_studio_calculation_performed": false,
+  "records": [
+    {
+      "species_id": "4_2_methoxyethyl_phenol",
+      "name": "4-(2-methoxyethyl)phenol",
+      "role": "step-1 nucleophile; phenolic O",
+      "reactive_site_rule": "phenolic oxygen in [c]-[OH]",
+      "selected_atom_index_zero_based": 8,
+      "selected_atom_label": "phenolic O",
+      "element": "O",
+      "heavy_atom_neighbor_count": 1,
+      "selected_atom_SASA_A2": 33.273,
+      "whole_molecule_SASA_A2": 362.902,
+      "coordinate_source": "results/mopac_metoprolol/4_2_methoxyethyl_phenol.out",
+      "coordinate_source_sha256": "d1e5743435168ccce77eb362d2063d58b26b9fffdc5f1a3f566cc8bbb42cad7b",
+      "method": "RDKit 2023.09.6 FreeSASA, Lee-Richards default, explicit Bondi-like radii and 1.4 A probe, one neutral MOPAC PM7 gas-phase optimized conformer",
+      "interpretation_limit": "Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield."
+    },
+    {
+      "species_id": "epichlorohydrin",
+      "name": "epichlorohydrin",
+      "role": "step-1 electrophile; chloromethyl substitution site",
+      "reactive_site_rule": "carbon in [Cl]-[CH2]",
+      "selected_atom_index_zero_based": 1,
+      "selected_atom_label": "chloromethyl C",
+      "element": "C",
+      "heavy_atom_neighbor_count": 2,
+      "selected_atom_SASA_A2": 2.057,
+      "whole_molecule_SASA_A2": 240.363,
+      "coordinate_source": "results/mopac_metoprolol/epichlorohydrin.out",
+      "coordinate_source_sha256": "8dcc1f9d07313d77b96cf1754d862820f0224de7358f6ecf55a10385788a66e4",
+      "method": "RDKit 2023.09.6 FreeSASA, Lee-Richards default, explicit Bondi-like radii and 1.4 A probe, one neutral MOPAC PM7 gas-phase optimized conformer",
+      "interpretation_limit": "Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield."
+    },
+    {
+      "species_id": "metoprolol_glycidyl_ether_intermediate",
+      "name": "Metoprolol glycidyl ether intermediate",
+      "role": "step-2 substrate; epoxide opening site",
+      "reactive_site_rule": "less substituted carbon in a three-membered epoxide ring",
+      "selected_atom_index_zero_based": 11,
+      "selected_atom_label": "less substituted epoxide C",
+      "element": "C",
+      "heavy_atom_neighbor_count": 2,
+      "selected_atom_SASA_A2": 13.002,
+      "whole_molecule_SASA_A2": 450.899,
+      "coordinate_source": "results/mopac_metoprolol/metoprolol_glycidyl_ether_intermediate.out",
+      "coordinate_source_sha256": "da55c578dcdd32307dee31e2c98465b2a882a3f08b124b9ab35c969083eb8780",
+      "method": "RDKit 2023.09.6 FreeSASA, Lee-Richards default, explicit Bondi-like radii and 1.4 A probe, one neutral MOPAC PM7 gas-phase optimized conformer",
+      "interpretation_limit": "Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield."
+    },
+    {
+      "species_id": "isopropylamine",
+      "name": "isopropylamine",
+      "role": "step-2 nucleophile; amine nitrogen",
+      "reactive_site_rule": "primary amine nitrogen [NX3;H2]",
+      "selected_atom_index_zero_based": 3,
+      "selected_atom_label": "amine N",
+      "element": "N",
+      "heavy_atom_neighbor_count": 1,
+      "selected_atom_SASA_A2": 14.185,
+      "whole_molecule_SASA_A2": 233.287,
+      "coordinate_source": "results/mopac_metoprolol/isopropylamine.out",
+      "coordinate_source_sha256": "2fc0a6afc2f32354034ba55245c53006f613517e4924cad132cb3f48e7cd39fd",
+      "method": "RDKit 2023.09.6 FreeSASA, Lee-Richards default, explicit Bondi-like radii and 1.4 A probe, one neutral MOPAC PM7 gas-phase optimized conformer",
+      "interpretation_limit": "Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield."
+    }
+  ]
+}

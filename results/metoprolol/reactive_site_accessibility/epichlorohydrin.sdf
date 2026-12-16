@@ -1,0 +1,38 @@
+epichlorohydrin | existing MOPAC PM7 geometry
+     RDKit          3D
+
+ 10 10  0  0  0  0  0  0  0  0999 V2000
+    2.5060   -0.7233   -0.5383 Cl  0  0  0  0  0  0  0  0  0  0  0  0
+    1.1586    0.0706    0.3030 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.0794   -0.0461   -0.5166 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.4394    0.0929    0.1179 C   0  0  0  0  0  0  0  0  0  0  0  0
+   -0.8960   -1.1884   -0.2316 O   0  0  0  0  0  0  0  0  0  0  0  0
+    1.4248    1.1223    0.4419 H   0  0  0  0  0  0  0  0  0  0  0  0
+    1.0521   -0.3960    1.2871 H   0  0  0  0  0  0  0  0  0  0  0  0
+    0.0387    0.2661   -1.5459 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -1.5110    0.3337    1.1711 H   0  0  0  0  0  0  0  0  0  0  0  0
+   -2.2544    0.4683   -0.4886 H   0  0  0  0  0  0  0  0  0  0  0  0
+  1  2  1  0
+  2  3  1  0
+  3  4  1  0
+  4  5  1  0
+  5  3  1  0
+  2  6  1  0
+  2  7  1  0
+  3  8  1  0
+  4  9  1  0
+  4 10  1  0
+M  END
+>  <SASA>  (1)
+240.36272849271487
+
+>  <Geometry source>  (1)
+results/mopac_metoprolol/epichlorohydrin.out
+
+>  <Geometry source SHA-256>  (1)
+8dcc1f9d07313d77b96cf1754d862820f0224de7358f6ecf55a10385788a66e4
+
+>  <Use limitation>  (1)
+Static isolated-conformer surface exposure proxy only; not a Discovery Studio output, reaction trajectory, transition-state accessibility, rate/selectivity, solvent ensemble, or yield.
+
+$$$$

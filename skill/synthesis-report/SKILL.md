@@ -118,6 +118,16 @@ Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요�
 
 가능한 경우 OpenCode, Pi, Feynman 등 하네스에서 같은 Skill 입력을 비교한다. MOPAC 계산, EPI Suite의 BP/MP 기반 상태 분석, Discovery Studio Visualizer의 3D 구조·반응물 접근성 분석은 설치·접근 가능성과 실제 실행 여부를 각각 확인한다. 실행하지 못한 도구는 결과를 만들지 말고 미실행 또는 접근 불가로 기록한다.
 
+Discovery Studio의 Ball-and-stick/CPK 이미지는 구조 시각화 근거다. 이를 정량적인 반응물 접근성, 반응성, 속도 또는 선택성으로 해석하지 않는다. Visualizer의 `Structure > Solvent Accessibility`는 해당 버전에서 단백질 residue SAS를 대상으로 한다고 프로그램 설명이 명시하면 소분자 반응부위 지표로 사용하지 않는다. 현재 로컬 Metoprolol 자료는 `results/metoprolol/discovery_studio_visualizer_analysis.md`와 evidence index를 따른다. 해당 파일은 사용자 저장 이미지를 보존본 및 보고용 여백 crop으로 연결하고, 실제 DS 버전/실행 범위/제한을 구분한다.
+
+선택적으로 기존 MOPAC 최적화 좌표가 있는 route species의 정적 표면 노출 proxy를 재현할 수 있다. 아래 runner는 MOPAC를 다시 실행하지 않고 원본 `.out` 해시와 좌표 원자 순서를 검사한 뒤 RDKit/FreeSASA로 단일 conformer의 per-site SASA를 계산한다. 출력은 RDKit 보조 지표이며 Discovery Studio 결과나 반응 접근성 예측값이 아니다. 원자 반지름, conformer, 용매/probe와 계산 범위를 명시하고 서로 다른 원자/물질의 site SASA로 반응성을 순위화하지 않는다. 기존 출력 폴더를 덮어쓰지 않는다.
+
+```powershell
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py
+```
+
+계산하지 않은 반응 궤적, 활성화 장벽, 반응물 간 충돌/approach score는 `미실행`으로 기록한다. 시각화, 구조기반 정성 검토, 단일 conformer의 정량 표면 노출 proxy를 별도 상태/문장으로 유지한다.
+
 # 승인 및 보안 경계
 
 User confirmation remains required for system changes, reboot, paid APIs/credentials, large file deletion and final report generation. Perform only individually approved Solar comparison calls; do not make other Solar API calls without authorization. Push only under explicit authorization and after the security scan. Preserve the data-mining project and professor ZIP.
