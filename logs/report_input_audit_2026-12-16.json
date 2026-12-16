@@ -1,13 +1,13 @@
 {
   "status": "success",
   "target": "Metoprolol",
-  "checked_file_count": 65,
+  "checked_file_count": 72,
   "required_files_missing": 0,
   "errors": [],
   "expected_outputs_present": {
-    "report/metoprolol_final.md": false,
-    "report/metoprolol_final.docx": false,
-    "report/metoprolol_final.pdf": false
+    "report/metoprolol_final.md": true,
+    "report/metoprolol_final.docx": true,
+    "report/metoprolol_final.pdf": true
   },
   "interpretation": "Checks local file availability, identity and source-manifest shape only; it does not verify scientific validity or model execution."
 }

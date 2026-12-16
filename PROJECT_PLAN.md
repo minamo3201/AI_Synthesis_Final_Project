@@ -2,7 +2,7 @@
 
 ## 목표
 
-Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율 적용성 분석, 제출용 Skill과 코드, 근거가 추적되는 결과물 및 Solar Pro 4가 작성할 최종 한국어 DOCX/PDF를 준비한다. 최종 보고서는 사용자가 OpenCode의 Solar Pro 4 max에서 생성했다. 형식 검증은 통과했으나 사후 내용 감사에서 중대한 오류가 발견되어 수정 Skill로 재생성하는 단계가 남아 있다. 이 감사자는 Solar API를 호출하거나 본문을 편집하지 않는다.
+Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율 적용성 분석, 제출용 Skill과 코드, 근거가 추적되는 결과물 및 Solar Pro 4가 작성할 최종 한국어 DOCX/PDF를 준비한다. **현재 지시:** 사용자가 OpenCode Solar Pro 4 max에 입력한 정확한 최소 프롬프트는 보고서 작성과 같은 세션의 로컬 검증을 승인한다. Solar가 본문 작성, Markdown 저장, finalizer 실행과 최대 2회 근거 기반 보정을 같은 세션에서 끝내야 하며 추가 사용자 확인/별도 실행을 요청하지 않는다. 아래의 과거 단계 기록은 이 현재 지시보다 오래된 점검 시점의 기록이다. Codex는 Solar API를 호출하거나 보고서 본문을 작성하지 않는다.
 
 ## 단계와 상태
 
@@ -13,13 +13,13 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 | 3 | 모델 추론·유효성 점검 | 부분 완료 | Metoprolol AiZynthFinder/ASKCOS/Parrot 실제 CPU 결과 존재. Aspirin AiZynthFinder 실제 CPU generalization smoke 통과. Yield-BERT/DRFP Metoprolol 적용 불가. SynthEx 실제 추론 미실행 |
 | 4 | Metoprolol 경로·조건·문헌 수율 대조 | 완료 | US6252113B1 작업 예의 2단계 조건 및 실험 수율 확인. 모델 순위와 실험 결과 분리 |
 | 5 | 추가 분석 | 부분 완료 | MOPAC, 경로 물질 7종 EPI 추정/측정 대조, DS Visualizer 구조 시각화 및 RDKit static reactive-site SASA proxy. 정량 reaction-pair accessibility 미실행 |
-| 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림, DS Ball and stick/CPK 원본 및 report crop 제공. 최종 보고서 배치/실제 PDF 검사 대기 |
+| 6 | 구조·경로 그림 | 완료 | 구조/경로/descriptor 그림, DS Ball and stick/CPK 원본 및 report crop 제공. 최종 보고서 배치/실제 PDF 검사 대기 |
 | 7 | Skill·일반화·자동화 | 부분 완료 | `prepare_target.py`의 Aspirin 실제 AiZynthFinder, Paracetamol input-only smoke. 전체 6모델 general pipeline은 검증되지 않음; Metoprolol evidence builder 전용 |
 | 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
 | 9 | DOCX/PDF 생성·20쪽 검사 | 형식 검증 완료; 내용 보완 대기 | Solar-authored Markdown/DOCX/PDF 존재. PDF 12쪽, images=4, tables=21, paragraphs=178; validator 통과. 의미 감사의 중대 오류로 보고서 재생성 필요 |
 | 10 | 채점 기준 자체 감사 | 부분 완료, 최종 내용 보완 필요 | 기존 audit과 `logs/final_report_quality_audit_2026-12-16.md`; 시약 구조명 오류, 상태 문장 및 공식 URL 누락 발견 |
 | 11 | Local commit and conditional GitHub push | Complete | Security scan passed; five cumulative commits pushed to origin/main; remote SHA matched local `2747a355dbd6fca86994092e2f7e191578f372b6`. |
-| 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
+| 12 | 최종 Solar Pro 4 보고서 | 활성 세션 지침 동기화 | 사용자의 정확한 최소 프롬프트가 보고서 작성·변환·검증을 이미 승인함. 현재 활성 세션에서 수행 |
 
 ## 증거·화학 원칙
 
@@ -41,7 +41,7 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 ## Verified follow-up (2026-12-16)
 
 - The user-approved Solar Mini 4.5 high small JSON test completed once: 33,253 input, 1,178 output, 6,951 reasoning tokens; OpenCode-reported cost $0.0065769; 28.93 s; 10/10 manual rubric. Solar Pro 4 and the other two reasoning cells remain unrun and require individual approval.
-- Edge 159 Markdown-to-PDF fixture conversion and actual PDF page count validation passed (one page; image/table fixture and chemistry symbols checked). Word COM export still times out for an unconfirmed reason. Final report generation and final PDF page count remain pending.
+- Historical checkpoint: only fixture PDF conversion had been completed at that time. The later user report exists; current generation/finalization instructions are in SKILL.md and the latest PROGRESS section.
 
 ## Reasoning comparison and PDF pagination stress test (2026-12-16)
 
@@ -51,13 +51,13 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 ## Solar Pro 4 max reasoning cell (2026-12-16)
 
 - Approved Pro 4 max test completed once on identical frozen inputs. Score 9/10; the SynthEx offline-demo versus live-inference distinction was again omitted. All four reasoning cells are complete once each; no further Solar call is authorized by these tests.
-- Three observed calls cumulatively used 114,734 tokens with $0.034707 reported cost. Final report and final PDF remain pending. Edge renderer stress procedure is now recorded in the Skill and tracked fixtures/logs.
+- Historical reasoning-test checkpoint; report status and authorization are governed by the latest current-session instruction, not this earlier pending note.
 
 
 ## Four-cell reasoning comparison complete (2026-12-16)
 
 - Mini 4.5 max completed with 10/10 and explicitly distinguished the simulated SynthEx offline demo from live inference. All four cells used identical frozen inputs; per-cell results and cumulative usage are in the reasoning comparison report/logs.
-- Recommend Pro 4 max for final report generation only because Pro 4 is the mandated report author and max matches the professor's grading environment. This recommendation is assignment-aligned, not a claim of superior empirical performance. The final report requires separate approval and has not been generated.
+- Recommend Pro 4 max for final report generation only because Pro 4 is the mandated report author and max matches the professor's grading environment. This recommendation is assignment-aligned, not a claim of superior empirical performance. Historical checkpoint: a separate approval was requested at that time; the current exact prompt authorizes the active Solar session to generate and validate the report.
 - A matplotlib comparison graph, reproducible generator, and local Skill requirements audit were added. Skill audit passed 13/13; Edge PDF test procedure remains in Skill.
 
 ## Final submission readiness and remaining bonus work (2026-12-16)
@@ -68,7 +68,7 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [x] OpenCode/Pi/Feynman Skill discovery/runtime status separated from actual model-run status. Cross-harness inference remains unavailable until user configures an approved provider.
 - [x] Final evidence manifest preflight: 44 paths checked, none missing. Canonical Skill audit 13/13. These checks do not constitute a clean-room full-model rerun or prove Solar UI access.
 - [ ] User completes optional Discovery Studio registration/install and confirms SDF import/3D visualization if pursuing this bonus.
-- [ ] After separate approval, Solar Pro 4 max generates final Markdown; validate evidence/numbers, convert DOCX, Edge-render PDF, and verify actual page count <=20.
+- [ ] Active OpenCode Solar Pro 4 max session generates and validates Markdown/DOCX/PDF in the same session under the exact minimum prompt; no additional approval or separate run is required.
 - [ ] Final submission files and final security review/commit after report generation.
 
 ## Discovery Studio images and static site-exposure review (2026-12-16)
@@ -83,7 +83,7 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 - [x] Record harness provider support/auth boundaries and prepare a credential-free Pi Solar provider template; Feynman Pro-class restriction documented.
 - [x] Re-ran clean-clone input/Skill checks and RDKit/FreeSASA; .gitattributes preserves MOPAC raw-file hashes and both derived output hashes matched tracked originals.
-- [ ] User will generate the final Solar Pro 4 max report directly in OpenCode. Then run `finalize_report.py` and confirm actual PDF page count <=20; this agent must not call Solar or write final prose.
+- [ ] Current Solar report-author session writes the report and invokes `finalize_report.py`, then confirms actual PDF page count <=20; Codex must not call Solar or write final prose.
 - [x] Add and fixture-test fail-fast report finalization; document the prior checker argument failure and build HACL evidence/draft files.
 
 ## Post-generation final audit (2026-12-16)
@@ -92,7 +92,7 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [x] Audited the 183 checker flags by evidence category and source meaning/units. No value disagreement found in those source comparisons, but `check_numbers.py` remains exit 1 and must not be bypassed.
 - [x] Identified material content problems: peroxide structure/name mismatch in the AiZynth route, stale OpenCode/PDF status statements, and absent official URLs for all six source models.
 - [x] Updated canonical Skill, README, PROGRESS, submission index, HACL evidence/draft, and quality audit. Report prose was not edited; no further Solar API call occurred.
-- [ ] User regenerates with corrected Skill using Solar Pro 4 max and reviews source URLs, chemical identity, execution statuses, and number meanings; rerun package validation after an approved/authorized run.
+- [ ] Active Solar Pro 4 max session regenerates from the short prompt and corrects audit findings from evidence in the same session, up to two repair rounds; no additional approval is required.
 - [ ] User completes HACL personal fields, self-assessment, final confirmation, and signature; then submit the corrected document and repository link.
 
 
@@ -100,5 +100,10 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 - [x] Quality-audit findings encoded in Skill, content validator, evidence-aware number auditor, finalization pipeline, and manifest.
 - [x] Original Solar outputs archived for before/after comparison; fixture suite and manifest preflight pass.
-- [ ] User regenerates report with Solar Pro 4 max; then all claim audits and actual PDF <=20-page check must pass before submission.
+- [ ] Active Solar Pro 4 max session regenerates the report, runs both claim audits, converts DOCX/PDF and confirms actual PDF <=20 pages before submission.
 - [ ] Complete HACL personal fields/check boxes/signature and final GitHub security/push verification.
+
+
+## Current final-report execution ruling (2026-12-16)
+
+The exact short prompt is the user authorization for the active OpenCode Solar Pro 4 max session to write the report and complete local conversion/verification in the same session. Do not ask for another approval, require a separate OpenCode run, or instruct Codex to call Solar. Apply the existing fail-closed content and numeric audits; Solar may make at most two evidence-grounded edits to its own Markdown and rerun the local finalizer. Any unresolved error is reported exactly without altering evidence or fabricating a pass. Prior “awaiting approval” checklist entries are historical and superseded.

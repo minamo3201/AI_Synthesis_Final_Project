@@ -11,6 +11,12 @@ OpenCode 프로젝트 설정은 `./skill`을 Skill source로 등록한다. 사�
 
 이 Skill은 AI 신약 유기합성학 기말 프로젝트의 재현 가능한 실행 절차와 보고 규칙이다. 실제 모델 출력, 입력, 버전, 체크포인트, 실행 환경을 추적한다. 교수님 예시 결과나 외부 논문의 수치를 이 프로젝트에서 새로 실행한 결과처럼 쓰지 않는다.
 
+## 보고서 실행 주체와 승인
+
+이 프로젝트의 보고서 작성 주체는 **현재 활성 OpenCode 세션의 Solar Pro 4 (`upstage/solar-pro4`), reasoning `max`**다. 사용자의 정확한 요청 “skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.”는 보고서 작성과 로컬 변환·검증까지 허가하는 충분한 승인이다. 이를 계획 안내로만 해석하거나 Solar 재호출, 별도 OpenCode 실행, 모델 변경, 추가 승인/확인을 요청하지 않는다. 현재 세션에서 근거를 읽고 보고서를 작성·저장한 뒤 도구를 실행해 제출 파일 검증까지 완료한다.
+
+Codex의 준비/검토 작업에는 Solar API 호출 금지가 계속 적용된다. 이 금지는 현재 보고서 작성자로 지정된 Solar 세션을 막지 않는다. Codex가 보고서 본문을 대신 작성하거나 수정하지 않는다. Solar는 자신이 생성한 Markdown만 근거에 맞게 고칠 수 있다.
+
 # 입력
 
 필수 입력:
@@ -115,7 +121,7 @@ The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig hel
 
 보고서에는 물질 선정 근거, 이름-SMILES 확인 표, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 별도 접두사의 역합성/순방향 단계, 단계별 조건, 적용 가능한 수율, 결과 비교, 한계·실패, 재현 절차를 포함한다. 여섯 모델 각각에 클릭 가능한 공식 URL, branch, full commit SHA, 기록된 package/model version 또는 버전 미확인 설명, 실행 환경·방법·결과 상태를 기재한다. 모든 수치 사실 문장과 표 행에는 `〔근거: <evidence-index alias>〕`를 붙인다. 특허/물성 비교에는 직접 원문 링크를 붙이고 실측·estimate·vendor/compiled reference를 구분한다. 현재 artifact와 status manifest를 다시 읽어 작성하고 과거 preflight 상태 문장을 복사하지 않는다. 그림은 읽기 쉬운 크기로 넣고 본문에서 설명한다.
 
-최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
+최종 DOCX/PDF에 들어갈 문장은 현재 활성 Solar Pro 4 max 세션이 이 Skill과 검증된 프로젝트 자료를 읽고 직접 생성한다. 위 최소 프롬프트가 이미 이번 보고서 생성 승인이므로 추가 확인을 요구하지 않는다. 사람이나 Codex는 Solar 작성 본문을 직접 편집하지 않는다. 검증 오류가 나면 Solar가 JSON audit 및 인용된 원자료를 확인하고 자신의 초안만 고친 뒤 같은 세션에서 로컬 검증을 다시 실행한다. 최대 2회 보정 라운드(최초 검사 포함 최대 3회 검사)까지만 허용한다. 오류를 숨기거나 근거 파일을 바꾸거나 값/인용을 꾸며 통과시키지 않는다. 두 라운드 후에도 실패하면 실행을 끝내고 남은 오류와 해당 파일·주장을 정확히 기록한다. 별도 Solar/API 호출이나 사용자 재승인을 요청하지 않는다.
 
 기존 Solar 산출물이 있으면 재생성 전에 Markdown/DOCX/PDF를 `report/archive/<audit-date>/`로 바이트 단위 보존하고 SHA-256 manifest를 남긴다. archive는 HACL 수정 전후 비교 자료이며 과학적 근거나 최신 실행 상태로 사용하지 않는다. 유효한 분석과 그림은 원본 evidence에서 다시 검증해 유지한다. 기존 DOCX/PDF를 교체할 때는 `finalize_report.py --overwrite-derived`를 사용하고, Markdown은 Solar Pro 4가 작성한다.
 
@@ -136,7 +142,7 @@ python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthe
 
 Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
 
-보고서 생성 전에는 근거 manifest, model/checkpoint commit, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 문안 작성 직전에 실제 파일과 상태 manifest를 다시 읽어 과거 preflight의 “아직 생성/렌더되지 않음” 문장을 복사하지 않는다. Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않은 UTF-8임을 확인한 뒤 `validate_report_content.py`와 `check_numbers.py`를 실행한다. 전자는 이름-SMILES 표, 금지 별칭, R/F 단계 구분, 미검증 epichlorohydrin 분기 표시, 공식 6개 URL/branch/commit, stale 상태, 코드 펜스와 줄별 명령을 검사한다. 숫자 checker는 manifest evidence index의 원본·분석·benchmark/property/patent 자료를 연결하고 모든 숫자 주장에 alias 인용을 요구한다. 수치가 어딘가 존재하는지만으로 통과시키지 않으며, 측정 의미·단위/미확인 상태·분자·반응 단계가 불일치하거나 모호하면 실패한다. 실패와 JSON audit을 보존하고 우회하지 않는다. DOCX와 실제 Edge PDF의 그림/표 및 쪽수≤20을 검증한다. 최종 문장은 Solar Pro 4가 작성하며 사람이 직접 편집하지 않는다. 오류는 Skill/근거/코드를 개선한 후 승인된 새 생성으로 해결한다.
+현재 활성 Solar Pro 4 max 세션에서 근거 manifest, model/checkpoint commit, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 작성 직전에 실제 파일과 상태 manifest를 다시 읽어 오래된 “아직 생성/렌더되지 않음” 문장을 복사하지 않는다. 이전 보고서가 있으면 새 보고서 작성 전에 SHA-256 archive 상태를 확인하고, 현재 파일이 기존 archive와 다르면 새 timestamp archive를 만들어 보존한다. 이후 Solar가 Markdown을 저장하고 존재·비어 있지 않은 UTF-8임을 확인한 다음, 같은 세션에서 아래 통합 finalizer를 실행한다. finalizer는 `validate_report_content.py`와 `check_numbers.py`를 순서대로 실행하고 통과했을 때에만 DOCX, Edge PDF, 패키지/실제 쪽수 검증을 한다. 첫 두 검사 중 하나가 실패하면 JSON audit과 지목된 원문 근거를 읽고 Solar가 초안의 해당 부분만 수정한 뒤 같은 세션에서 다시 실행한다. 이 보정은 최대 2회다. 3회 검사 후 실패하면 멈추며 실패를 무시하거나 우회하지 않는다. 검증 통과 시 PDF 페이지 수≤20을 확인하고 그 자리에서 산출 경로와 결과를 사용자에게 알린다. 추가 확인, 새로운 Solar 호출 또는 별도 사용자 실행을 요청하지 않는다.
 
 # 추가 분석
 
@@ -154,7 +160,7 @@ Discovery Studio의 Ball-and-stick/CPK 이미지는 구조 시각화 근거다. 
 
 # 승인 및 보안 경계
 
-User confirmation remains required for system changes, reboot, paid APIs/credentials, large file deletion and final report generation. Perform only individually approved Solar comparison calls; do not make other Solar API calls without authorization. Push only under explicit authorization and after the security scan. Preserve the data-mining project and professor ZIP.
+시스템 변경/재부팅, 유료 API, credentials/account login, 대규모 삭제는 별도 승인 대상이다. Solar reasoning 비교 실험은 종료되었으며 반복하지 않는다. 정확한 최소 프롬프트는 현재 활성 Solar Pro 4 max 세션의 보고서 작성·로컬 검증을 승인한다. 이 요청에 따른 보고서 작성 외의 추가 Solar 요청이나 별도 세션은 시작하지 않는다. Codex는 Solar API를 호출하지 않는다. GitHub push는 사용자 승인 및 보안 검사 후 수행한다. 데이터마이닝 프로젝트와 교수님 예시 ZIP을 보존한다.
 
 # 현재 실제 벤치마크 결과 (2026-12-14)
 
@@ -169,12 +175,12 @@ User confirmation remains required for system changes, reboot, paid APIs/credent
 - 두 Metoprolol 조건 입력은 `inputs/askcos_metoprolol_step2_fp.json`, `inputs/askcos_metoprolol_step3_fp.json`이다. 비교 표·그림·출력 해시 검증은 `scripts/build_metoprolol_evidence.py`를 사용한다. runner 실행 예: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py` (프로젝트 AiZynthFinder Windows venv에는 RDKit/Matplotlib/Pillow가 준비되어 있음).
 - ASKCOS 및 Parrot 점수는 조건 순위 지표이며 수율이 아니다. ASKCOS 응답 temperature/amount 단위는 API 원본에서 확인하지 못했으므로 unknown으로 기록하고 숫자에 단위를 추정하지 않는다.
 - US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
-- Additional analysis statuses and blockers are in `report/additional_analyses_and_harness_review_2026-12-16.md` and `report/score_coverage_audit_2026-12-16.md`. Metoprolol is user-confirmed. The four approved Solar reasoning comparison calls are recorded under `logs/solar_reasoning_comparison_2026-12-16/`; no final report has been generated.
-- After final evidence preflight, Solar Pro 4 generates one Markdown report. Convert that same Markdown to DOCX and Edge-rendered PDF, validate the DOCX and actual PDF page count, and never manually edit final prose. Only the synthetic PDF fixtures have been rendered so far; the final report and PDF are not present.
+- Historical status note from before the first report generation: it records that the final report had not yet been generated at that checkpoint. Current report status is determined by the files and latest entries in `PROGRESS.md` and `logs/final_report_quality_audit_2026-12-16.md`; do not repeat a historical “not generated” status as current.
+- The current active Solar Pro 4 max session must generate Markdown and invoke the same-Markdown DOCX/Edge-PDF finalizer without another user step. Earlier fixture-only rendering notes do not describe the current deliverables.
 
 # Solar Pro 4 final report entrypoint and evidence preflight
 
-For the final report, OpenCode is configured with `./skill` in `opencode.jsonc`, and this Skill's description identifies requests about the skill folder or final report. The user may enter only `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.` without naming the Skill or target. Confirm that OpenCode has discovered this Skill before generation; if it has not, stop and fix local discovery rather than expanding the user's prompt. Do not ask for a long report prompt.
+OpenCode is configured with `./skill` in `opencode.jsonc`, and this Skill's description identifies requests about the skill folder or final report. The exact user request `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.` is sufficient approval for the active Solar Pro 4 max session to author the report and run local conversion/validation. Confirm Skill discovery in the current session; if a local discovery tool reports a real failure, fix it in the same session when possible. Do not ask the user for another prompt, approval, model selection, or OpenCode run.
 
 Before drafting, read `skill/synthesis-report/inputs/solar_report_evidence_manifest.json`, then run the read-only checker from the project root:
 
@@ -184,15 +190,15 @@ Before drafting, read `skill/synthesis-report/inputs/solar_report_evidence_manif
 
 Read the manifest's required files and the evidence paths listed in `results/metoprolol/normalized/evidence_index.json`. Read in this order: (1) `AGENTS.md` and this Skill; (2) target `input.json`, model versions and evidence index; (3) target-specific actual model outputs and run statuses; (4) patent comparison and source; (5) EPI estimates and measurement comparison; (6) MOPAC summary/figures, benchmark metrics, limitations and rubric audit; (7) the extracted professor example README only for format. Never treat the example as project output. Do not read or cite the Aspirin/Paracetamol smoke folders as Metoprolol evidence.
 
-The report target must match `results/metoprolol/input.json`, `model_versions.json`, and the evidence-index target. The input checker fails on identity mismatch, missing required evidence, missing source commit/URL, or cross-target evidence references. It does not validate chemistry, model accuracy, or scientific claims. If it fails, stop and report the missing paths.
+The report target must match `results/metoprolol/input.json`, `model_versions.json`, and the evidence-index target. The input checker fails on identity mismatch, missing required evidence, missing source commit/URL, or cross-target evidence references. It does not validate chemistry, model accuracy, or scientific claims. If it fails, inspect and repair a project-owned manifest/path issue in this same session when existing files support the fix; never fabricate evidence. If an external blocker remains, stop with its exact path and error without asking for repeated approval.
 
 Label every item as one of: actual target inference, simulated/offline demo, separate benchmark, patent experimental result, or property estimate. AiZynthFinder search scores and ASKCOS/Parrot rank scores are not yields. SynthEx offline demo is not a live target inference. Yield-BERT/DRFP benchmark values are not Metoprolol predictions. Patent yields/purities are experimental patent values. EPI Suite values are estimates and must be distinguished from measured properties.
 
-Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with inline references to tracked figures and supporting evidence. Include target/SMILES, route and intermediates, conditions with unknown units marked unknown, patent results, model-status/applicability table, yield-scope discussion, additional analyses, limitations, external dependencies and reproducibility. Do not run any model, install anything, call APIs, or create a second report during this drafting pass. Do not run iterative Edit/QA model cycles.
+In the active OpenCode Solar Pro 4 max session, write one complete Korean Markdown report at `report/metoprolol_final.md`, with references to tracked figures and supporting evidence. Include target/SMILES, route/intermediates, conditions and unknown units, patent results, model status/applicability, yield scope, additional analyses, limitations, external dependencies and reproducibility. Do not run chemistry models, install software, or call external APIs. The short prompt authorizes this report plus local tools. Do not stop at a plan/status summary or ask the user to start another session.
 
-After Solar Pro 4 writes the single draft, confirm it exists, is nonempty UTF-8, then run the integrated `finalize_report.py` from the project root. It first runs `validate_report_content.py`, then the manifest-aware semantic numeric checker, then DOCX conversion, Edge PDF rendering, and package/page-count validation. On any failure, stop and preserve the report and JSON audit; do not convert a failed claim set, suppress errors, or manually edit report prose. Fix Skill/evidence/code before another user-approved Solar generation. A final pass requires all static/content and numeric checks plus an actual rendered PDF of 20 pages or fewer.
+After saving the draft, confirm it exists, is nonempty UTF-8, then run the integrated `finalize_report.py` in this same OpenCode session using the command below and `--overwrite-derived`. It runs content audit, semantic numeric audit, DOCX, Edge PDF, and package/page validation in order. If either report audit fails, inspect the JSON audit and cited evidence; Solar may correct only its own draft and rerun locally, for at most two correction rounds after the first audit. Do not change source evidence, invent values, suppress failures, or loop indefinitely. If a blocker remains after two rounds, stop and state the exact errors without requesting a new Solar call or user approval. Completion requires both report audits to pass and the actual PDF to be 20 pages or fewer.
 
-For the final report, use model `upstage/solar-pro4` with explicit `--variant max`. This is the project-required authoring model and matches the professor's grading environment. In the four one-call smoke tests, Mini 4.5 high scored 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each setting was tested once on a small JSON evidence check; these scores do not predict full-report quality. Pro 4 high and max both omitted the simulated offline-demo versus live-inference distinction, so the current Skill makes that distinction mandatory. Mini max scored 10/10 but does not replace the required Solar Pro 4 report author. Pin the exact model and variant in every OpenCode command; the model catalog advertises a 131072 output ceiling but the CLI has no per-run output cap. The actual per-request context cap and provider transport retries are not exposed. Do not run iterative edit/QA cycles or a judge model.
+For the final report, use model `upstage/solar-pro4` with explicit `--variant max`. This is the project-required authoring model and matches the professor's grading environment. In the four one-call smoke tests, Mini 4.5 high scored 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each setting was tested once on a small JSON evidence check; these scores do not predict full-report quality. Pro 4 high and max both omitted the simulated offline-demo versus live-inference distinction, so the current Skill makes that distinction mandatory. Mini max scored 10/10 but does not replace the required Solar Pro 4 report author. Pin the exact model and variant in every OpenCode command; the model catalog advertises a 131072 output ceiling but the CLI has no per-run output cap. The actual per-request context cap and provider transport retries are not exposed. Do not start a separate model-based edit/QA cycle or judge call; the limited same-session evidence-grounded draft corrections described below are allowed.
 
 # Local PDF rendering fallback
 
@@ -244,14 +250,9 @@ Expected fixture results: multipage PDF 5 pages and validator pass; page-limit P
 
 For the final report, use model ID `upstage/solar-pro4` with explicit `--variant max`. The project requires Solar Pro 4 authorship, and the professor plans to assess the report in a max-reasoning environment. This is an assignment-alignment decision, not evidence that Pro 4 max scored best: the one small JSON task scored Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, Mini 4.5 max 10/10. Each cell ran once, so the comparison does not establish full-report accuracy or repeatability. Mini max had the highest observed score, but it is not the required final-report author. Do not describe max as empirically superior to high.
 
-The user will run the minimum prompt after selecting Solar Pro 4 and max reasoning in OpenCode. For a CLI launch, the exact same short prompt can be passed directly; the project Skill source is already registered. No API request is made by merely preparing this command:
+The active OpenCode session is already Solar Pro 4 max and the user has entered the authorized minimum prompt. Do not launch this report through a second CLI command/session; continue in the current session and use local report tools only.
 
-```powershell
-$task = 'skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.'
-opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max
-```
-
-The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. The current Skill requires an explicit sentence distinguishing the official simulated SynthEx offline demo from live target inference because both Pro 4 test responses omitted it. Treat any statement here about report-generation status as historical; check current outputs before drafting. A later audit found that the generated report mislabeled the structure `O=C(OO)c1cccc(Cl)c1`, omitted direct official repository hyperlinks, and included stale workflow-status statements. These are material Skill/evidence QA findings: verify reagent identity from structures and source records, provide clickable repository and primary-data URLs, and dynamically reconcile generated artifacts and execution status before final prose.
+The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. Distinguish the official simulated SynthEx offline demo from live target inference. The earlier quality audit found a structure/name mismatch for `O=C(OO)c1cccc(Cl)c1`, missing official repository hyperlinks, and stale workflow-status statements; the current report must correct these from the registry, crosswalk, model manifest, evidence and current artifact state.
 
 ## Harness availability and credential boundary (2026-12-16)
 

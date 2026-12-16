@@ -2,6 +2,8 @@
 
 감사일: 2026-12-16. 최종 분석 물질은 사용자가 지정한 Metoprolol free base다. 문서의 `실행`은 로그와 raw 출력이 있는 경우만 뜻한다.
 
+> **역사적 준비도 스냅샷:** 이 감사는 보고서 생성 전에 작성되었으므로 “실행 준비 안 됨/사용자 승인 대기” 결론은 현재 세션에 적용되지 않습니다. 사용자의 정확한 최소 프롬프트는 현재 활성 OpenCode Solar Pro 4 max 세션에 보고서 작성과 같은 세션의 로컬 검증을 승인합니다. 현재 실행 지침은 `AGENTS.md` 및 `skill/synthesis-report/SKILL.md`를 따르며, 추가 승인이나 새 세션을 요청하지 않습니다.
+
 ## 교수님 예시 보존 및 구성 대조
 
 - `reference/ai_synthesis_final_project_example/` 추출본을 읽기 전용으로 다시 검토했다. README, SKILL, raw model data, summary/tables, 후처리 scripts 4개, 보고서 Markdown/DOCX/PDF/그림이 있다.
@@ -69,8 +71,8 @@ These harness commands are not equivalent to Solar Pro 4 and cannot replace the 
 
 ## Solar Pro 4 보고서 최종 준비 판정
 
-Evidence, diagrams, patent comparison, EPI/MOPAC/harness caveats and DOCX conversion/20-page fixture validator are prepared. Missing: final Solar-generated manuscript, renderer-produced PDF, actual final page count, and confirmation Solar Pro 4 can access the project Skill/evidence through the user's interface. No Solar Pro 4 callable integration is configured in this workspace. Therefore **the evidence package is prepared but final report generation is not ready to execute from this workspace**; user interaction/availability is required.
+Historical conclusion at the time of this audit: evidence and fixtures were prepared while no Solar report-author session was active. The current OpenCode session is the report-author and can read the registered project Skill/evidence; the exact short prompt authorizes generation and local verification without further user interaction. The remaining check is the actual Solar-authored report and finalizer result.
 
-The draft prompt is in [`solar_pro4_prompt.md`](solar_pro4_prompt.md). After Solar generates Markdown, check numbers and convert/validate using commands in that prompt. Never manually edit final report prose; fix evidence or Skill and regenerate.
+The minimum prompt is in [`solar_pro4_prompt.md`](solar_pro4_prompt.md). The active Solar session must generate Markdown, then run content/numeric checks and convert/validate in that same session. Solar may correct its own draft from evidence for at most two rounds. Never let Codex or a person manually edit final report prose.
 
-Solar Pro 4 has no callable CLI/API integration configured in this workspace, so there is no shell invocation to run here. When its use is explicitly authorized, the user must open the Solar Pro 4 interface, make the repository files (or the exact evidence file list in `solar_pro4_prompt.md`) readable to that session, paste the prepared prompt and submit. If the Solar interface cannot access a listed file, stop and provide only that missing-file list. Do not substitute another model.
+Solar Pro 4 has no callable CLI/API integration in the Codex workspace; the report-author is the active OpenCode session. The exact short prompt is sufficient authorization. Do not ask the user to reopen, rerun, reapprove, or switch sessions. If a real file/tool blocker remains after same-session local remediation, state its exact path/error without substituting another model.

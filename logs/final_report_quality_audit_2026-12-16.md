@@ -114,3 +114,8 @@ fixture 테스트는 통과했습니다: 올바른 인용 수치 성공, 잘못�
 ### Final preflight counts after checker repair
 
 The retained report produced 32 static-content findings and 325 uncited/unsupported numeric claims across 17 evidence aliases and 61 source files; the evidence manifest itself had zero errors. The old report was not modified. These are audit failures requiring regenerated prose with claim-level evidence, not 357 confirmed chemistry errors. validate_report_inputs.py checked 72 local paths with zero missing files. The fixture suite passed after correcting the fixture route-direction text and embedding its test image. The current Metoprolol report still has NOT READY status.
+
+
+## Current-session authorization correction (2026-12-16)
+
+This audit's earlier instructions for the user to start another Solar Pro 4 max run are historical and superseded. The user's exact short request now authorizes the active OpenCode Solar Pro 4 max session to author the corrected report and run local verification without another approval or separate session. Codex did not call Solar and did not edit report prose. See the current actor/authorization rule in AGENTS.md and SKILL.md.

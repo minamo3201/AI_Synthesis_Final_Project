@@ -2,6 +2,8 @@
 
 감사일: 2026-12-16. 대상: 사용자가 확정한 Metoprolol free base. 점수는 추정하지 않는다. 예시 폴더의 결과는 교수님 예시이며 우리 실행 결과와 섞지 않았다.
 
+> **Historical rubric checkpoint:** this audit predates the final report and the current active Solar author session. Statements below that the report/PDF do not yet exist describe only that checkpoint. The exact minimal prompt authorizes the active OpenCode Solar Pro 4 max session to generate and locally validate the report now; the report-audit instructions in `AGENTS.md` and `skill/synthesis-report/SKILL.md` govern current execution.
+
 | 배점 항목 | 확인된 근거 | 현재 충족도 | 보완 필요 |
 |---|---|---|---|
 | 합성 정보 다양성 (30) | AiZynthFinder 실제 CPU 경로, ASKCOS·Parrot 실제 CPU 조건, 특허 US6252113B1 단계별 조건·수율. Yield-BERT/DRFP의 분리된 공식 데이터 benchmark | 부분 | SynthEx live 경로 예측이 없다. Yield-BERT/DRFP는 이 반응에 학습 범위가 맞지 않아 유효 수율을 내지 않았다. AiZynth 경로의 분류 라벨은 미인식/가정 한계가 있다. |

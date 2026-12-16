@@ -40,3 +40,8 @@ python skill/synthesis-report/scripts/validate_report_inputs.py --output logs/re
 ## State for user
 
 The preparation for a short-prompt Solar Pro 4 max regeneration is ready. The current report remains a pre-audit version and is not approved for submission. After regeneration, run `finalize_report.py`; do not submit until every audit passes and the actual PDF is at most 20 pages.
+
+
+## Current-session execution policy correction (2026-12-16)
+
+The earlier next-step note saying that the user should launch a future Solar run is superseded by the current user instruction. The exact minimal prompt is authorization for the active OpenCode Solar Pro 4 max session to write the report and perform local finalization in that same session. It must not request another approval or a separate Solar call. Validation failures permit up to two evidence-grounded edits to Solar's own draft; never modify evidence, suppress errors, or loop indefinitely. This policy update does not claim that the report has since been generated or validated.

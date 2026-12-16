@@ -50,7 +50,7 @@
 
 ## 2026-12-16 pre-regeneration status update
 
-The previously generated Solar Pro 4 max MD/DOCX/PDF are preserved as unapproved comparison originals in report/archive/preaudit_2026-12-16/. They are not the submission version. The new static and numeric audit tools correctly reject the prior report for the issues listed in logs/final_report_quality_audit_2026-12-16.md. User must regenerate with the minimal OpenCode prompt and rerun the integrated finalizer; only the newly validated files may be submitted. Fixture conversion success is not actual report validation.
+The previously generated Solar Pro 4 max MD/DOCX/PDF are preserved as unapproved comparison originals in report/archive/preaudit_2026-12-16/. They are not the submission version. The new static and numeric audit tools correctly reject the prior report for the issues listed in logs/final_report_quality_audit_2026-12-16.md. The exact minimal OpenCode prompt authorizes the active Solar Pro 4 max session to regenerate the report and run the integrated finalizer in that same session; do not request another approval or launch. Only newly validated files may be submitted. Fixture conversion success is not actual report validation.
 
 
 ## 제출물 경로와 현재 사용 판정

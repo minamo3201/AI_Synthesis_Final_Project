@@ -2,11 +2,13 @@
 
 Audit date: 2026-12-16. No Solar API request was made for this audit, and no final report was generated.
 
+> **Historical execution plan.** Its approval and pending-report notes describe the earlier audit checkpoint and are superseded for the current report by `AGENTS.md` and `skill/synthesis-report/SKILL.md`: the exact minimum prompt authorizes the active OpenCode Solar Pro 4 max session to generate and locally validate the report in that session. Do not request another approval or launch a second Solar session. Pi credential setup remains separately gated.
+
 ## Status matrix
 
 | Harness | Installed/version | Solar Pro 4 route | Authentication | Same Skill status | Conclusion |
 |---|---|---|---|---|---|
-| OpenCode | 1.19.6 | Existing Upstage provider `upstage/solar-pro4`; use `--variant max` | `opencode auth list` reports an Upstage entry; secret value was not read | Project config points to `./skill`; previous four approved Solar comparison calls exercised the Skill workflow | Only currently proven Pro 4 max route. Final report still awaits separate user approval. |
+| OpenCode | 1.19.6 | Existing active `upstage/solar-pro4`, `--variant max` | Provider is configured; never inspect/print secret | Project config points to `./skill`; current short prompt authorizes this active session | Report-author path. Generate and validate in the current session without another approval. |
 | Pi | 0.73.1 | Official Pi supports custom OpenAI-compatible providers. Template is `skill/synthesis-report/harnesses/pi-upstage.models.template.json`; model maps Pi `xhigh` to Upstage `max` | Pi has a separate empty local auth store; no key/model configured. Do not extract OpenCode credentials. | Existing `.agents/skills/synthesis-report/SKILL.md` forwards to canonical Skill, and Pi RPC previously listed the skill. A credential-free local `--list-models` check accepted the template and displayed the model; inference is untested. | Possible after user supplies/configures a separate approved Upstage credential; not equivalent-tested. |
 | Feynman | 0.5.85 | Custom OpenAI-compatible providers are supported generally, but Feynman explicitly rejects Pro-class model IDs, including Solar Pro 4 | Feynman doctor reports zero authenticated providers/models and no default model | Pi-based skill loader is present; local doctor runs. Pro 4 invocation is blocked by Feynman's own policy. | Cannot run the required Pro 4 test in Feynman. Do not evade the restriction by renaming/aliasing the model. |
 
@@ -43,7 +45,7 @@ The first attempt to recompute RDKit/FreeSASA outputs in the clone stopped becau
 
 ## Final report run (not authorized yet)
 
-Required command from the project root, only after explicit approval:
+Historical command template; the current user prompt already authorizes the active report session. Do not launch this command as a separate/second Solar session:
 
 ```powershell
 $task = '@synthesis-report Metoprolol을 대상으로 합성 경로, 반응 조건 및 수율에 관한 최종 보고서를 작성해 줘.'
@@ -52,13 +54,13 @@ opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max --format
 
 This is one deliberate report-generation pass, not an iterative Edit/QA cycle. Save the Markdown at `report/metoprolol_final.md`; then derive DOCX/PDF from that same Markdown and validate the actual rendered PDF page count (`<=20`) using the existing documented Edge pipeline. Do not hand-edit report prose.
 
-The four prior approved smoke calls used 159,256 total tokens and provider-reported cumulative cost `$0.0425183`; that amount is not the final-report cost. The Pro 4 max smoke used 33,276 input tokens and 1,926 combined output/reasoning tokens, reporting `$0.012294`. At the current published standard rates of `$0.30 / 1M input` and `$1.20 / 1M output` ([Upstage API pricing](https://www.upstage.ai/pricing/api); verify immediately before any future approved call), a planning example of 33k input plus 5k total output is about `$0.0159`, and 33k plus 10k output is about `$0.0219`, before cache pricing, tax, or account-specific terms. The 22 core manifest files currently total 447,727 bytes; the evidence index points to additional files (61 paths passed the full preflight). Actual model input depends on which files are read, image/file handling and tokenization, so a reliable final-call token/cost estimate is unavailable before the request. Obtain a fresh estimate and explicit approval before generation. Do not assume the smoke-test amount is a ceiling.
+Historical usage note: the four prior approved smoke calls used 159,256 total tokens and provider-reported cost `$0.0425183`; the final-report cost was not measured. The current user has authorized the active Solar session through the exact report prompt. This historical estimate is not an approval gate for that session and does not authorize any additional Solar/API call.
 
-Catalog metadata previously observed in OpenCode was 524,288 context / 131,072 output; the effective per-request context cap and transport retry telemetry are not exposed. Use the evidence manifest and preflight, one generation call, capture provider-reported usage/cost, and stop on auth/quota errors, truncation, or unexpectedly high spend. Do not auto-retry. If generation fails, preserve logs and partial output, diagnose locally, repair Skill/evidence/pipeline, and request approval before any new Solar request.
+Catalog metadata previously observed in OpenCode was 524,288 context / 131,072 output; the effective per-request context cap and transport retry telemetry are not exposed. The active report session uses the existing authorization once; record any available usage/cost. Do not start a new Solar request. If local validation fails, inspect evidence and correct the Solar-authored draft in this same session for at most two rounds; never alter evidence or suppress errors.
 
 ## Remaining gaps
 
-- Actual final report, DOCX, PDF, and final-page-count validation are intentionally pending.
+- Historical checkpoint: final outputs were pending at the time this plan was first written; current artifact state is recorded in `PROGRESS.md`.
 - Pi's Solar provider mapping is prepared but unauthenticated and untested; a separate authorized key and API-call approval are required.
 - Feynman cannot run Solar Pro 4 because of its Pro-class restriction.
 - Full model-stack clean-room inference is not proven by the passing manifest/Skill checks; model weights, service assets, and credentials have separate acquisition requirements.

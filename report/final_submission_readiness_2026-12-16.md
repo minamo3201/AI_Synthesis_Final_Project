@@ -2,6 +2,8 @@
 
 감사 기준일: 2026-12-16. 분석 물질은 사용자가 확정한 Metoprolol free base다. Solar API 호출, 최종 보고서 생성, 프로그램 설치, 사용자 등록은 이 감사에서 하지 않았다.
 
+> **Historical readiness snapshot:** this audit predates the user's current Solar report-author session and its explicit approval. The exact minimal prompt now authorizes the active OpenCode Solar Pro 4 max session to write, convert and validate the report in the same session. This snapshot's former requirement for a separate Solar approval is superseded by `AGENTS.md` and `skill/synthesis-report/SKILL.md`.
+
 ## 교수님 요구사항 및 채점 기준 대조
 
 | 항목 | 교수님 요구/배점 | 현재 근거와 판정 | 남은 작업 |
@@ -62,4 +64,4 @@
 
 ## 판정
 
-근거·Skill·변환 검증 기능은 **준비됨**. 최종 보고서 실행은 Solar 인터페이스가 로컬 Skill/evidence에 접근 가능함을 확인하고 사용자가 승인한 뒤에만 준비 완료다. 교수님 ZIP 원본은 저장소에 없고 추출본만 있다. DS 시각화와 RDKit 보조 proxy는 추가했지만 정량 reaction-accessibility와 다른 하네스 모델 호출은 미완료다. 남은 순서는 (1) Solar 인터페이스에서 Skill/evidence 접근 보장, (2) 승인 후 Solar Pro 4 max 1회 생성, (3) 숫자·인용·구조/표 검사, (4) DOCX 변환, Edge PDF 출력, 실제 20쪽 검사다.
+Historical conclusion: at the time, the report-author interface and approval were not yet available. Current instruction: the active Solar Pro 4 max session itself reads the Skill/evidence and completes generation, conversion, content/number checks and actual PDF page verification under the already-approved minimal prompt. Do not request separate approval or a second session. Discovery Studio quantitative reaction-accessibility and other-harness model calls remain optional/unrun and are not gates for this report.

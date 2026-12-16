@@ -47,3 +47,5 @@
 
 - Solar test environment: **PREPARED, WAITING FOR USER APPROVAL**. No API call until user explicitly approves the estimated usage and its uncapped upper-risk condition.
 - Final report generation/submission: **NOT READY**. Evidence files are available, but no final report exists and Word PDF export has not completed; the <=20-page check is therefore unperformed.
+
+> Historical preflight for the reasoning comparison only. Its user-approval gate does not apply to the later final-report request: the exact short prompt authorizes the current OpenCode Solar Pro 4 max report-author session. No additional comparison test or separate Solar call is authorized.

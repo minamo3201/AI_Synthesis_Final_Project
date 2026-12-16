@@ -58,7 +58,7 @@
 | Discovery Studio | 사용자가 BIOVIA Discovery Studio Visualizer 2025 Client 25.1.0에서 MOPAC SDF를 열어 Ball-and-stick/CPK 이미지를 저장하였습니다. 3D 시각화만 실제 수행하였습니다. | `results/metoprolol/figures/metoprolol_DS_*`, `results/metoprolol/discovery_studio_visualizer_analysis.md`, `logs/discovery_studio_2026-12-16.md` |
 | RDKit/FreeSASA | 기존 PM7 좌표의 단일 conformer 정적 표면 노출 proxy를 계산하였습니다. Discovery Studio 결과 또는 반응 접근성/속도 예측이 아닙니다. | `results/metoprolol/reactive_site_accessibility/analysis.json`, `site_sasa.csv`, `skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py` |
 | Solar reasoning | Mini high 10/10; Pro high 9/10; Pro max 9/10; Mini max 10/10. 네 셀 모두 각 1회, 같은 11-file 소규모 JSON task였습니다. Pro high/max가 SynthEx offline demo와 live inference 구분을 누락하여 Skill에 필수 문구를 보강하였습니다. | `report/solar_reasoning_comparison_2026-12-16.md`, `logs/solar_reasoning_comparison_2026-12-16/` |
-| 최종 보고서 생성 | `report/metoprolol_final.md`, DOCX, PDF는 미생성입니다. 실패한 checker 호출 뒤 변환/페이지 검증도 미실행입니다. 이번 코드 fixture는 `.cache/` 안에 만들었으며 제출물이 아닙니다. | `logs/solar_final_report_failure_2026-12-16.md`, `logs/report_input_audit_2026-12-16.json` |
+| 최종 보고서 생성 | 최초 checker 오류 이후 Solar Pro 4 max가 Markdown/DOCX/PDF를 생성하였습니다. 그 사본은 `report/archive/preaudit_2026-12-16/`에 보존되었고 현재 세 경로의 SHA가 archive와 일치합니다. 최신 audit에서 지침 충돌이 보고되어 내용 검사·수정본 생성은 현재 세션에서 완료해야 합니다. | `logs/final_report_quality_audit_2026-12-16.md`, `report/archive/preaudit_2026-12-16/archive_manifest.json`, `logs/report_input_audit_2026-12-16.json` |
 
 ## ④ 검증 과정 및 오류·환각 검증 사례
 
@@ -74,7 +74,7 @@
 | DS 접근성 기능 | 설치된 메뉴 설명 및 실제 저장 이미지 구분 | DS `Structure > Solvent Accessibility`는 protein residue 목적; 소분자 반응 접근성 계산을 완료하지 않음 | DS는 시각화로, FreeSASA는 별도 정적 proxy로 분리 | Skill/분석 문서에 두 도구의 경계 기록 |
 | Discovery Studio 캡처 파일명/crop | 실제 파일명·PNG signature·해상도 확인, crop 스크립트 실행 | 원본 확장자가 `.png.png`로 저장됨. 이어 Pillow `ImageChops.grayscale` API 사용 오류와 CPK 캡처 가장자리 흰 줄로 crop 탐지가 실패함 | 원본 파일명은 보존하고 `.png` 정식 사본과 별도 보고용 crop을 생성; `ImageOps.grayscale` 사용 및 흰 경계 제외 | 두 원본은 그대로 보존; 정식 사본과 crop의 PNG 형식 및 해상도 확인 |
 | Clean clone MOPAC 해시 | 원본/clone SHA-256 비교 및 Git EOL 상태 | 전역 `core.autocrlf=true`가 `.out`을 LF에서 CRLF로 바꿔 해시 실패 | `.gitattributes`에 MOPAC `.out -text` 지정 | 새 clone에서 입력검사 61 경로, Skill 13/13, SASA JSON/CSV 해시 동일 |
-| Solar 최종 보고서 생성 실패 | sanitised OpenCode 세션과 tool metadata, report 경로, manifest 검사 | `check_numbers.py`에 필수 `--report`, `--dir`를 전달하지 않아 OpenCode Bash exit 1; 최종 Markdown 저장 안 됨. 아래 흐름이 중단됨 | 파일 존재/내용 게이트가 있는 `finalize_report.py` 및 필수 옵션 사전 검증을 추가 | synthetic fixture 3개 시나리오 통과; 실제 Solar 보고서와 실제 제출 PDF는 여전히 없음 |
+| Solar 최종 보고서 최초 생성 실패 | sanitised OpenCode 세션과 tool metadata, report 경로, manifest 검사 | `check_numbers.py`에 필수 `--report`, `--dir`를 전달하지 않아 해당 OpenCode Bash exit 1; 그 최초 시도에서는 Markdown 저장이 확인되지 않았고 변환 흐름이 중단됨 | 파일 존재/내용 게이트가 있는 `finalize_report.py` 및 필수 옵션 전달을 추가 | 이후 Solar 생성으로 세 파일이 생기고 12쪽 형식 검증을 통과했으나 내용 audit 실패. 기존 세 파일을 archive에 보존; 재생성본은 현재 세션에서 감사해야 함 |
 | Fixture runner 콘솔 인코딩 | 첫 fixture 전체 출력/traceback | 자식 도구 로그를 Windows CP949 stdout에 출력하며 UnicodeEncodeError 발생 | 자식 Python UTF-8 출력 지정, 콘솔 로그 ASCII-safe escape | 전체 fixture 재실행 성공, 1쪽 synthetic PDF 생성 |
 
 오류 유형 구분: checker 인수 누락과 crop API 오사용은 코드/도구 호출 오류였습니다. Windows SynthEx 해시는 플랫폼/바이트 처리 문제였으나 원인은 확정되지 않았습니다. Yield-BERT/DRFP 적용 불가와 DS protein residue 기능은 모델/기능 범위 한계입니다. Pro 4의 SynthEx 설명은 검증표에서 확인한 중요한 누락이며 이를 환각이라고 과장하지 않았습니다. 모델 점수와 수율, 특허 실험값과 예측값을 분리하였습니다.
@@ -149,4 +149,15 @@
 - **검증:** Python 구문 검사 및 fixture 기반 파이프라인을 수행하였습니다. fixture는 정합한 값 통과, 같은 숫자라도 물질·단위·단계가 다른 주장 거부, 인용 없는 숫자 거부, 1쪽 DOCX/PDF 변환, Edge 출력, 패키지 validator를 통과하였습니다. 제출용 Markdown의 SHA-256은 테스트 전후 동일하였습니다. 자세한 결과는 logs/final_report_quality_audit_2026-12-16.md와 skill/synthesis-report/scripts/test_finalize_report_pipeline.py에 기록하였습니다.
 - **기존 보고서 검사:** 기존 Markdown의 정적 검사는 물질-구조 표 누락, 공식 저장소 출처 누락, 단계 crosswalk/R3 설명 누락, 상태 문구 및 명령 형식 문제를 찾아 실패하였습니다. 숫자 감사도 문장별 근거 alias 인용이 없어 실패하였습니다. 이는 자동으로 확인되지 않은 주장이지, 그 수만큼 과학적 오류가 확인되었다는 뜻은 아닙니다. 실패를 무시하거나 우회하지 않았습니다.
 - **역할:** 사용자는 감사 지침과 Solar 재생성 금지 경계를 정하였습니다. Codex는 지원 코드와 재현 지침을 보완하고 fixture에서 검증하였습니다. Solar Pro 4는 이 단계에서 사용하지 않았습니다.
-- **한계/다음 단계:** fixture 통과는 실제 보고서의 통과를 뜻하지 않습니다. 사용자가 OpenCode에서 Solar Pro 4 max를 최소 프롬프트로 다시 실행한 후 통합 finalizer와 실제 PDF 20쪽 이하 검증을 실행해야 합니다. HACL 양식의 개인 정보, 숙련도 체크, 자기 성찰 및 서명은 사용자가 확인해야 합니다.
+- **한계/다음 단계:** fixture 통과는 실제 보고서의 통과를 뜻하지 않습니다. 현재 OpenCode Solar Pro 4 max 세션이 정확한 최소 프롬프트 승인으로 새 보고서를 작성하고 통합 finalizer 및 PDF 20쪽 이하 검증을 같은 세션에서 완료해야 합니다. 이 지침 수정은 아직 그 생성/검증이 완료되었다는 뜻이 아닙니다. HACL 양식의 개인정보, 숙련도 체크, 자기 성찰 및 서명은 사용자가 확인해야 합니다.
+
+
+## 2026-12-16 현재 세션 보고서 작성 지침 충돌 수정
+
+- **도구/세션:** OpenCode 1.19.6에서 사용자가 현재 모델을 Solar Pro 4 max로 선택하고 최소 프롬프트를 입력하였다고 보고하였습니다. 이번 문제에 대한 사용자의 설명 외에 해당 시도의 세션 ID, 토큰/비용 telemetry 또는 전체 출력 로그는 확인하지 못하였습니다.
+- **실패 내용:** 사용자 보고에 따르면 Solar가 보고서를 직접 작성하지 않고 재실행 및 추가 승인을 요청하였습니다. 해당 시도에서 새 본문이 생성되었는지는 독립적인 세션 기록으로 확인하지 못하였습니다.
+- **원인 분석:** 프로젝트 지침 사이에 Solar 보고서 생성 전 별도 사용자 승인을 요구하는 문구와 “사용자가 나중에 재실행”하라는 문구가 남아 있었습니다. Skill은 검증 실패 시 멈추고 사용자의 새 Solar 승인을 기다리도록 하였고, 동시에 보고서 작성/검증을 요구하였습니다. 이 충돌 때문에 현재 세션의 요청을 완료 승인으로 인식하지 못할 여지가 있었습니다.
+- **수정:** AGENTS.md 및 canonical SKILL.md에 현재 OpenCode Solar Pro 4 max 세션이 직접 작성·저장·변환·검증하는 주체임을 명시하였습니다. 정확한 최소 프롬프트 자체를 이번 보고서 작성 승인으로 규정하고, Codex에만 Solar API 금지가 적용됨을 분리하였습니다. 검증 실패 시 Solar가 인용된 근거를 확인해 자기 초안만 보정하고 최대 2회 재검증하도록 하였습니다. 별도 실행/승인, 근거 수정·조작 및 무한 반복은 금지하였습니다.
+- **관련 지침 동기화:** OpenCode 설정에는 기존처럼 ./skill Skill discovery만 두고 모델 기본값은 추가하지 않았습니다. 활성 모델은 사용자가 선택한 Solar Pro 4 max입니다. README, PROJECT_PLAN, PROGRESS 및 제출 색인의 실행 주체/남은 단계 문구도 같은 승인 규칙으로 맞추었습니다. 이전 준비도 감사 문서는 역사적 스냅샷이라고 표시하였습니다.
+- **역할 및 제한:** 사용자는 지침 충돌과 원하는 실행 방식을 지시하였습니다. Codex는 운영 지침과 HACL 근거를 갱신하였으며 Solar API를 호출하거나 Solar 작성 보고서 본문을 수정하지 않았습니다. 새 모델 설치·실험·검증 기능 추가는 하지 않았습니다.
+- **한계:** 사용자가 보고한 실패 시도에 대한 별도 telemetry가 없어 요청 횟수, 비용, 정확한 종료 시점은 미확인입니다. 이번 수정은 현재 프롬프트와 같은 세션 실행 절차의 명확성을 높였지만 Solar 세션의 향후 도구 실행 성공을 대신 입증하지 않습니다.

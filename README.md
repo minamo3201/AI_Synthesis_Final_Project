@@ -88,7 +88,7 @@ Solar Pro 4 max가 최종 Markdown을 작성했습니다. DOCX/PDF도 생성되�
 - 이 절의 첫 두 bullet은 보고서 생성 전 사전 기록입니다. 최종 파일 상태는 아래 `최종 보고서 파일 및 감사 상태`를 기준으로 확인하십시오.
 - 이전 OpenCode 시도에서 manifest 통과 후 `check_numbers.py` 필수 인수를 누락한 실패가 있었습니다. 이후 사용자가 최소 프롬프트로 최종 보고서를 생성했습니다. 과거 실패는 `logs/solar_final_report_failure_2026-12-16.md`에, 후속 생성의 별도 내용 문제는 `logs/final_report_quality_audit_2026-12-16.md`에 기록했습니다.
 - OpenCode에서 짧은 프롬프트로 Skill을 실행할 수 있도록 기본 대상을 manifest의 Metoprolol로 정했습니다. 명시적으로 다른 물질을 입력하면 별도 입력/근거를 만들어야 하며 Metoprolol 실행 결과를 재사용하면 안 됩니다.
-- Solar-authored Markdown 생성 후 아래 `finalize_report.py`는 필수 인수를 전달하여 숫자 검사→DOCX→Edge PDF→구조/페이지 수 검사를 순서대로 수행합니다. 숫자 검사가 실패하면 파이프라인은 중단되며 실패를 우회하지 않습니다. 현 보고서 숫자 검사는 183개 항목을 표시하므로, 원천 대조 및 Skill 개선 후 사용자가 재생성한 보고서를 대상으로 상태를 다시 확인해야 합니다.
+- Solar-authored Markdown 생성 후 `finalize_report.py`는 필수 인수를 전달하여 내용/숫자 검사→DOCX→Edge PDF→구조/페이지 수 검사를 순서대로 수행합니다. 감사된 이전 보고서의 실패는 역사 기록이며, 현재 활성 Solar 세션은 이번 요청으로 승인되어 같은 세션에서 새 원고와 local checks를 처리합니다. 검사 실패를 우회하지 않고, Skill에 정한 최대 2회 근거 기반 자기 보정을 적용합니다.
 
 ```powershell
 .venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
@@ -101,7 +101,7 @@ Solar Pro 4 max가 최종 Markdown을 작성했습니다. DOCX/PDF도 생성되�
 ## 최종 보고서 파일 및 감사 상태 (2026-12-16)
 
 - `report/metoprolol_final.md`, `report/metoprolol_final.docx`, `report/metoprolol_final.pdf`가 존재합니다. 최소 프롬프트 기반 Solar Pro 4 max 생성은 성공하였고 Edge PDF는 12쪽으로 형식 검사를 통과하였습니다.
-- 내용 감사에서 mCPBA 계열 구조의 잘못된 시약명, OpenCode 실행 및 PDF 상태 관련 오래된 설명, 6개 공식 모델 URL 누락을 발견했습니다. 보고서 본문은 직접 수정하지 않았습니다. 수정된 Skill로 사용자가 재생성할 때까지 현재 파일은 제출 권장하지 않습니다.
+- 당시 내용 감사에서 mCPBA 계열 구조의 잘못된 시약명, OpenCode 실행 및 PDF 상태 관련 오래된 설명, 6개 공식 모델 URL 누락을 발견했습니다. 이 감사 기록은 보고서 본문을 수정하지 않았으며, 수정 지침은 최신 Skill에 반영했습니다. 현재 Solar 세션은 최소 프롬프트 승인으로 같은 세션에서 재작성·검증해야 합니다.
 - 숫자 checker는 235개 중 183개를 표시하였습니다. 원천별 의미·단위 감사 요약과 checker의 범위 한계는 품질 감사 로그에 기록했습니다. checker 실패를 통과 처리하거나 우회하지 않았습니다.
 - Solar 세션: OpenCode 1.19.6, `upstage/solar-pro4` max; input 206,842, output 14,927, reasoning 6,799, cache-read 3,998,400 tokens; OpenCode 표시 비용 $0.3280278; 315.948초. Provider request count와 청구서 금액은 미확인입니다.
 - HACL 근거 및 서술형 초안: `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`. 개인정보, 자기평가 체크박스, 최종 확인/서명은 사용자가 직접 작성해야 합니다.
@@ -111,6 +111,6 @@ Solar Pro 4 max가 최종 Markdown을 작성했습니다. DOCX/PDF도 생성되�
 
 기존 Solar Pro 4 max 산출물은 사전 감사 비교용으로 report/archive/preaudit_2026-12-16/에 원본 해시와 함께 보존하였습니다. 현재 report/metoprolol_final.* 파일은 오래된 감사본이므로 제출하지 마십시오. 새 Skill과 검증 도구는 최소 프롬프트 기반 재생성 준비가 되었으며 Solar API는 이 보완 단계에서 호출하지 않았습니다.
 
-OpenCode에서 Solar Pro 4 max를 선택하고 다음 최소 프롬프트를 한 번 실행하십시오: “skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.” 이후 PowerShell 프로젝트 루트에서 skill/synthesis-report/scripts/finalize_report.py를 실행하고 content audit, 숫자 audit, DOCX/PDF 변환 및 실제 PDF 20쪽 이하 검증이 모두 통과해야 제출할 수 있습니다. 정확한 명령은 skill/synthesis-report/SKILL.md의 최신 PowerShell 블록을 사용하십시오. fixture 통과는 실제 보고서 통과가 아닙니다.
+현재 활성 OpenCode Solar Pro 4 max 세션에서 사용자가 입력한 최소 프롬프트 “skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.”는 보고서 작성 및 로컬 검증의 승인입니다. Solar는 이 세션에서 직접 Markdown을 작성하고 finalizer를 실행합니다. 별도 OpenCode 실행이나 추가 사용자 승인을 요청하지 않습니다. 실패 시 같은 세션에서 근거에 따른 자기 초안 보정을 최대 2회까지 수행하며, 근거 조작·검사 우회는 금지합니다. Solar API 금지는 Codex 준비 작업에만 적용됩니다. DOCX/PDF 변환, 내용/수치 검사와 실제 PDF 20쪽 검증이 모두 통과해야 제출할 수 있습니다. 실행 명령과 절차는 skill/synthesis-report/SKILL.md를 따르십시오. Fixture 통과는 실제 보고서 통과가 아닙니다.
 
 세부 수정 내역과 테스트 한계: logs/pre_regeneration_remediation_2026-12-16.md 및 logs/final_report_quality_audit_2026-12-16.md. HACL 증빙/서술 초안은 logs/HACL_AI_verification_evidence.md와 logs/HACL_AI_verification_draft.md에 갱신하였습니다.

@@ -2,6 +2,8 @@
 
 작성일: 2026-12-15. 현재 산출물에 대한 갭 점검이며 점수 예측은 아니다.
 
+> Historical snapshot from before report generation. Any “await approval/not generated” status below is superseded: the active OpenCode Solar Pro 4 max session is now authorized by the exact short prompt to author and locally validate the report without another approval or session.
+
 | 배점 영역 | 확인된 증거 | 남은 작업 및 위험 | 상태 |
 |---|---|---|---|
 | 합성 정보 다양성 (30) | AiZynthFinder CPU가 세 후보를 검색했고, Parrot CPU가 문헌 검토된 Lidocaine 1단계와 Metoprolol 2단계를 대상으로 조건 top-k를 생성했다. 실제 실행 파일과 환경·해시가 저장되어 있다. | ASKCOS는 Docker Engine 부재로 미실행. SynthEx는 공식 offline simulated demo와 체크포인트 검증만 통과했으며 대상 물질 추론은 아니다. 실제 SynthEx 계획은 Gemini 인증·비용 확인 전 호출할 수 없다. 두 수율 모델은 후보 반응 밖의 훈련 범위 때문에 후보 수율 미실행. | 부분 완료 |
