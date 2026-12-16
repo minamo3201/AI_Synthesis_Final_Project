@@ -1,0 +1,11 @@
+{
+  "name": "Paracetamol",
+  "slug": "paracetamol",
+  "input_smiles": "CC(=O)Nc1ccc(O)cc1",
+  "canonical_smiles": "CC(=O)Nc1ccc(O)cc1",
+  "formula": "C8H9NO2",
+  "molecular_weight_g_mol": 151.165,
+  "stereochemistry": "unspecified unless encoded in input SMILES",
+  "validated_by": "RDKit",
+  "validated_at_utc": "2026-12-16T01:30:32.639144+00:00"
+}

@@ -72,6 +72,10 @@ Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`�
 | 수율 | https://github.com/rxn4chemistry/rxn_yields | 현재 확보된 Yield-BERT checkpoint는 Buchwald–Hartwig HTE에 해당한다. 범위를 벗어난 반응은 적용 불가 또는 진단값으로 표시한다. |
 | 수율 특성 표현 | https://github.com/reymond-group/drfp | DRFP는 반응 fingerprint 표현이다. fingerprint 또는 모델 점수 자체를 수율로 부르지 않는다. |
 
+### Yield inference boundary
+
+The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig held-out benchmark only; it does not accept arbitrary route reactions. Do not run the benchmark adapter and relabel its metrics as a target prediction. The checked-in `run_drfp_yield.py --reaction <reaction-smiles>` can produce diagnostic values from the bundled AZ training split, but the result is not an applicable Metoprolol yield unless reaction class and input components are shown to match that training scope. For the current route, both target yield statuses remain `not_run` / `inapplicable`.
+
 각 실행마다 공식 URL, 브랜치, 전체 커밋 ID, 패키지 버전, Python/OS, 장치, 입력 형식, 출력 형식, 가중치·데이터 식별자와 SHA-256, 실제 실행 상태를 `model_versions.json`에 기록한다.
 
 실행 상태는 `success`, `prediction_failed`, `dependency_missing`, `asset_missing`, `not_run` 중 하나로 표시하고, 예측 실패와 미실행을 구분한다. 오류가 나면 최초 오류 메시지, 원인 조사, 수정 또는 대안, 재실행 결과를 `failures.md` 및 `logs/`에 남긴다.
@@ -94,6 +98,21 @@ Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`�
 DOCX 변환은 `scripts/md_to_docx.py`로 수행한다. PDF 변환기는 별도 설치가 필요할 수 있다. 두 파일을 생성한 후 `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`를 실행한다. 이 검사는 DOCX 압축/열기, 그림과 표 포함, PDF 실제 페이지 수를 검사한다. PDF 페이지가 없거나 20쪽을 넘으면 제출 상태를 통과로 표시하지 않는다. 현재 컴퓨터에는 확인 가능한 LibreOffice/soffice PDF renderer가 없으므로 최종 PDF 변환 자체는 완료되지 않았다.
 
 EPI Suite Web beta 결과의 파일 identity/metadata만 확인할 때는 `scripts/validate_epi_result.py`를 실행한다. 이 도구는 원본 응답 해시, structured estimate, HTTP 상태 및 degraded 서비스 주의가 metadata와 일치하는지만 확인하며 MPBPWIN의 과학적 정확도를 검증하지 않는다.
+
+EPI Suite로 핵심 반응물·중간체·용매를 요청할 때는 `inputs/epi_suite_route_materials.csv`처럼 `name,role,smiles` 열을 가진 CSV를 준비하고 실행한다.
+
+```powershell
+python skill/synthesis-report/scripts/run_epi_suite_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials --timeout 60 --retries 2
+python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials
+```
+
+요청별 원시응답·헤더·SHA-256·structured metadata를 보존한다. `experimentalValues`가 비어 있으면 추정값만 반환한 것이다. HTTP 성공은 물성 정확도를 뜻하지 않는다. 실측값을 찾으면 물질 동일성, 염/고체형, 압력, 측정법을 맞춰 대조하고, 대조값을 못 찾으면 `미확인`으로 쓴다. MP/BP 추정은 단독으로 상태 판정, 용매 선택, 공정온도 또는 정제법 결정에 사용하지 않는다.
+
+## 최종 보고서 필수 절과 종료 점검
+
+Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
+
+보고서 생성 전 `check_numbers.py`, 구조/경로/조건/추가분석 그림 및 표, 체크포인트·커밋 manifest, 인용, DOCX 열기/그림·표, 실제 PDF 쪽수≤20을 확인한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 변환/검증 오류가 나면 원고를 손으로 고치는 대신 Skill이나 입력 근거를 개선하여 재생성한다. 최종 Solar Pro 4 호출과 제출 생성은 사용자 확인이 필요하다.
 
 # 추가 분석
 

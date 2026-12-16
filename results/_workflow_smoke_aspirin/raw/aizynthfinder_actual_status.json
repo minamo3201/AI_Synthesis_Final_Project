@@ -1,0 +1,8 @@
+{
+  "status": "success",
+  "input_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+  "elapsed_process_timeout_seconds": 45,
+  "result": "results\\_workflow_smoke_aspirin\\raw\\aizynthfinder_actual.json",
+  "summary": "results\\_workflow_smoke_aspirin\\raw\\aizynthfinder_actual_summary.json",
+  "log": "results\\_workflow_smoke_aspirin\\raw\\aizynthfinder_actual.log"
+}

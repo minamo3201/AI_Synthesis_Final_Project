@@ -1,0 +1,8 @@
+name,role,smiles
+4-(2-methoxyethyl)phenol,step-1 substrate,COCCc1ccc(O)cc1
+epichlorohydrin,step-1 reagent,C1C(O1)CCl
+metoprolol glycidyl ether,step-1 intermediate and step-2 substrate,COCCc1ccc(OCC2CO2)cc1
+isopropylamine,step-2 reagent,CC(C)N
+isopropanol,patent step-2 solvent,CC(C)O
+water,patent step-1 solvent,O
+methanol,model-suggested alternative step-2 solvent,CO

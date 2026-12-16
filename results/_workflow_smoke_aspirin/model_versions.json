@@ -6,10 +6,22 @@
       "official_url": "https://github.com/MolecularAI/aizynthfinder",
       "branch": "master",
       "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
-      "status": "not_run",
-      "applicability": "not_assessed",
-      "raw_output_paths": [],
-      "notes": "No target-specific inference recorded by workspace preparation."
+      "status": "success",
+      "applicability": "target-generalization-smoke-only",
+      "raw_output_paths": [
+        "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual.json",
+        "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual_summary.json",
+        "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual_status.json"
+      ],
+      "notes": "No target-specific inference recorded by workspace preparation.",
+      "input_format": "product SMILES",
+      "input_smiles": "CC(=O)Oc1ccccc1C(=O)O",
+      "output_format": "JSON route list plus summary/status and stdout log",
+      "runtime": "Windows CPython 3.12; isolated .venv/aizynthfinder; CPUExecutionProvider",
+      "runtime_command": ".venv/aizynthfinder/Scripts/python.exe skill/synthesis-report/scripts/run_aizynthfinder.py --smiles CC(=O)Oc1ccccc1C(=O)O --output results/_workflow_smoke_aspirin/raw/aizynthfinder_actual.json --assets-dir .cache/model-assets/aizynthfinder --iteration-limit 50 --time-limit 30 --timeout-grace 15 --max-transforms 3 --return-first",
+      "result_summary": "2 routes returned; top route solved, 1 step, 2 precursors marked in stock; search score 0.9976287063 is not yield or experimental probability",
+      "run_log": "logs/aspirin_generalization_aizynthfinder_2026-12-16.log",
+      "checkpoint_identity": "existing official AiZynthFinder model assets; checksums in logs/aizynthfinder_assets_manifest.json"
     },
     "synthex": {
       "official_url": "https://github.com/schwallergroup/synthex",

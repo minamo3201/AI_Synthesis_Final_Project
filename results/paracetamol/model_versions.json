@@ -1,0 +1,60 @@
+{
+  "target": "paracetamol",
+  "generated_at_utc": "2026-12-16T01:30:32.639144+00:00",
+  "models": {
+    "aizynthfinder": {
+      "official_url": "https://github.com/MolecularAI/aizynthfinder",
+      "branch": "master",
+      "commit": "21ff546d5f22331b078390a2f12dc04defc3f39c",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    },
+    "synthex": {
+      "official_url": "https://github.com/schwallergroup/synthex",
+      "branch": "submission",
+      "commit": "e4ff392ef0e9bdd58799922444901d6e76e5e6fd",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    },
+    "askcos_context_recommender": {
+      "official_url": "https://gitlab.com/mlpds_mit/askcosv2/context_recommender",
+      "branch": "main",
+      "commit": "d3422bf7681d6dd62abec214ac2ddbb319d6031f",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    },
+    "parrot": {
+      "official_url": "https://github.com/wangxr0526/Parrot",
+      "branch": "master",
+      "commit": "0fb2325567e21011589641544e32427c8244e2a9",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    },
+    "yield_bert": {
+      "official_url": "https://github.com/rxn4chemistry/rxn_yields",
+      "branch": "master",
+      "commit": "d9e6b87ce1b881978490d68bfc00021e3b48127a",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    },
+    "drfp": {
+      "official_url": "https://github.com/reymond-group/drfp",
+      "branch": "main",
+      "commit": "f3b713446a3c869d56d1f40ae4884e5ade796c83",
+      "status": "not_run",
+      "applicability": "not_assessed",
+      "raw_output_paths": [],
+      "notes": "No target-specific inference recorded by workspace preparation."
+    }
+  }
+}

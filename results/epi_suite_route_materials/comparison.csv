@@ -1,0 +1,8 @@
+name,role,smiles,http_status,melting_point_selected,melting_point_units,melting_point_value_type,melting_point_experimental_values,boiling_point_selected,boiling_point_units,boiling_point_value_type,boiling_point_experimental_values,response_sha256,error
+4-(2-methoxyethyl)phenol,step-1 substrate,COCCc1ccc(O)cc1,200,47.0499153137207,celsius,ESTIMATED,[],248.39315795898438,celsius,ESTIMATED,[],dd201c543025adaa1e8cf8851cf3c8c3d8e8bee38ac40997b51491fac33d7ef4,
+epichlorohydrin,step-1 reagent,C1C(O1)CCl,200,-58.392791748046875,celsius,ESTIMATED,[],123.37094116210938,celsius,ESTIMATED,[],be4715960ac9c0fef51774095bc50e534d578abcb34d1c0bafd5fbd6372915a3,
+metoprolol glycidyl ether,step-1 intermediate and step-2 substrate,COCCc1ccc(OCC2CO2)cc1,200,67.4617919921875,celsius,ESTIMATED,[],289.1513366699219,celsius,ESTIMATED,[],588eb580d54ab47a30b881aedcf4538fa0eb985a0f3db1fb2eb50f4432a863a1,
+isopropylamine,step-2 reagent,CC(C)N,200,-83.69467163085938,celsius,ESTIMATED,[],47.272705078125,celsius,ESTIMATED,[],385c87b9be23ac0c4fe841e6de97f606f94d38ed245f119653690fcbc8a4bb68,
+isopropanol,patent step-2 solvent,CC(C)O,200,-89.16268920898438,celsius,ESTIMATED,[],66.97470092773438,celsius,ESTIMATED,[],e811db81f6f3287c24ed0bfc2fc4339072e1190b0e60c569bdc5d32306ad440d,
+water,patent step-1 solvent,O,200,146.255615234375,celsius,ESTIMATED,[],439.8580627441406,celsius,ESTIMATED,[],01e5dd32ea7cd706fda6dba594d9f7ee87d4135b5bca8175da8a7ceece9986c7,
+methanol,model-suggested alternative step-2 solvent,CO,200,-100.9976806640625,celsius,ESTIMATED,[],39.35009765625,celsius,ESTIMATED,[],95329c87be3ed8c13defa2858ab2c3aa27af968935cde711d208b2eefc62badf,

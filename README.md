@@ -1,50 +1,86 @@
-# AI ?? ????? ?? ????
+# AI 신약 유기합성학 기말 프로젝트
 
-## ??
+Metoprolol free base에 대해 합성 경로, 반응 조건, 수율 모델 적용성 및 추가 물성 분석을 재현 가능한 근거와 함께 비교한다. 최종 보고서는 교수님 요구대로 Solar Pro 4가 프로젝트 Skill과 검증 자료를 읽고 생성해야 한다. 현재 Solar Pro 4 호출은 대기 중이다.
 
-?? ?? ???????? ??? ?? ??? ?? ???? ?? ????, ?? ??? Skill, ?? ??, ????? ? ??? ?? ???? ????. ?? ?? ??? ??? ??? ?? Metoprolol free base(?? stereochemistry unspecified)? ?????.
+## 교수님 요구 및 채점 기준
 
-## ?? ??
+- 제출: GitHub 프로젝트와 최대 20쪽 DOCX 또는 PDF.
+- 물질명과 SMILES를 받아 합성 경로·조건·수율 적용성을 조사하고 보고서를 구성하는 재사용 Skill.
+- 모델 원본 출력, 버전·체크포인트·환경·입출력, 재현 명령, 실패와 한계를 기록한다.
+- Solar Pro 4가 Skill을 사용해 최종 보고서 문장을 만든다. 최종 문장을 사람이 직접 편집하지 않는다.
+- 배점: 합성 정보 다양성 30점, 보고서 가독성·화학 구조 이미지 30점, Skill 재현성 20점, 추가 분석 20점.
+- 추가 분석 후보: OpenCode/Pi/Feynman 동일 Skill 비교, MOPAC, EPI Suite BP/MP 물성, Discovery Studio Visualizer 3D/접근성.
 
-- ?? ?? ??, ???, ?? ??, ???? ??, benchmark, ?? ???? ??? ????.
-- AiZynthFinder/ASKCOS/Parrot ??? yield? ???. Yield-BERT/DRFP target yield? ?? ??? ?? ?? ????.
-- ?? ?? ?? clone? ??? ?? ??? ???? ???. ???????????????? Git?? ????.
-- ?? DOCX/PDF ??? Solar Pro 4? Skill? ?? ???? ??. ?? ????? ???? ???.
+진행도와 갭은 [`report/score_coverage_audit_2026-12-16.md`](report/score_coverage_audit_2026-12-16.md) 및 [`report/final_skill_readiness_audit_2026-12-16.md`](report/final_skill_readiness_audit_2026-12-16.md)에 정리한다.
 
-## ?? ?? ??
+## 공식 모델 저장소 및 고정 커밋
 
-| ?? | ??? | checkout | Metoprolol ?? |
-|---|---|---|---|
-| ?? ?? | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) | `master` / `21ff546d5f22331b078390a2f12dc04defc3f39c` | CPU route search ??; top route 3 steps, stock-label 4/4, reaction classes Unrecognized |
-| ?? ?? | [SynthEx](https://github.com/schwallergroup/synthex/tree/submission) | `submission` / `e4ff392ef0e9bdd58799922444901d6e76e5e6fd` | live inference ???; offline demo? simulated |
-| ?? ?? | [ASKCOS context recommender](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) | `main` / `d3422bf7681d6dd62abec214ac2ddbb319d6031f` | WSL2/Docker CPU inference ? ?? ?? |
-| ?? ?? | [Parrot](https://github.com/wangxr0526/Parrot) | `master` / `0fb2325567e21011589641544e32427c8244e2a9` | CPU ?? ?? ? ?? ?? |
-| ?? | [Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) | `master` / `d9e6b87ce1b881978490d68bfc00021e3b48127a` | ?? HTE benchmark ??; Metoprolol ??? checkpoint ?? ?? ??? ??? |
-| ?? ??/benchmark | [DRFP](https://github.com/reymond-group/drfp) | `main` / `f3b713446a3c869d56d1f40ae4884e5ade796c83` | official AZ benchmark ??; Metoprolol target yield ???/??? |
+| 역할 | 저장소 | 커밋 |
+|---|---|---|
+| 경로 | [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) | `21ff546d5f22331b078390a2f12dc04defc3f39c` |
+| 경로 | [SynthEx, submission](https://github.com/schwallergroup/synthex/tree/submission) | `e4ff392ef0e9bdd58799922444901d6e76e5e6fd` |
+| 조건 | [ASKCOS context_recommender](https://gitlab.com/mlpds_mit/askcosv2/context_recommender) | `d3422bf7681d6dd62abec214ac2ddbb319d6031f` |
+| 조건 | [Parrot](https://github.com/wangxr0526/Parrot) | `0fb2325567e21011589641544e32427c8244e2a9` |
+| 수율 | [rxn_yields / Yield-BERT](https://github.com/rxn4chemistry/rxn_yields) | `d9e6b87ce1b881978490d68bfc00021e3b48127a` |
+| 반응 표현 | [DRFP](https://github.com/reymond-group/drfp) | `f3b713446a3c869d56d1f40ae4884e5ade796c83` |
 
-?? ??, checkpoint, ??, ??? `results/metoprolol/model_versions.json` ? `logs/`? ????.
+개별 모델 상태, 체크포인트 및 입력/출력은 [`model_versions.json`](results/metoprolol/model_versions.json), 실행 파일 해시 인덱스는 [`evidence_index.json`](results/metoprolol/normalized/evidence_index.json)에 있다. 모델 결과의 실제성은 각 상태와 로그를 함께 확인한다. SynthEx의 offline demo는 모의 결과이고 Metoprolol live inference가 아니다. Yield-BERT 체크포인트는 Buchwald–Hartwig HTE 범위라 본 경로 반응에 적용하지 않았으며, DRFP는 단독 수율 모델이 아니다.
 
-## ?? ?? ? ??
+## 현재 분석 상태
 
-- ?? EPI Suite web beta MPBPWIN v1.44: selected estimated MP 116.15 ?C, BP 362.44 ?C, vapor pressure at 25 ?C 2.877e-7 mmHg. ?? neutral free-base? ?? ?? ????? service degraded ??? ??.
-- MOPAC 23.2.6 PM7 ?? ?? species ??? hash/?? marker ?? ??. Metoprolol geometry SDF/3D figure? ?? ??? ???? ????. ?? Discovery Studio? substrate-accessibility ??? ???.
-- Discovery Studio Visualizer ??/??? ?? ?? ?? ??? ???. OpenCode/Pi Skill discovery? offline ??; provider? ?? LLM ?? ??? ???. Feynman ?? ? doctor ??, no-provider ??.
-- ??/?? ?? ??: [`report/metoprolol_model_patent_comparison_2026-12-16.md`](report/metoprolol_model_patent_comparison_2026-12-16.md). ?? ?? ?? ??: [`report/score_coverage_audit_2026-12-16.md`](report/score_coverage_audit_2026-12-16.md).
+- AiZynthFinder, ASKCOS, Parrot: Metoprolol 관련 실제 CPU 실행 자료가 있다. 경로 점수와 조건 순위 점수는 수율이 아니다.
+- Yield-BERT, DRFP: 별도 공개 데이터셋 held-out benchmark가 있다. Metoprolol 단계 수율은 학습 범위가 맞지 않아 예측하지 않았다.
+- 특허 [US6252113B1](https://patents.google.com/patent/US6252113B1/en): 실험 조건·보고 수율을 모델 추정과 구분했다.
+- EPI Suite: Metoprolol 및 핵심 원료·중간체·용매의 web beta 추정 결과를 저장한다. 작은 분자에서 큰 편향이 관찰되어 값은 스크리닝 estimate로만 다룬다.
+- MOPAC: 기존 PM7 출력과 geometry를 재사용한다. Discovery Studio 결과로 오인하지 않는다.
+- OpenCode/Pi/Feynman: 설치와 Skill 검색/진단은 확인했으나 provider가 없어 LLM 기반 실행 비교는 미실행이다.
 
-## ??
+## 프로젝트 구조
 
-1. Python 3.12 ?? ? clean evidence environment: `python -m venv .venv/repro-pipeline`; activate; `pip install -r skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt`.
-2. ?? intake: `python skill/synthesis-report/scripts/prepare_target.py --name "Name" --smiles "SMILES"`. ? ??? ??? ???? ???.
-3. Metoprolol evidence ???/???? ??: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py`.
-4. MOPAC 3D SDF/?? export? ?? `results/mopac_metoprolol/metoprolol.out`? ??: `python skill/synthesis-report/scripts/render_mopac_geometry.py --smiles "CC(C)NCC(COC1=CC=C(C=C1)CCOC)O" --mopac-output results/mopac_metoprolol/metoprolol.out --sdf results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf --png results/metoprolol/figures/metoprolol_mopac_pm7_3d.png`.
-5. ??? ?? ? ??? ??? ??? Skill? ?? scripts? ???. Supporting DOCX/PDF validator? 1-page ??/21-page reject ??? ????. ?? PDF renderer? ?? final PDF/page count? ????.
+```text
+AGENTS.md, PROJECT_PLAN.md, PROGRESS.md   작업 지침·계획·현재 상태
+skill/synthesis-report/SKILL.md            정식 재현 Skill
+skill/synthesis-report/scripts/            입력, 모델 runner, 검증 및 변환 코드
+skill/synthesis-report/environments/       모델별 환경 잠금 파일
+skill/synthesis-report/inputs/             추적 가능한 SMILES 및 반응 입력
+results/                                   실행 원본과 제출용 파생 결과·그림
+report/                                    분석 기록, 감사표, 보고서 준비 파일
+logs/                                      실행·오류·복구 과정
+models/, reference/                        외부 클론/교수님 예시, Git 제외
+.venv/, credentials, checkpoints           로컬 환경·비밀정보·대용량 자산, Git 제외
+```
 
-## ????
+## 실행 방법
 
-- `models/`, `reference/`: ??? ?? clones? ??? ?? ??
-- `skill/`: canonical Skill, adapters/runners, environment locks
-- `results/`: actual raw results and tracked derived artifacts
-- `report/`: supporting analyses, rubric audit, future Solar-generated final report destination
-- `logs/`: commands, environment, errors, status, and recovery history
+PowerShell, 프로젝트 루트에서.
 
-GitHub ?? ??? ?? ? ?? ?? ? ????. ?? ??? ??? Solar Pro 4 ??/?? ?? ??? ????.
+```powershell
+# 독립 evidence-pipeline 환경에 고정 패키지 설치
+python -m venv .venv/repro-pipeline
+.venv/repro-pipeline/Scripts/python.exe -m pip install -r skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt
+.venv/repro-pipeline/Scripts/python.exe -m pip check
+
+# 다른 분자 입력 검증 및 빈 결과 workspace 작성(모델 추론은 하지 않음)
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/prepare_target.py --name Aspirin --smiles 'CC(=O)Oc1ccccc1C(=O)O'
+
+# Metoprolol 기존 raw 결과 해시 검증 및 표/그림 파생물 갱신
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/build_metoprolol_evidence.py
+
+# 핵심 원료·중간체·용매 EPI Suite web beta 요청(네트워크 필요)
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/run_epi_suite_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials --timeout 60 --retries 2
+
+# 보고서 숫자·DOCX/PDF 패키지 검사 명령
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/check_numbers.py --report report/<solar_generated_report.md> --dir results/metoprolol
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/md_to_docx.py report/<solar_generated_report.md> report/metoprolol_final.docx
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/validate_report_package.py --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --require-visuals
+```
+
+모델 실행은 모델별 격리 환경·weights·assets와 별도 runner가 필요하다. 해당 방법은 Skill과 환경 파일의 해당 모델 절에 기재하며, 이 위쪽 일반 입력 smoke는 실제 추론이 아니다. WSL Parrot과 ASKCOS 절차는 Ubuntu 24.04/Docker와 CPU 환경을 전제로 한다. SynthEx live 경로는 API credentials/provider를 요구하므로 현재 사용하지 않는다.
+
+## 보고서 상태 및 제한
+
+그림, 실제 모델 출력, 특허 근거 및 추가 분석자료는 준비됐지만 Solar Pro 4 보고서와 최종 PDF는 생성되지 않았다. DOCX 변환/검증은 지원 문서와 테스트 fixture에서 확인했고, PDF renderer는 현재 발견하지 못했다. 최종 상태를 완료로 표시하기 전에 실제 PDF로 20쪽 이하 검증을 통과해야 한다.
+
+## 데이터 및 보안
+
+교수님 예시 추출본과 원본 ZIP, 외부 모델 clone, 환경, credentials, 모델 weight/학습 데이터는 Git에 올리지 않는다. `.gitignore`는 `models/`, `reference/`, `.venv/`, credential paths와 weight/data 확장자를 제외하고 제출용 코드, Skill, 로그, 구조/경로 그림, 결과표, 보고서 문서는 추적하도록 구성했다.

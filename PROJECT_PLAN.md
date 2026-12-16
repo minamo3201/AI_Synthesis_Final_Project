@@ -10,15 +10,15 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 |---:|---|---|---|
 | 1 | 저장소·교수님 자료·환경 점검 | 완료 | 기존 `models/`와 `reference/` 보존, Git main/origin 확인 |
 | 2 | 모델별 실행 환경·자산 확보 | 부분 완료 | CPU 환경 일부 구축 및 기존 결과 재사용. SynthEx 서비스는 자격 증명/API 필요, 실행하지 않음 |
-| 3 | 모델 추론·유효성 점검 | 부분 완료 | AiZynthFinder, ASKCOS, Parrot 실제 CPU 결과 존재. Yield-BERT/DRFP Metoprolol 적용 불가. SynthEx 실제 추론 미실행 |
+| 3 | 모델 추론·유효성 점검 | 부분 완료 | Metoprolol AiZynthFinder/ASKCOS/Parrot 실제 CPU 결과 존재. Aspirin AiZynthFinder 실제 CPU generalization smoke 통과. Yield-BERT/DRFP Metoprolol 적용 불가. SynthEx 실제 추론 미실행 |
 | 4 | Metoprolol 경로·조건·문헌 수율 대조 | 완료 | US6252113B1 작업 예의 2단계 조건 및 실험 수율 확인. 모델 순위와 실험 결과 분리 |
-| 5 | 추가 분석 | 부분 완료 | 기존 MOPAC와 EPI Suite web beta 실제 계산 근거 검증. Discovery Studio 미설치(등록 절차 필요) |
+| 5 | 추가 분석 | 부분 완료 | MOPAC, Metoprolol+핵심 경로 물질 7종 EPI Suite 요청 및 측정값 비교/오차 분석. Discovery Studio 미설치(사용자 등록 절차 필요) |
 | 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림 및 MOPAC 기하 SDF/PNG 제공. Discovery Studio 접근성 분석 불가 |
-| 7 | Skill·일반화·자동화 | 부분 완료 | 일반 입력 준비 및 canonical Skill 제공. Aspirin은 입력 smoke만, 예측 미실행. evidence builder는 Metoprolol 전용 |
-| 8 | 깨끗한 환경 재현성 | 부분 완료 | 새 고정 Python 환경에서 pip check, 입력 생성, evidence 해시 검증, 구조 내보내기 통과 |
+| 7 | Skill·일반화·자동화 | 부분 완료 | `prepare_target.py`의 Aspirin 실제 AiZynthFinder, Paracetamol input-only smoke. 전체 6모델 general pipeline은 검증되지 않음; Metoprolol evidence builder 전용 |
+| 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
 | 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | 지원 자료 Markdown→DOCX 변환과 검증기 양성/음성 테스트 완료. PDF renderer 미확인. 최종 산출물은 Solar Pro 4 대기 |
-| 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md` |
-| 11 | 로컬 커밋 및 조건부 GitHub push | 현재 원격 동기화 완료 | `60c2c18085a11ca8e50e1c4128993f34306b45dd` 원격 main과 일치. push 후 기록 커밋은 아래 진행 로그 참고 |
+| 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md`, `report/final_skill_readiness_audit_2026-12-16.md`; 최종 보고서/PDF 전 |
+| 11 | 로컬 커밋 및 조건부 GitHub push | 이번 보완 local commit 대기 | 기존 원격 커밋은 이전 turn에서 검증·push 완료. 현재 사용자 요청은 local commit이며 이번 보완은 원격 미반영 |
 | 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
 
 ## 증거·화학 원칙
@@ -27,6 +27,8 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - planner/조건 순위 점수는 수율이 아니다. 학습 범위 밖 수율 모델 값은 유효 예측으로 제시하지 않는다.
 - 특허 수율은 문헌 실험값으로 분류하고 모델 추정값과 혼합하지 않는다.
 - Metoprolol free base, 지정되지 않은 입체화학을 현재 분석 대상으로 한다. 최종 보고서 생성 전후 수치·출처를 자동 검사한다.
+- EPI Suite의 성공 응답도 정확도를 뜻하지 않는다. 추정값은 측정값과 같은 분자형태·압력에서 비교하고 크게 어긋나는 물질은 process decision에 사용하지 않는다.
+- 다른 물질의 input-only smoke, 단일 AiZynth route smoke, 전체 6모델 workflow 재현성을 서로 구별한다.
 - 외부 저장소, 가상환경, 자격 증명, 가중치/학습 데이터는 Git에서 제외한다. 제출 코드, Skill, 결과, 그림, 보고서, 재현 문서는 포함한다.
 - 데이터마이닝 프로젝트 및 교수님 원본 ZIP/압축 해제본을 수정하지 않는다.
 

@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-16",
+  "extracted_reference_dir": "reference/ai_synthesis_final_project_example",
+  "original_zip_path": "reference/ai_synthesis_final_project_example.zip",
+  "original_zip_present": false,
+  "read_only_review": true,
+  "file_count": 31,
+  "total_bytes": 1062663,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 3384,
+      "sha256": "a3bea46d0be48c02198fd9ad93f546e12ea6eb58eb8b52db40fafb1d023e0119"
+    },
+    {
+      "path": "report/figures/fig1_route.png",
+      "bytes": 91652,
+      "sha256": "f9698b48be37fc8695ca7c69ca2cd5c452bedb22695333ef37c3ec6712b9d9a2"
+    },
+    {
+      "path": "report/figures/fig2_conditions.png",
+      "bytes": 57758,
+      "sha256": "9b256c9c8047b9450b000700886cb1fed79ada83d7d36ffb0682c629a62246bd"
+    },
+    {
+      "path": "report/figures/fig3_yieldbert.png",
+      "bytes": 46367,
+      "sha256": "bd8ee9a74fdbfcb30bb3696fd50a13bddf2d780244a03deb090a09574c2e5fb2"
+    },
+    {
+      "path": "report/report.docx",
+      "bytes": 225312,
+      "sha256": "6656f794af77693bd3443c732b86b0d00cfc9a1fbb4baee9427470ba03c888f8"
+    },
+    {
+      "path": "report/report.md",
+      "bytes": 10738,
+      "sha256": "19d728fdaa7821c34d43e5a5460f8b631a855abe645659f2ec3b906e0f6a3f41"
+    },
+    {
+      "path": "report/report.pdf",
+      "bytes": 532933,
+      "sha256": "1b6a5b86e08b0f57f41e74681a89d146c58bd0a566d9073b3e7689e2b97914ed"
+    },
+    {
+      "path": "results/propranolol/input.json",
+      "bytes": 106,
+      "sha256": "1cfb924f4ddc8a9a060adf8cd379b28178021efa81ce68b189be985d8d3af04e"
+    },
+    {
+      "path": "results/propranolol/names.json",
+      "bytes": 1608,
+      "sha256": "95a924a30fe6101afc8d12461f84fb75ab4ca799bde8736d2d6e23df88ff2854"
+    },
+    {
+      "path": "results/propranolol/raw/aizynth_catalog_stock.json",
+      "bytes": 748,
+      "sha256": "13a60e199bc493ce9c44849897596f2b15f40ed156db884be3322654162ea2cb"
+    },
+    {
+      "path": "results/propranolol/raw/aizynth_plain_summary.json",
+      "bytes": 1326,
+      "sha256": "83fc4dc0b6718437bd70bb7f40e6e738e154316b7192f28e2c8a66b4de216d12"
+    },
+    {
+      "path": "results/propranolol/raw/aizynth_route.json",
+      "bytes": 3229,
+      "sha256": "b60ace3e57a6bfbcb9ffac5dd2e2f81c7aed5d3ea604de92c777cbd523d4e737"
+    },
+    {
+      "path": "results/propranolol/raw/aizynth_summary.json",
+      "bytes": 2610,
+      "sha256": "e307c3ac9906b251ef8834943feb47d10393428f3837a9c637eef5560cebf486"
+    },
+    {
+      "path": "results/propranolol/raw/askcos_raw.json",
+      "bytes": 3950,
+      "sha256": "62f48295c9f4a37267aa5247881b43ef61224e6ac6c71b653bcfdb4b91703b65"
+    },
+    {
+      "path": "results/propranolol/raw/drfp_heldout_metrics.json",
+      "bytes": 747,
+      "sha256": "f295453dca9b5e090615785f17ca7a18f59918ecb075ab222a5a95f968c97f96"
+    },
+    {
+      "path": "results/propranolol/raw/drfp_route_results.json",
+      "bytes": 5279,
+      "sha256": "eef88f65f401c60cc5f11347e838514814efc2c440630defa885676ee9e6465b"
+    },
+    {
+      "path": "results/propranolol/raw/model_versions.json",
+      "bytes": 1609,
+      "sha256": "d2efb88523e4412a93bfee724d100a5d28ef0658520dbb20eeaa9d5865817b09"
+    },
+    {
+      "path": "results/propranolol/raw/parrot_raw.csv",
+      "bytes": 1198,
+      "sha256": "42e908d16e035113246885b956593c97eed8ac7221c2847c6e7d74271431e290"
+    },
+    {
+      "path": "results/propranolol/raw/route_reactions.json",
+      "bytes": 527,
+      "sha256": "8b9ab28ef9de3a387ca5092b86739e9b3f36e72453568c1a1aac222078cb3dfc"
+    },
+    {
+      "path": "results/propranolol/raw/yieldbert_route_results.json",
+      "bytes": 6343,
+      "sha256": "936f988d3a62143f7aced68cc0e189892b0ebe119a7c97423fba4f508f4af8f1"
+    },
+    {
+      "path": "results/propranolol/step_notes.md",
+      "bytes": 2017,
+      "sha256": "59c0f4ae37e480efe94451248044194ca674d50d50419643e4d75bcb1062afc7"
+    },
+    {
+      "path": "results/propranolol/summary.json",
+      "bytes": 11832,
+      "sha256": "ce944230019095aafeede1db250ec3fc63bbb095d6a3dba309dc0b299902936a"
+    },
+    {
+      "path": "results/propranolol/tables/conditions_top3.csv",
+      "bytes": 803,
+      "sha256": "6e3fd10347a953cf9493ab0b60ddf70665ce9c3169812cbbc07c63c6d97a554f"
+    },
+    {
+      "path": "results/propranolol/tables/model_checks.csv",
+      "bytes": 495,
+      "sha256": "d42f8cbc081d4cd7af329ac0fc8bb5b8c26963892cad69e0aa284e2b6fdc0ca7"
+    },
+    {
+      "path": "results/propranolol/tables/route_steps.csv",
+      "bytes": 611,
+      "sha256": "6e578cf3b45ed601b88c51fa9f5dfc185a832b1034f65bd358870b52b53451a5"
+    },
+    {
+      "path": "results/propranolol/tables/yields.csv",
+      "bytes": 210,
+      "sha256": "8e7d2f958ee95c3577f457b4fc98cc31b4d6ed7e479a8e957f14ce6961320741"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/check_numbers.py",
+      "bytes": 3103,
+      "sha256": "ebee7ed26eef95ead5d971f41207310f1177ac8d0214ece1230ece236f73c796"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/collect_results.py",
+      "bytes": 15566,
+      "sha256": "dbe10c2cf127cdbe2201bcd42c0103d6763f828b8857e152b4c989b6fea0ae13"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/make_figures.py",
+      "bytes": 8293,
+      "sha256": "f43ee59e22bd3916aec58deba2bd8e216d225938a2392999fb85e634eb2b7fd3"
+    },
+    {
+      "path": "skill/synthesis-report/scripts/md_to_docx.py",
+      "bytes": 9424,
+      "sha256": "288dea406a7145313fc5206b21d350b46cdd20b214fecce2a816efe653d81ba3"
+    },
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "bytes": 12885,
+      "sha256": "a3cae9bee01828d40cfa883c535e8d9c5268762087de09284d2cd64760d030ea"
+    }
+  ],
+  "scope": "inventory/hashes prove what extracted copy was reviewed; no example outputs were reused as project inference"
+}

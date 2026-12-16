@@ -1,0 +1,91 @@
+{
+  "status": "success",
+  "count": 7,
+  "checks": [
+    {
+      "name": "4-(2-methoxyethyl)phenol",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "epichlorohydrin",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "metoprolol glycidyl ether",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "isopropylamine",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "isopropanol",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "water",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    },
+    {
+      "name": "methanol",
+      "checks": {
+        "name_matches": true,
+        "http_200": true,
+        "sha256_matches": true,
+        "selected_schema_present": true,
+        "all_values_marked_estimated": true,
+        "experimental_values_preserved_in_metadata": true
+      },
+      "status": "success"
+    }
+  ],
+  "interpretation": "identity, HTTP status, response integrity, API value typing and empty experimental field only; scientific accuracy is not tested"
+}

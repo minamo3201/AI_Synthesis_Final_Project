@@ -10,7 +10,7 @@ from rdkit.Chem import Draw, Descriptors, rdMolDescriptors
 ROOT = Path(__file__).resolve().parents[3]
 MODELS = {
     "aizynthfinder": ("https://github.com/MolecularAI/aizynthfinder", "models/aizynthfinder"),
-    "synthex": ("https://github.com/schwallergroup/synthex", "models/SynthEx"),
+    "synthex": ("https://github.com/schwallergroup/synthex", "models/synthex"),
     "askcos_context_recommender": ("https://gitlab.com/mlpds_mit/askcosv2/context_recommender", "models/context_recommender"),
     "parrot": ("https://github.com/wangxr0526/Parrot", "models/Parrot"),
     "yield_bert": ("https://github.com/rxn4chemistry/rxn_yields", "models/rxn_yields"),
@@ -57,7 +57,7 @@ def main() -> int:
     files["versions"].write_text(json.dumps(versions,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
     Draw.MolToFile(mol,str(files["image"]),size=(900,600),kekulize=True,legend=f"{args.name} | {info['formula']} | {info['molecular_weight_g_mol']:.2f} g/mol")
     failures=out/"failures.md"
-    if not failures.exists(): failures.write_text("# ?? ?? ? ??? ??\n\n?????? ??? ???. ??? ??? `model_versions.json`?? ????.\n",encoding="utf-8")
+    if not failures.exists(): failures.write_text("# 실패 및 미실행 기록\n\n현재까지 실패가 기록되지 않았습니다. 실행 상태는 `model_versions.json`에 기록합니다.\n",encoding="utf-8")
     print(json.dumps({"output":str(out.relative_to(ROOT)),"input":info,"structure":str(files['image'].relative_to(ROOT)),"preserved_existing_raw":True},ensure_ascii=False,indent=2))
     return 0
 if __name__=="__main__": raise SystemExit(main())
