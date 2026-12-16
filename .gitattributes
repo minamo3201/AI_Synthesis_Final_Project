@@ -1,0 +1,3 @@
+# Preserve exact MOPAC raw-output bytes: their SHA-256 values are recorded in
+# project manifests and used as integrity guards during clean-checkout analysis.
+results/mopac_metoprolol/*.out -text

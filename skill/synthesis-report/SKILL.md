@@ -220,3 +220,11 @@ opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max
 ```
 
 The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. The current Skill requires an explicit sentence distinguishing the official simulated SynthEx offline demo from live target inference because both Pro 4 test responses omitted it. The final report has not yet been generated.
+
+## Harness availability and credential boundary (2026-12-16)
+
+- The supported final authoring path is OpenCode with project Skill directory `./skill`, model `upstage/solar-pro4`, and explicit `--variant max`. The project has an Upstage auth entry in OpenCode's private auth store; never print, copy, or commit that credential.
+- Pi can use the same canonical Skill through `.agents/skills/synthesis-report/SKILL.md`. A credential-free OpenAI-compatible provider template is `skill/synthesis-report/harnesses/pi-upstage.models.template.json`. Pi's `xhigh` is mapped to provider reasoning effort `max`; this requires a separately approved API smoke request to verify on the wire before claiming Pi parity. Do not copy OpenCode auth into Pi.
+- Feynman supports custom OpenAI-compatible providers generally, but its current policy rejects Pro-class model IDs. Do not bypass this restriction with aliases. Feynman can be marked Skill-discovery-ready only; Solar Pro 4 execution is blocked.
+- For all harnesses, Skill discovery is distinct from actual model execution. Record a real request and usage telemetry before marking an inference test successful. Use one call, no retry/judge loop, and stop if auth/quota/usage is abnormal.
+- For structural interpretation, Discovery Studio Ball-and-stick/CPK images are visualization only. RDKit/FreeSASA results are a separate static single-conformer surface-exposure proxy; neither is a validated reaction-accessibility, kinetic, selectivity, or yield prediction.

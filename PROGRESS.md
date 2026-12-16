@@ -127,3 +127,12 @@ Updated: 2026-12-16 (Asia/Seoul)
 - An initial crop helper had an invalid Pillow API (`ImageChops.grayscale`) and stopped; corrected to `ImageOps.grayscale`. CPK had a one-pixel white capture border that defeated foreground detection; excluded it before cropping. Both original captures remain untouched.
 - Pre-push scan: 22 files, 468,176 bytes total, largest 73,958 bytes; blocked external/environment paths, credential/private-key/token patterns, personal profile paths, and >5 MB files all absent. `git diff --cached --check` passed.
 - Local commit `79ca548` (`Add Discovery Studio visual analysis evidence`) was created. `git push --dry-run origin main` and actual push succeeded. `git ls-remote origin refs/heads/main` matched local HEAD at `79ca54862b0d9243b2b36fa277f40bedaae54874`; working tree was clean after push. This push contains only the AI Synthesis project.
+
+
+## Harness and clean-checkout follow-up (2026-12-16)
+
+- OpenCode 1.19.6 has an Upstage auth entry without exposing its value. Pi 0.73.1 has no configured Solar model/key; Feynman 0.5.85 has no authenticated model and explicitly blocks Pro-class IDs. No Solar call was made.
+- Added a credential-free Pi custom-provider template and a harness/reproduction plan. Pi inference needs a separately approved user credential and one approved smoke request; Feynman cannot provide Solar Pro 4 parity under current policy.
+- Fresh clone passed the 59-file input preflight and 13/13 Skill audit. MOPAC raw outputs initially failed hash verification because Windows checkout converted LF to CRLF; .gitattributes now disables text conversion for those raw outputs. Re-run after committing this fix.
+- Terminal rendering looked corrupted, but UTF-8 scans found no U+FFFD in Skill, progress, plan, or audit files.
+- Final Solar report, DOCX/PDF, and page-count validation remain pending separate user approval. No report generated.

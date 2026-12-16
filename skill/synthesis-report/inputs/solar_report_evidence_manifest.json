@@ -26,7 +26,9 @@
     "results/yieldbert_reference_dataset/heldout_metrics.json",
     "results/drfp_reference_dataset/heldout_metrics.json",
     "results/metoprolol/discovery_studio_visualizer_analysis.md",
-    "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py"
+    "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py",
+    "report/harness_reproducibility_and_final_report_plan_2026-12-16.md",
+    "skill/synthesis-report/harnesses/pi-upstage.models.template.json"
   ],
   "reference_only_local_files": [
     "reference/ai_synthesis_final_project_example/README.md"

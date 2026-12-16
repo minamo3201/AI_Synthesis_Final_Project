@@ -1,0 +1,28 @@
+{
+  "providers": {
+    "upstage": {
+      "baseUrl": "https://api.upstage.ai/v1",
+      "api": "openai-completions",
+      "apiKey": "$UPSTAGE_API_KEY",
+      "models": [
+        {
+          "id": "solar-pro-4",
+          "name": "Solar Pro 4 (Upstage)",
+          "reasoning": true,
+          "input": ["text"],
+          "contextWindow": 524288,
+          "maxTokens": 131072,
+          "compat": { "supportsReasoningEffort": true },
+          "thinkingLevelMap": {
+            "off": "minimal",
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "max"
+          }
+        }
+      ]
+    }
+  }
+}
