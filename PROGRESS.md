@@ -104,5 +104,15 @@ Updated: 2026-12-16 (Asia/Seoul)
 ## GitHub push after four-cell comparison (2026-12-16)
 
 - Pre-push audit covered the cumulative 46-file outgoing diff from `origin/main`: no credentials, no file above 5 MB, no `models/`, `reference/`, or `.venv/` paths; `git diff --check` passed. Origin was `https://github.com/minamo3201/AI_Synthesis_Final_Project.git`; dry-run succeeded.
-- Push advanced `main` from `3b30d1efcd00809de57972c0e9c96d4c88dacebf` to `2747a355dbd6fca86994092e2f7e191578f372b6`. `git ls-remote` matched local HEAD. A final small documentation commit will be pushed after this status entry.
+- Push advanced `main` from `3b30d1efcd00809de57972c0e9c96d4c88dacebf` to `2747a355dbd6fca86994092e2f7e191578f372b6`. `git ls-remote` matched local HEAD at that time. Later local work is handled separately; this review does not push it.
 - No final report was created and no data-mining files were accessed or changed.
+
+## Final submission readiness review (2026-12-16)
+
+- Rechecked the professor rubric and extracted example. The example ZIP original is still absent from `reference/`; its extracted copy is retained. We have not represented its Propranolol outputs as project runs.
+- `validate_report_inputs.py`: 44 linked/required files checked, zero missing and zero errors; expected final Markdown/DOCX/PDF are all absent. `audit_skill_requirements.py`: 13/13 pass. This is file/requirements preflight, not a proof of Solar access or full model reproducibility.
+- Discovery Studio readiness: existing MOPAC geometry SDF is 4,122 bytes, 44 atoms/44 bonds, neutral, SHA-256 recorded in the readiness report. Official Visualizer download requires a user-submitted registration. No install/account action was performed; actual SDF import and substrate-accessibility calculation remain unverified.
+- EPI route-material analysis already covers seven starting/reagent/intermediate/solvent entries plus Metoprolol; all values are estimates and the responses contain no experimental values. Several outliers and measured-reference caveats are documented; no extra endpoint requests were made.
+- OpenCode project Skill discovery and Pi RPC Skill enumeration were previously verified; Feynman diagnostics do not prove Skill execution. No cross-harness model call succeeded because provider authentication is absent.
+- Added `report/final_submission_readiness_2026-12-16.md` and `logs/final_submission_readiness_2026-12-16.md`. The one-line Solar prompt is not proof that an external interface can access local files; the actual Solar UI must receive the Skill/evidence. No Solar calls, final report, install, registration, or push occurred in this review.
+- Next: optional user-installed Discovery Studio visualization; then, after separate approval, one Solar Pro 4 max report generation, evidence/number review, DOCX conversion, Edge PDF rendering and actual <=20-page validation.

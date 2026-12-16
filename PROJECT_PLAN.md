@@ -59,3 +59,14 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - Mini 4.5 max completed with 10/10 and explicitly distinguished the simulated SynthEx offline demo from live inference. All four cells used identical frozen inputs; per-cell results and cumulative usage are in the reasoning comparison report/logs.
 - Recommend Pro 4 max for final report generation only because Pro 4 is the mandated report author and max matches the professor's grading environment. This recommendation is assignment-aligned, not a claim of superior empirical performance. The final report requires separate approval and has not been generated.
 - A matplotlib comparison graph, reproducible generator, and local Skill requirements audit were added. Skill audit passed 13/13; Edge PDF test procedure remains in Skill.
+
+## Final submission readiness and remaining bonus work (2026-12-16)
+
+- [x] Rubric and extracted professor example re-audited; findings and required/bonus status summarized in `report/final_submission_readiness_2026-12-16.md`.
+- [x] Discovery Studio user-install path, registration boundary, prepared MOPAC SDF identity, and safe 3D visualization procedure documented. No registration/install or actual Visualizer run was performed.
+- [x] Existing EPI route-material estimates and their measured-value comparisons/limitations audited. No new EPI service calls; estimates must not be presented as measured properties or standalone process recommendations.
+- [x] OpenCode/Pi/Feynman Skill discovery/runtime status separated from actual model-run status. Cross-harness inference remains unavailable until user configures an approved provider.
+- [x] Final evidence manifest preflight: 44 paths checked, none missing. Canonical Skill audit 13/13. These checks do not constitute a clean-room full-model rerun or prove Solar UI access.
+- [ ] User completes optional Discovery Studio registration/install and confirms SDF import/3D visualization if pursuing this bonus.
+- [ ] After separate approval, Solar Pro 4 max generates final Markdown; validate evidence/numbers, convert DOCX, Edge-render PDF, and verify actual page count <=20.
+- [ ] Final submission files and final security review/commit after report generation.
