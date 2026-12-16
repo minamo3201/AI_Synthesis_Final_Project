@@ -83,4 +83,5 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 - [x] Record harness provider support/auth boundaries and prepare a credential-free Pi Solar provider template; Feynman Pro-class restriction documented.
 - [x] Re-ran clean-clone input/Skill checks and RDKit/FreeSASA; .gitattributes preserves MOPAC raw-file hashes and both derived output hashes matched tracked originals.
-- [ ] Generate the final Solar Pro 4 max report only after separate approval; convert and verify the submitted PDF actual page count.
+- [ ] User will generate the final Solar Pro 4 max report directly in OpenCode. Then run `finalize_report.py` and confirm actual PDF page count <=20; this agent must not call Solar or write final prose.
+- [x] Add and fixture-test fail-fast report finalization; document the prior checker argument failure and build HACL evidence/draft files.

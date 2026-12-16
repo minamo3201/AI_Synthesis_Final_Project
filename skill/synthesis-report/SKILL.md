@@ -1,9 +1,13 @@
 ---
 name: synthesis-report
-description: 입력한 물질의 SMILES를 바탕으로 AI 합성 경로, 반응 조건, 수율 모델을 검증 가능한 방식으로 실행·정리하고, 근거가 확인된 결과를 구조 그림이 포함된 한국어 합성 보고서로 구성한다.
+description: Use when the user asks for the skill-folder instructions, synthesis-route analysis, reaction conditions, yield applicability, or the final evidence-based report. If no compound is named, use the current target in the evidence manifest (Metoprolol); an explicit compound name overrides it.
 ---
 
 # 목적
+
+## 최소 프롬프트 및 기본 대상
+
+OpenCode 프로젝트 설정은 `./skill`을 Skill source로 등록한다. 사용자가 “skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.”처럼 Skill 이름과 물질명을 생략해도 이 Skill을 선택하고, `inputs/solar_report_evidence_manifest.json`의 target을 기본 대상으로 사용한다(현재 Metoprolol). 다른 물질명이 명시되면 해당 물질을 대상으로 새 입력/근거를 준비하고 기존 Metoprolol 결과를 재사용하지 않는다. 이 기본값은 프로젝트의 현재 대상에 대한 편의 설정이며, Skill의 다른 물질 처리 범용성을 없애지 않는다.
 
 이 Skill은 AI 신약 유기합성학 기말 프로젝트의 재현 가능한 실행 절차와 보고 규칙이다. 실제 모델 출력, 입력, 버전, 체크포인트, 실행 환경을 추적한다. 교수님 예시 결과나 외부 논문의 수치를 이 프로젝트에서 새로 실행한 결과처럼 쓰지 않는다.
 
@@ -112,7 +116,7 @@ python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthe
 
 Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
 
-보고서 생성 전 `check_numbers.py`, 구조/경로/조건/추가분석 그림 및 표, 체크포인트·커밋 manifest, 인용, DOCX 열기/그림·표, 실제 PDF 쪽수≤20을 확인한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 변환/검증 오류가 나면 원고를 손으로 고치는 대신 Skill이나 입력 근거를 개선하여 재생성한다. 최종 Solar Pro 4 호출과 제출 생성은 사용자 확인이 필요하다.
+보고서 생성 전에는 근거 manifest, 모델/체크포인트 커밋, 인용, 구조·경로·조건·추가분석 자료를 확인한다. `check_numbers.py`는 Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않음을 확인한 뒤에만 실행한다. DOCX 구조/그림과 실제 렌더된 PDF 쪽수≤20을 검증한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 오류가 나면 원고를 손으로 고치는 대신 Skill/근거/실행 코드를 개선한다.
 
 # 추가 분석
 
@@ -150,7 +154,7 @@ User confirmation remains required for system changes, reboot, paid APIs/credent
 
 # Solar Pro 4 final report entrypoint and evidence preflight
 
-For the final Metoprolol submission, the short user request is sufficient only when this Skill is explicitly loaded. In OpenCode, use `@synthesis-report`; its Skill body is the authoritative detailed instruction. Do not ask the user for a long report prompt.
+For the final report, OpenCode is configured with `./skill` in `opencode.jsonc`, and this Skill's description identifies requests about the skill folder or final report. The user may enter only `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.` without naming the Skill or target. Confirm that OpenCode has discovered this Skill before generation; if it has not, stop and fix local discovery rather than expanding the user's prompt. Do not ask for a long report prompt.
 
 Before drafting, read `skill/synthesis-report/inputs/solar_report_evidence_manifest.json`, then run the read-only checker from the project root:
 
@@ -166,7 +170,7 @@ Label every item as one of: actual target inference, simulated/offline demo, sep
 
 Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with inline references to tracked figures and supporting evidence. Include target/SMILES, route and intermediates, conditions with unknown units marked unknown, patent results, model-status/applicability table, yield-scope discussion, additional analyses, limitations, external dependencies and reproducibility. Do not run any model, install anything, call APIs, or create a second report during this drafting pass. Do not run iterative Edit/QA model cycles.
 
-After the single draft, local validation is performed outside the model: `check_numbers.py` is only a numeric-presence check, not semantic proof; inspect any flagged values against the cited source. Convert Markdown to DOCX, render a PDF using Word or an approved renderer, then use `validate_report_package.py` to check the DOCX, figures/table and actual PDF page count <=20. If evidence or conversion fails, stop; fix the source/Skill or conversion pipeline and request one new generation only when authorized. Never claim a page-count pass without a rendered PDF.
+After Solar Pro 4 writes the single draft, do not assume the assistant response was saved. First confirm `report/metoprolol_final.md` exists, is nonempty, and is UTF-8. If it is absent or empty, stop; do not run any checker or converter. Then run `skill/synthesis-report/scripts/finalize_report.py` from the project root. This orchestrator explicitly calls `check_numbers.py --report <markdown> --dir results/metoprolol`, then the positional-argument Markdown-to-DOCX converter, the Edge PDF renderer with timeout, and `validate_report_package.py --docx ... --pdf ... --max-pages 20 --require-visuals`. It verifies the actual PDF page count returned by the validator. The number checker is only a presence check, not semantic proof; inspect flagged values against their cited sources. On any error, stop; preserve logs and partial files, fix Skill/evidence/code, and obtain approval before another Solar generation. Never claim the final report passed until an actual rendered PDF <=20 pages is verified.
 
 For the final report, use model `upstage/solar-pro4` with explicit `--variant max`. This is the project-required authoring model and matches the professor's grading environment. In the four one-call smoke tests, Mini 4.5 high scored 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each setting was tested once on a small JSON evidence check; these scores do not predict full-report quality. Pro 4 high and max both omitted the simulated offline-demo versus live-inference distinction, so the current Skill makes that distinction mandatory. Mini max scored 10/10 but does not replace the required Solar Pro 4 report author. Pin the exact model and variant in every OpenCode command; the model catalog advertises a 131072 output ceiling but the CLI has no per-run output cap. The actual per-request context cap and provider transport retries are not exposed. Do not run iterative edit/QA cycles or a judge model.
 
@@ -174,12 +178,10 @@ For the final report, use model `upstage/solar-pro4` with explicit `--variant ma
 
 On this Windows machine, Word COM opened the test DOCX and counted its page, but `ExportAsFixedFormat` and `SaveAs2` did not finish within 30–40 seconds. The cause is not confirmed; do not label it a Word defect based on this test. LibreOffice is a free alternative with a documented headless `soffice --convert-to pdf:writer_pdf_Export` interface, but its Windows installer requires administrator rights and has not been installed. An available no-install fallback is the installed Microsoft Edge headless renderer. It was tested on a synthetic Markdown fixture containing a structure image, table and chemical symbols; its PDF was one page and passed `validate_report_package.py` against the corresponding fixture DOCX. This is not a final-report render and does not establish Word/PDF pagination equivalence.
 
-When a final Markdown report is generated, derive the PDF from that same Markdown source (not from manually edited prose), then validate the actual submitted pair:
+After confirming a Solar-authored Markdown file exists and is nonempty, run this single ordered finalization command from the project root. It refuses to run if the Markdown is missing/empty and does not edit report prose:
 
 ```powershell
-.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/md_to_docx.py report/metoprolol_final.md report/metoprolol_final.docx
-.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/md_to_edge_pdf.py report/metoprolol_final.md report/metoprolol_final.pdf --timeout 120
-.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/validate_report_package.py --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --require-visuals
+.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
 ```
 
 The helper writes temporary HTML and an isolated Edge profile under ignored `.cache/edge-pdf-render/`. It embeds local report images and has a 120-second renderer timeout. Treat the PDF as the submission rendering and inspect its figures, tables and page count; DOCX and HTML-rendered PDF can paginate differently. LibreOffice headless syntax is documented at [LibreOffice file conversion filters](https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html), and Windows installation prerequisites at [LibreOffice system requirements](https://business.libreoffice.org/system-requirements/).
@@ -212,10 +214,10 @@ Expected fixture results: multipage PDF 5 pages and validator pass; page-limit P
 
 For the final report, use model ID `upstage/solar-pro4` with explicit `--variant max`. The project requires Solar Pro 4 authorship, and the professor plans to assess the report in a max-reasoning environment. This is an assignment-alignment decision, not evidence that Pro 4 max scored best: the one small JSON task scored Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, Mini 4.5 max 10/10. Each cell ran once, so the comparison does not establish full-report accuracy or repeatability. Mini max had the highest observed score, but it is not the required final-report author. Do not describe max as empirically superior to high.
 
-Use this explicit OpenCode invocation only after the separate final-report-generation approval. It matches the recommended model and variant above; the short request is enough because the registered Skill contains the detailed instructions:
+The user will run the minimum prompt after selecting Solar Pro 4 and max reasoning in OpenCode. For a CLI launch, the exact same short prompt can be passed directly; the project Skill source is already registered. No API request is made by merely preparing this command:
 
 ```powershell
-$task = '@synthesis-report Metoprolol을 대상으로 합성 경로, 반응 조건 및 수율에 관한 최종 보고서를 작성해 줘.'
+$task = 'skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.'
 opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max
 ```
 

@@ -1,0 +1,125 @@
+# HACL AI 검증로그 근거 정리
+
+- 정리 기준일: 2026-12-16 (Asia/Seoul)
+- 용도: 교수님 양식의 7개 항목에 옮길 검증 가능한 사실과 근거 경로를 모은 작업 문서입니다. 최종 제출용 서술문은 `logs/HACL_AI_verification_draft.md`입니다.
+- 양식 확인: 프로젝트 루트와 추출된 `reference/ai_synthesis_final_project_example/`에서 `AI 검증로그 양식_코딩에이전트용.hwpx` 및 `.hwpx` 파일을 찾지 못했습니다. 이 문서는 사용자가 제공한 7개 항목 설명에 맞춰 작성했으며, 실제 HWPX에 옮길 때 필드명/체크박스는 원 양식과 대조해야 합니다.
+- 보호: API 키, 비밀번호, 사용자 인증정보는 기록하지 않았습니다. 보고서 생성 실패 OpenCode 기록은 로컬 비공개 세션에서 안전하게 필요한 메타데이터만 확인했습니다.
+
+## ① 사용 AI 도구
+
+| 도구 | 확인 버전/모델 | 실제 사용 구분 | 확인 근거 및 한계 |
+|---|---|---|---|
+| Codex CLI | `codex-cli 0.177.4` 설치 확인 | CLI 버전 명령만 확인했습니다. 프로젝트의 개별 명령을 Codex CLI로 직접 호출했다는 로그는 확인되지 않았습니다. 이 작업 공간의 코딩 에이전트는 Codex로 사용되었으나, 실제 백엔드 배포 모델 ID/빌드 표시는 제공되지 않아 미확인으로 남겼습니다. | `codex.cmd --version`; 현재 시스템/대화의 모델 메타데이터는 정확한 API 모델 ID를 노출하지 않았습니다. Git author `Codex (AI Synthesis Project)`는 커밋 작성자 식별값이지 모델 버전 증거가 아닙니다. |
+| OpenCode | 1.19.6 | Solar 비교 검증용 실제 모델 호출 4회: Mini 4.5 high/max, Pro 4 high/max 각 1회. 이후 Pro 4 max 최종 보고서 생성 시도 관련 세션 2개가 확인되었습니다. | `report/solar_reasoning_comparison_2026-12-16.md`, `logs/solar_reasoning_comparison_2026-12-16/`, `logs/solar_final_report_failure_2026-12-16.md`. 인증 키는 확인/복사/기록하지 않았습니다. |
+| Solar Pro 4 | OpenCode model `upstage/solar-pro4`; max 비교 셀에서 reasoning `max` | 소규모 JSON 비교 1회 실행 및 최종보고서 생성 관련 실제 세션에서 사용되었습니다. 최종 Markdown 저장과 제출물 생성은 실패/미완료입니다. | 비교 실험 및 OpenCode 세션 기록. 모델 카탈로그의 버전은 `solar-pro4` 식별자이며 응답의 세부 snapshot은 요청 당시 provider 메타데이터로만 확인됩니다. |
+| Solar Mini 4.5 | `upstage/solar-mini-4-5` | high 1회, max 1회 소규모 JSON 비교 검증에 사용하였습니다. 최종 보고서 저자로 사용하지 않았습니다. | 위 reasoning comparison 보고서 및 실행별 `.run.json`. |
+| Pi | `@mariozechner/pi-coding-agent 0.73.1` | Skill 등록 확인 및 사용자 인증 없이 오프라인 custom-model list 확인만 하였습니다. Solar 추론 호출은 없었습니다. | `.agents/skills/synthesis-report/SKILL.md`, `skill/synthesis-report/harnesses/pi-upstage.models.template.json`; `.cache/pi-upstage-template-validation/`의 일회성 로컬 확인은 Git 제외입니다. |
+| Feynman | `0.5.85` | 설치/doctor 확인만 하였습니다. provider 0개, 인증 모델 0개였으며 Solar Pro 4는 Pro-class ID 차단으로 실제 호출하지 않았습니다. | `report/harness_reproducibility_and_final_report_plan_2026-12-16.md`; 공식 설정 문서는 Pro-class 모델 ID 거부를 명시합니다. |
+| ChatGPT 보조 활용 | 정확한 별도 model ID/version 미확인 | 프로젝트 요구사항 정리 및 대화형 지원의 별도 사용 기록은 확인되지 않았습니다. 현재 코딩 지원은 Codex agent 세션으로 수행되었습니다. | 모델 식별 메타데이터 미노출. HWPX에는 확인 가능한 도구명만 쓰고 버전을 추측하지 않습니다. |
+
+### OpenCode 최종 보고서 관련 두 세션 메타데이터
+
+두 세션 모두 `summary.files=0`, `additions=0`, `deletions=0`이었고 최종 산출물 파일은 존재하지 않습니다.
+
+| OpenCode session | 모델 메타데이터 | 입력/출력/추론 토큰 | provider 보고 비용 | 확인된 결과 |
+|---|---|---:|---:|---|
+| `ses_d8274b221ffeohhs6RiPMdCMCr` | OpenCode 1.19.6, `upstage/solar-pro4`, `max` | 134,578 / 1,668 / 678 | $0.064155 | manifest preflight Bash exit 0 다음, `check_numbers.py` Bash 호출에서 `--report`, `--dir`가 모두 빠져 도구 exit 1 및 argparse 오류 |
+| `ses_d8276d5e2ffeKW40Fec7bpnYcm` | OpenCode 1.19.6, `upstage/solar-pro4`; variant 메타데이터 없음 | 214,067 / 2,517 / 0 | $0.1444533 | report 관련 후속 세션. 변경 파일 0개, final report 없음. 이 세션의 실행 인수에서 같은 checker 오류는 확인되지 않음 |
+
+두 세션 합계는 입력 348,645, 출력 4,185, reasoning 678, provider 보고 비용 `$0.2086083`입니다. 이는 두 세션을 단순 합산한 것이며 단일 최종보고서 호출의 사용량이나 청구서가 아닙니다. OpenCode 정보에는 cache read 토큰도 기록되어 있습니다. 개인 정보와 임의의 명령 본문은 저장본에 남기지 않았습니다.
+
+## ② 입력 프롬프트 요약
+
+- 실제 사용자 입력의 범위: 프로젝트 관리 지침과 채점 기준, 공식 모델 6개 설치/실행 요청, 모델 결과 검증, Metoprolol 선정 확인, WSL2/Docker/Discovery Studio 관련 사용자 직접 수행, Solar reasoning 비교 승인, 추가 분석, 최종 보고서 실패 해결, HACL AI 검증로그 작성과 최종 push 요청을 포함하였습니다. 대화 원문은 Git에 복사하지 않았습니다.
+- Solar 비교 실험에 실제 사용한 프롬프트: `logs/solar_reasoning_comparison_2026-12-16/`의 동일한 JSON 검증 프롬프트와 11개 입력 파일 스냅샷을 기준으로 하였습니다. 이는 최종 보고서 프롬프트가 아닙니다.
+- 최종 보고서 생성을 위해 사용자가 앞으로 사용할 최소 프롬프트: **“skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.”**입니다. 이것은 향후 사용 예정 문구이며, OpenCode sanitized export가 사용자 메시지 본문을 가려 실제 실패 세션에서 글자 단위로 동일하게 입력되었는지는 미확인입니다.
+- 실제 실패 세션 제목은 보고서/SKill 기반 요청을 나타냈고 `synthesis-report` Skill을 호출한 사실이 확인되었습니다. sanitized export 정책상 세부 사용자 프롬프트 텍스트는 노출하지 않았습니다.
+- 설치/분석 프롬프트의 세부 내용은 이 문서에서 요약하였으며, 확인 가능한 모델실험 프롬프트와 reasoning 비교 프롬프트는 위 실행별 기록을 참조합니다.
+
+## ③ AI 출력 결과 요약
+
+| 항목 | 확인된 출력/결과 | 근거 |
+|---|---|---|
+| 모델 clone/환경 코드 | 6개 공식 저장소의 커밋과 역할을 `model_versions.json`에 기록하였습니다. 독립 환경 lock, CPU runner, 입력/출력 검증, 보고서 변환 코드 및 manifests를 작성하였습니다. | `results/metoprolol/model_versions.json`, `skill/synthesis-report/environments/`, `skill/synthesis-report/scripts/` |
+| AiZynthFinder | Metoprolol 실제 CPU 경로 검색이 성공하였습니다. 3단계 경로 출력은 제안/경로 순위이지 실험 증거나 수율이 아닙니다. | `results/candidate_screening/metoprolol/aizynthfinder.json`, status JSON, `logs/aizynthfinder_setup_2026-12-15.md` |
+| ASKCOS | WSL2 Docker CPU 서비스와 Metoprolol 두 반응 단계 조건 요청이 실제 실행되어 후보 조건 순위가 기록되었습니다. 점수/순위는 수율이 아닙니다. | `results/model_smoke_tests/askcos/`, `logs/askcos_docker_*.log`, `logs/wsl_model_execution_2026-12-15.md` |
+| Parrot | WSL2 CPU 추론으로 Metoprolol 단계별 조건 순위표가 생성되었습니다. 온도 추론은 설정상 꺼져 있었고 순위 점수는 수율이 아닙니다. | `results/candidate_screening/parrot_candidate_conditions_2026-12-15*`, `logs/wsl_model_execution_2026-12-15.md` |
+| SynthEx | 실시간 Metoprolol 추론은 하지 않았습니다. 공식 offline demo와 5개 checkpoint 검증은 성공했으나, 이는 시뮬레이션이며 live route inference가 아닙니다. | `results/model_smoke_tests/synthex_wsl_demo_2026-12-15/`, `logs/synthex_demo_2026-12-15.md` |
+| Yield-BERT | 공식 Buchwald–Hartwig HTE held-out benchmark만 CPU에서 실행하였습니다(MAE 4.2095 percentage points, R² 0.9482). Metoprolol 특허 단계의 수율 예측은 적용 범위 밖이라 미실행/부적용입니다. | `results/yieldbert_reference_dataset/heldout_metrics.json`, `report/yield_model_applicability_2026-12-15.md` |
+| DRFP | 공식 AZ held-out split과 별도 RandomForest regressor benchmark를 실행하였습니다(MAE 20.8047 percentage points, R² 0.2315). DRFP 자체는 수율 예측기가 아니며 이 benchmark를 Metoprolol 수율로 사용하지 않았습니다. | `results/drfp_reference_dataset/heldout_metrics.json` 및 같은 폴더의 benchmark 표/그림 |
+| 특허 수율 | US6252113B1의 단계별 보고 수율/순도는 특허 실험값으로 분리하였습니다. 중간체 약 80% 이론 수율 및 GC purity 98%; Metoprolol base 약 95% 이론 수율 및 purity 96%로 기록되어 있으며 모델 예측값이 아닙니다. | `report/metoprolol_model_patent_comparison_2026-12-16.md`, 특허 링크 및 `results/metoprolol/` 근거 |
+| MOPAC | WSL2 CPU에서 다섯 분자 PM7 gas-phase geometry optimization을 순차 수행하였습니다. 이 결과는 분리 분자의 계산 descriptor/geometry이지 반응장벽·용매 조건·실험 수율이 아닙니다. | `results/mopac_metoprolol/summary.json`, `report/mopac_metoprolol_2026-12-15.md` |
+| EPI Suite | Metoprolol 및 route 관련 7종의 BP/MP 응답은 `ESTIMATED`였습니다. 응답에 실험 측정값이 없음을 확인했고, 별도 출처의 실측/공급자 자료는 구분하였습니다. | `results/epi_suite_route_materials/analysis.md`, raw JSON, `report/additional_analyses_and_harness_review_2026-12-16.md` |
+| Discovery Studio | 사용자가 BIOVIA Discovery Studio Visualizer 2025 Client 25.1.0에서 MOPAC SDF를 열어 Ball-and-stick/CPK 이미지를 저장하였습니다. 3D 시각화만 실제 수행하였습니다. | `results/metoprolol/figures/metoprolol_DS_*`, `results/metoprolol/discovery_studio_visualizer_analysis.md`, `logs/discovery_studio_2026-12-16.md` |
+| RDKit/FreeSASA | 기존 PM7 좌표의 단일 conformer 정적 표면 노출 proxy를 계산하였습니다. Discovery Studio 결과 또는 반응 접근성/속도 예측이 아닙니다. | `results/metoprolol/reactive_site_accessibility/analysis.json`, `site_sasa.csv`, `skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py` |
+| Solar reasoning | Mini high 10/10; Pro high 9/10; Pro max 9/10; Mini max 10/10. 네 셀 모두 각 1회, 같은 11-file 소규모 JSON task였습니다. Pro high/max가 SynthEx offline demo와 live inference 구분을 누락하여 Skill에 필수 문구를 보강하였습니다. | `report/solar_reasoning_comparison_2026-12-16.md`, `logs/solar_reasoning_comparison_2026-12-16/` |
+| 최종 보고서 생성 | `report/metoprolol_final.md`, DOCX, PDF는 미생성입니다. 실패한 checker 호출 뒤 변환/페이지 검증도 미실행입니다. 이번 코드 fixture는 `.cache/` 안에 만들었으며 제출물이 아닙니다. | `logs/solar_final_report_failure_2026-12-16.md`, `logs/report_input_audit_2026-12-16.json` |
+
+## ④ 검증 과정 및 오류·환각 검증 사례
+
+| 문제 발생 | 검증 방법 | 발견 내용 | 수정/대응 | 수정 후 확인 |
+|---|---|---|---|---|
+| PowerShell에서 `opencode.ps1` 실행 제한 | 실행 오류 및 대체 shim 확인 | 정책 변경 없이 `.ps1`이 차단됨 | `opencode.cmd` 사용 | OpenCode 1.19.6 호출/모델 비교 실행 로그 존재 |
+| Windows와 모델별 의존성 | 환경 lock, `pip check`, OS별 실행 로그 대조 | 일부 모델은 구형 Python/리눅스 의존성 필요 | 독립 venv와 Ubuntu 24.04 WSL2 환경 사용 | AiZynthFinder Windows CPU, Parrot/ASKCOS WSL2 CPU 실행 기록 |
+| ASKCOS Docker build | build 로그/서비스 상태 확인 | BuildKit `buildx` plugin 누락, upstream dependency 경고 | project-owned runner에서 legacy builder fallback; upstream clone은 보존 | Docker 서비스 및 실제 API 요청 응답 성공 |
+| SynthEx Windows checkpoint digest | 파일 해시 및 Linux 공식 demo validator | Windows demo의 `strategies.json` digest mismatch; 원인 단일 특정은 미확인 | WSL2 Linux에서 같은 commit과 기존 다운로드 checkpoint로 검증 | 5개 파일 offline demo validation 성공. 원인은 확정하지 않았고 live inference도 하지 않음 |
+| Yield-BERT/DRFP 범위 | model cards/checkpoint/data/반응 클래스 대조 | Metoprolol 특허 단계가 확인된 학습범위와 달라 실제 수율 예측을 유효한 값으로 제시할 수 없음 | 별도 held-out benchmark만 실행하고 타깃 수율은 not_run/inapplicable 표기 | 기록/Skill 검사에서 benchmark와 타깃 예측을 분리 |
+| Solar 답변의 SynthEx 설명 누락 | 고정 rubric으로 4개 reasoning 답변 수동 채점 | Pro high와 Pro max가 offline demo가 시뮬레이션이고 live target inference가 아님을 명시하지 않음. 입증된 허위 진술이라기보다 중요 상태 누락 | Skill에 두 사실을 동시에 요구하는 문구 추가 | audit_skill_requirements.py 13/13; 비교 snapshot은 변경/재실행하지 않음 |
+| Word PDF export 시간 초과 | 테스트 DOCX Word COM 내보내기 상태 확인 | `ExportAsFixedFormat`/`SaveAs2`가 30초 내 완료되지 않았음; 근본 원인은 미확인 | Edge headless renderer와 실제 PDF `pypdf` 페이지 검사 준비 | 1/5-page fixture 통과, 21-page fixture 제한 초과 거부. 최종 PDF 검사는 미실행 |
+| DS 접근성 기능 | 설치된 메뉴 설명 및 실제 저장 이미지 구분 | DS `Structure > Solvent Accessibility`는 protein residue 목적; 소분자 반응 접근성 계산을 완료하지 않음 | DS는 시각화로, FreeSASA는 별도 정적 proxy로 분리 | Skill/분석 문서에 두 도구의 경계 기록 |
+| Discovery Studio 캡처 파일명/crop | 실제 파일명·PNG signature·해상도 확인, crop 스크립트 실행 | 원본 확장자가 `.png.png`로 저장됨. 이어 Pillow `ImageChops.grayscale` API 사용 오류와 CPK 캡처 가장자리 흰 줄로 crop 탐지가 실패함 | 원본 파일명은 보존하고 `.png` 정식 사본과 별도 보고용 crop을 생성; `ImageOps.grayscale` 사용 및 흰 경계 제외 | 두 원본은 그대로 보존; 정식 사본과 crop의 PNG 형식 및 해상도 확인 |
+| Clean clone MOPAC 해시 | 원본/clone SHA-256 비교 및 Git EOL 상태 | 전역 `core.autocrlf=true`가 `.out`을 LF에서 CRLF로 바꿔 해시 실패 | `.gitattributes`에 MOPAC `.out -text` 지정 | 새 clone에서 입력검사 61 경로, Skill 13/13, SASA JSON/CSV 해시 동일 |
+| Solar 최종 보고서 생성 실패 | sanitised OpenCode 세션과 tool metadata, report 경로, manifest 검사 | `check_numbers.py`에 필수 `--report`, `--dir`를 전달하지 않아 OpenCode Bash exit 1; 최종 Markdown 저장 안 됨. 아래 흐름이 중단됨 | 파일 존재/내용 게이트가 있는 `finalize_report.py` 및 필수 옵션 사전 검증을 추가 | synthetic fixture 3개 시나리오 통과; 실제 Solar 보고서와 실제 제출 PDF는 여전히 없음 |
+| Fixture runner 콘솔 인코딩 | 첫 fixture 전체 출력/traceback | 자식 도구 로그를 Windows CP949 stdout에 출력하며 UnicodeEncodeError 발생 | 자식 Python UTF-8 출력 지정, 콘솔 로그 ASCII-safe escape | 전체 fixture 재실행 성공, 1쪽 synthetic PDF 생성 |
+
+오류 유형 구분: checker 인수 누락과 crop API 오사용은 코드/도구 호출 오류였습니다. Windows SynthEx 해시는 플랫폼/바이트 처리 문제였으나 원인은 확정되지 않았습니다. Yield-BERT/DRFP 적용 불가와 DS protein residue 기능은 모델/기능 범위 한계입니다. Pro 4의 SynthEx 설명은 검증표에서 확인한 중요한 누락이며 이를 환각이라고 과장하지 않았습니다. 모델 점수와 수율, 특허 실험값과 예측값을 분리하였습니다.
+
+## ⑤ Skill 수정 내용과 사용자 기여
+
+### Skill/프로젝트 이력
+
+- 최초에는 교수님 예시에서 디렉터리와 지원 코드를 참고해 project Skill/결과 구조를 세우되, 예시 Propranolol 실행 결과는 Metoprolol 결과로 재사용하지 않았습니다.
+- 이후 공식 6개 모델의 저장소 커밋, 환경/가중치, 실제 실행/미실행, 원본 출력 경로, 재현 명령을 기록했습니다. 사용자 확인 뒤 Metoprolol을 대상 물질로 사용했습니다.
+- 수율 규칙을 강화해 route/condition rank score를 yield로 부르지 않고, 특허 실험값·공개 데이터 benchmark·부적용 타깃 결과를 구분했습니다.
+- EPI estimated/실측 물성, MOPAC gas-phase descriptor, Discovery Studio 시각화와 RDKit/FreeSASA proxy의 차이를 명시했습니다.
+- reasoning 비교로 Solar Pro 4 max를 교수님 예정 채점 설정과 필수 저자 모델에 맞춰 권장하되, n=1의 작은 task 결과가 max의 일반적 우월성을 증명하지 않는다고 적었습니다.
+- `opencode.jsonc`의 Skill source `./skill`, evidence manifest, 기본 Metoprolol target 처리, 짧은 프롬프트, 최종 보고 경로 및 검증 흐름을 정리했습니다.
+- 최신 수정에서는 checker 누락 인수 재발 방지, Markdown 미생성 조기 중단, DOCX/PDF/20쪽 통합 실행, fixture, HACL evidence update 의무를 추가했습니다.
+
+대표 Git 이력: `0985cda` 프로젝트 관리 시작; `6c11497` Metoprolol evidence/파이프라인; `99cf408` ASKCOS; `3215f1b` MOPAC; `387f0d3` reasoning 준비; `e88d2f7`, `c2ef08c`, `c907996`, `2747a35` 네 셀 비교; `79ca548` Discovery Studio; `7f5296c`, `c16d85a` 하네스/clean clone. 이번 실패 파이프라인 보완과 HACL 문서의 실제 commit ID는 이 문서 작성 시점에 아직 확정되지 않았으며 commit 생성 후 Git 이력으로 확인할 수 있습니다.
+
+### 사용자와 코딩 에이전트의 역할
+
+- 사용자는 요구사항/채점표를 제공하고 승인한 범위, Metoprolol 최종 대상, WSL2 Ubuntu 24.04 계정·sudo 인증·Docker 설치, Discovery Studio 등록/설치/이미지 저장, Solar 비교 실험 승인, OpenCode 최종 보고서 시도, GitHub push 승인과 마감 정보를 제공하였습니다.
+- Codex 에이전트는 실행 코드/Skill/manifest/결과 정규화/분석·시각화/로그/검증을 수행하고, 승인된 CPU 실행과 Solar 비교 실험을 기록했습니다. OpenCode API 인증정보는 읽거나 로그에 쓰지 않았습니다.
+- 사용자가 코딩 에이전트 기능을 독립적으로 어느 정도 수행할 수 있는지는 프로젝트 대리 실행으로 증명되지 않으므로 숙련도 체크는 사용자가 직접 표시해야 합니다.
+
+## ⑥ 학습 성찰에 사용할 근거 사례
+
+- 실제 모델 경로/조건 순위는 특허와 화학 구조를 대조해야 해석할 수 있었고, 순위 점수는 수율이나 실험 증거가 아니었습니다.
+- 수율 모델도 학습한 반응 클래스, 데이터셋, checkpoint에 적용되는지 먼저 확인해야 했습니다. 공식 benchmark를 재현한 것과 새 타깃의 수율을 검증한 것은 다른 결과였습니다.
+- EPI Suite `ESTIMATED` 응답은 측정값이 아니며, 합성 온도·용매·정제 조건을 단독으로 결정할 자료로 쓰지 않았습니다. ASKCOS 일부 온도 단위도 원 응답에서 확인되지 않아 단위를 추측하지 않았습니다.
+- Solar reasoning 비교는 동일 입력의 n=1 소규모 확인이어서 보고서 품질 전체를 일반화하지 않았습니다. OpenCode가 checker를 잘못 호출한 사례로, 생성 후 파일 존재 확인과 CLI 필수 인수 검증이 필요함을 확인하였습니다.
+- Skill과 manifest는 절차와 상태구분을 반복 가능하게 했지만, manifest 통과가 과학적 타당성 또는 전체 모델 재현을 증명하지는 않았습니다.
+- 인용·출처·원본 해시·실행 상태를 남기고, 미실행/실패/시뮬레이션을 숨기지 않는 방식으로 AI 결과의 범위와 윤리를 기록하였습니다.
+
+개인적인 감정이나 실제 체감은 대신 작성하지 않았습니다. 사용자는 위 근거 중 본인의 실제 학습 경험과 일치하는 항목만 선택해 자기 말로 보완해야 합니다.
+
+## ⑦ 코딩 에이전트 숙련도 체크를 위한 증거
+
+아래는 프로젝트 안에서 확인된 작업 사실이지 사용자의 개인 숙련도 판정이 아닙니다. HACL 원 양식의 체크박스는 비워 둡니다.
+
+| 평가 항목 | 프로젝트에서 확인된 사실 | 사용자 체크 |
+|---|---|---|
+| 코딩 에이전트 설치 | `codex-cli 0.177.4` 설치 명령의 버전 결과를 확인했습니다. 사용자가 설치했는지 여부와 직접 수행 역량은 별도 확인되지 않았습니다. | 사용자 기입 |
+| 여러 모델 연결 이해 | OpenCode에서 Solar Pro 4/Mini 4.5 비교 요청을 실행했습니다. Pi/Feynman 설치 및 목록 확인은 실제 API 연결/추론이 아닙니다. | 사용자 기입 |
+| GitHub 프로그램 설치 요청 | 6개 공식 source repository clone과 모델 환경 준비 요청/기록이 있습니다. 기존 data-mining 프로젝트를 만지지 않았습니다. | 사용자 기입 |
+| 실행 결과 검증 | OpenCode에서 Solar Pro 4 max 최종 보고서 생성을 시도하고 manifest를 확인했습니다. checker 인수 누락을 수정했으며, 제출물이 아닌 fixture 세 경우로 중단 게이트 및 전체 변환 경로를 검증했습니다. | 사용자 기입 |
+| Skill 작성·수정 | canonical Skill 및 supporting code를 Codex 에이전트가 작성/수정하였습니다. 사용자가 직접 Skill 코드를 작성했는지는 확인되지 않았습니다. | 사용자 기입 |
+
+## 제출 전 보완/사용자 확인 목록
+
+- HWPX 원 양식 파일을 제공하거나 별도 위치에서 찾아 이 초안의 7개 항목/체크 형식을 맞춥니다.
+- 최종 Solar 보고서를 OpenCode에서 사용자가 직접 생성한 뒤 DOCX/PDF와 실제 페이지 수를 검사합니다. 아직 최종 산출물은 없습니다.
+- HACL의 개인 정보, 자가평가 체크박스, 본인만 기술할 학습 성찰, 최종 확인/날짜/서명을 사용자가 직접 기입합니다.
+- 제출 시점에 GitHub 링크와 원격 SHA, 제출하는 문서 형식을 다시 확인합니다.

@@ -70,17 +70,30 @@ python -m venv .venv/repro-pipeline
 .venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/run_epi_suite_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials --timeout 60 --retries 2
 
 # 보고서 숫자·DOCX/PDF 패키지 검사 명령
-.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/check_numbers.py --report report/<solar_generated_report.md> --dir results/metoprolol
-.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/md_to_docx.py report/<solar_generated_report.md> report/metoprolol_final.docx
-.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/validate_report_package.py --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --require-visuals
+.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
 ```
 
 모델 실행은 모델별 격리 환경·weights·assets와 별도 runner가 필요하다. 해당 방법은 Skill과 환경 파일의 해당 모델 절에 기재하며, 이 위쪽 일반 입력 smoke는 실제 추론이 아니다. WSL Parrot과 ASKCOS 절차는 Ubuntu 24.04/Docker와 CPU 환경을 전제로 한다. SynthEx live 경로는 API credentials/provider를 요구하므로 현재 사용하지 않는다.
 
 ## 보고서 상태 및 제한
 
-그림, 실제 모델 출력, 특허 근거 및 추가 분석자료는 준비됐지만 Solar Pro 4 보고서와 최종 PDF는 생성되지 않았다. DOCX 변환/검증은 지원 문서와 테스트 fixture에서 확인했고, PDF renderer는 현재 발견하지 못했다. 최종 상태를 완료로 표시하기 전에 실제 PDF로 20쪽 이하 검증을 통과해야 한다.
+그림, 실제 모델 출력, 특허 근거 및 추가 분석자료는 준비됐지만 Solar Pro 4 보고서와 최종 PDF는 생성되지 않았다. DOCX 변환은 지원 문서와 synthetic fixture에서 확인했고, Edge headless PDF 렌더링과 실제 쪽수 검증기는 다중 페이지 fixture에서 확인했다. 최종 상태를 완료로 표시하기 전에 실제 PDF로 20쪽 이하 검증을 통과해야 한다.
 
 ## 데이터 및 보안
 
 교수님 예시 추출본과 원본 ZIP, 외부 모델 clone, 환경, credentials, 모델 weight/학습 데이터는 Git에 올리지 않는다. `.gitignore`는 `models/`, `reference/`, `.venv/`, credential paths와 weight/data 확장자를 제외하고 제출용 코드, Skill, 로그, 구조/경로 그림, 결과표, 보고서 문서는 추적하도록 구성했다.
+
+## 최종 제출 상태 및 재현 순서 (2026-12-16 갱신)
+
+- 이전 점검 문구 이후 Edge 기반 PDF 렌더러와 20쪽 검증 fixture를 확인했습니다. 최종 제출 보고서는 아직 생성되지 않았고, 따라서 실제 제출 PDF의 쪽수도 아직 검증되지 않았습니다.
+- 최근 OpenCode의 Solar Pro 4 max 보고서 시도는 근거 manifest 검사를 통과했지만 `check_numbers.py`를 필수 `--report` 및 `--dir` 인수 없이 실행하여 중단되었습니다. 실패 분석은 `logs/solar_final_report_failure_2026-12-16.md`, 재현성은 `report/harness_reproducibility_and_final_report_plan_2026-12-16.md`를 참조하십시오.
+- OpenCode에서 짧은 프롬프트로 Skill을 실행할 수 있도록 기본 대상을 manifest의 Metoprolol로 정했습니다. 명시적으로 다른 물질을 입력하면 별도 입력/근거를 만들어야 하며 Metoprolol 실행 결과를 재사용하면 안 됩니다.
+- 최종 Markdown은 Solar Pro 4 max가 생성해야 합니다. 생성 후 파일이 실제로 존재하고 내용이 비어 있지 않은지 확인한 뒤, 다음 명령이 숫자 점검→DOCX→Edge PDF→구조 및 실제 페이지 수 검증을 순서대로 수행합니다.
+
+```powershell
+.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
+```
+
+- AI 검증로그의 근거와 서술 초안은 `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`에 있습니다. 개인 정보, 자가평가 체크박스, 최종 확인과 서명은 사용자가 직접 작성해야 합니다. 교수님 HWPX 원 양식은 프로젝트/예시 추출 경로에서 발견하지 못했습니다.
+- 프로젝트를 교수님이 확인할 수 있도록 한 눈에 보는 증거 경로표는 `report/submission_file_index_2026-12-16.md`에 정리합니다. 예시 추출본은 참고 전용이며 우리 실행 결과로 인용하지 않습니다.
+- 제출기한: 2026-12-21(월) 오전 9시. 필수 제출물은 GitHub 저장소, Solar Pro 4 작성 DOCX 또는 PDF(20쪽 이하), HACL AI 검증로그입니다.

@@ -42,6 +42,11 @@ def main():
     ap.add_argument("--no-integers", action="store_true", help="정수는 확인하지 않는다")
     args = ap.parse_args()
 
+    if not args.report.is_file():
+        ap.error(f"report file does not exist: {args.report}")
+    if not args.dir.is_dir():
+        ap.error(f"evidence directory does not exist: {args.dir}")
+
     decimals, integers = source_numbers(args.dir)
     rounded = {}
     bad, checked = [], 0

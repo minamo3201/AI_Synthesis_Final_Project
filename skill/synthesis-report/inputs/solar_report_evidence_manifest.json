@@ -21,13 +21,17 @@
     "report/score_coverage_audit_2026-12-16.md",
     "report/additional_analyses_and_harness_review_2026-12-16.md",
     "report/final_skill_readiness_audit_2026-12-16.md",
+    "report/submission_file_index_2026-12-16.md",
     "results/epi_suite_route_materials/analysis.md",
     "results/mopac_metoprolol/summary.json",
     "results/yieldbert_reference_dataset/heldout_metrics.json",
     "results/drfp_reference_dataset/heldout_metrics.json",
     "results/metoprolol/discovery_studio_visualizer_analysis.md",
     "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py",
+    "skill/synthesis-report/scripts/finalize_report.py",
+    "skill/synthesis-report/scripts/test_finalize_report_pipeline.py",
     "report/harness_reproducibility_and_final_report_plan_2026-12-16.md",
+    "logs/solar_final_report_failure_2026-12-16.md",
     "skill/synthesis-report/harnesses/pi-upstage.models.template.json"
   ],
   "reference_only_local_files": [
