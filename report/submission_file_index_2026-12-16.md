@@ -31,13 +31,17 @@
 | Solar reasoning 실험 점수/그래프 | `report/solar_reasoning_comparison_2026-12-16.md`, `report/solar_reasoning_comparison_2026-12-16.png`, `logs/solar_reasoning_comparison_2026-12-16/` |
 | 실행, 실패, 원인 및 보완 | `logs/` 전체; 특히 `logs/solar_final_report_failure_2026-12-16.md` |
 
-## 이미지, 예시 자료와 생성할 제출물
+## 이미지, 예시 자료와 제출물
 
 - `results/metoprolol/figures/`에는 Discovery Studio 원본 캡처, 검증 사본, 여백 정리본 및 기존 구조 그림이 함께 있습니다. `*_report.png`는 문서 배치용 파생 이미지이고 원본을 대체하지 않습니다.
 - `logs/pdf_fixtures/`와 `.cache/report-pipeline-fixture-*/`의 테스트 문서는 renderer/검증기 확인용 synthetic fixture입니다. 프로젝트 결과나 최종 보고서가 아닙니다. `.cache/`는 `.gitignore` 대상입니다.
 - 교수님 예시의 추출본은 로컬 `reference/ai_synthesis_final_project_example/`에 보존되어 있고 Git에 올리지 않습니다. 원본 ZIP과 `AI 검증로그 양식_코딩에이전트용.hwpx` 파일은 현재 프로젝트/추출 폴더에서 찾지 못했습니다. 예시의 Propranolol 결과를 Metoprolol 실행 결과로 인용하지 않습니다.
-- 필수 최종 파일 경로는 `report/metoprolol_final.md`, `report/metoprolol_final.docx`, `report/metoprolol_final.pdf`입니다. 현재 세 파일은 아직 없습니다. Markdown은 Solar Pro 4 max가 작성해야 하며, 이후 `finalize_report.py`가 파생 형식 및 실제 PDF 20쪽 이하를 검사합니다.
+- 최종 파일은 `report/metoprolol_final.md`, `report/metoprolol_final.docx`, `report/metoprolol_final.pdf`이며 실제 생성되어 있습니다. PDF 12쪽 및 패키지 형식 검증은 통과했습니다. 내용 감사에서 제출 전 수정이 필요한 중대한 오류를 발견했으므로 현재 상태는 **NOT READY**입니다. 오류, 해시와 수정 경로는 `logs/final_report_quality_audit_2026-12-16.md`를 참조합니다. 보고서 문안은 직접 수정하지 않았으며 수정된 Skill로 Solar Pro 4 max가 재생성해야 합니다.
 - HACL 기록 준비물은 `logs/HACL_AI_verification_evidence.md`와 `logs/HACL_AI_verification_draft.md`입니다. 기본정보, 경험에 대한 개인 진술, 숙련도 자기평가, 최종 확인과 서명은 사용자가 직접 보완합니다.
+
+## 최종 보고서 감사 기록
+
+사용자는 OpenCode Solar Pro 4 max에서 `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.`를 입력하여 세 파일을 생성했습니다. PDF 12쪽, 이미지 4개, 표 21개, 문단 178개이며 validator가 통과했습니다. 의미 감사에서 AiZynth 경로 SMILES와 시약명이 일치하지 않는 오류, OpenCode/PDF 상태를 잘못 설명한 문장, 공식 모델 URL 누락이 발견되어 제출을 보류합니다. 숫자 checker가 표시한 183건은 자료 의미와 단위별로 별도 감사했으나 checker exit 1 자체는 성공으로 간주하지 않았습니다. 추가 Solar API 호출은 하지 않았습니다.
 
 ## Git 제출 범위
 

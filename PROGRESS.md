@@ -4,7 +4,17 @@ Updated: 2026-12-16 (Asia/Seoul)
 
 ## 현재 상태
 
-최종 분석 대상은 사용자가 확정한 Metoprolol free base(입력 구조에 입체화학 지정 없음)이다. 모델 증거·그림·Skill·재현 및 문서 검증 파이프라인을 준비했다. Solar Pro 4 최종 보고서는 현재 지시에 따라 호출하지 않았다.
+최종 분석 대상은 사용자가 확정한 Metoprolol free base(입력 구조에 입체화학 지정 없음)이다. 사용자가 OpenCode Solar Pro 4 max의 최소 프롬프트로 최종 보고서 세 파일을 생성했다. PDF 형식 검사는 12쪽으로 통과했으나 사후 의미 감사에서 화학 구조명 오류, 오래된 실행 상태 문장, 6개 모델 공식 URL 누락을 발견하여 현재 산출물은 제출용으로 NOT READY이다. 이 감사에서는 추가 Solar API를 호출하지 않았고 본문을 수정하지 않았다.
+
+## 최종 보고서 생성 및 사후 감사 (2026-12-16)
+
+- 사용자가 OpenCode 1.19.6에서 `upstage/solar-pro4`, reasoning `max`로 `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.`를 입력했다. 세 파일 생성 성공. Session `ses_d8249db71ffeLccnC5jP3sncez`; input 206,842, output 14,927, reasoning 6,799, cache-read 3,998,400 tokens; 표시 비용 $0.3280278; 315.948초. Provider request count/청구액은 미확인.
+- 파일 무결성: MD 35,946 bytes / SHA-256 `182d4e7d708fb377bf8bbb8add47a82cc6ecddad5760257bb8792350776f3636`; DOCX 236,404 bytes / `7b8d99cad14af03399ac8ec2b65c94ab8e737eaf40c7d93f8aa53a79bd063450`; PDF 745,819 bytes / `e4040e852f1436d7cb47aaf1514a754e2e85e9bc5970052afbb3c5d3fb23073e`.
+- `validate_report_package.py` 통과: PDF 12쪽, images=4, tables=21, paragraphs=178. 페이지 제한/문서 구조 검증이며 과학적 정확성 검증은 아니다.
+- `check_numbers.py`는 235 occurrence 중 183개를 근거 검색 실패로 표시(exit 1). 원천 자료를 의미/단위/분자/단계 기준으로 대조했고 수치 불일치는 확인하지 못했지만, checker의 실패를 성공 처리하거나 우회하지 않았다. 22개는 장/절/표 번호, 8개는 명령/절차/제한값이었다. 상세 분류와 source scope 및 정규식 한계는 `logs/final_report_quality_audit_2026-12-16.md` 참조.
+- 중대 내용 갭: AiZynth route의 `O=C(OO)c1cccc(Cl)c1`을 “chloroacetic acid peroxide”로 잘못 명명; OpenCode inference 미실행 및 PDF 미렌더라는 stale 문장; 여섯 공식 모델 저장소 URL 누락. 현재 보고서는 제출하지 말 것. Skill에 구조-이름 검증, 직접 공식 URL/출처, 현재 산출물 상태 확인 지침을 추가했다. Solar 재생성은 사용자가 수정 Skill을 확인한 뒤 직접 수행해야 한다.
+- `logs/HACL_AI_verification_evidence.md`와 `logs/HACL_AI_verification_draft.md`에 성공 생성, 토큰/비용/시간, validator 및 내용 audit를 추가했다. 사용자 이름/학번, 숙련도 체크, 최종 확인/서명은 사용자 입력 대상이다.
+- 최종 감사 및 파일 목록: `logs/final_report_quality_audit_2026-12-16.md`, `report/submission_file_index_2026-12-16.md`. 보안 검사와 로컬 commit/push는 문서 갱신 후 수행한다.
 
 ## 완료 및 검증한 작업
 

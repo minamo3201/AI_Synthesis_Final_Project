@@ -1,0 +1,184 @@
+확인한 수치 235개, 근거를 찾지 못한 수치 183개
+  55줄  0.98655  ← | 경로 상태 점수 | 0.98655 | 수율·확률이 아니며 경로 순위 점수임 |
+  59줄  0.0  ← | 반응 분류 라벨 | Unrecognized (0.0) | 모델이 해당 반응 유형을 인식하지 못함 |
+  73줄  4.1  ← ### 4.1 ASKCOS Context Recommender
+  83줄  2.717  ← | 반응물 1 | Epichlorohydrin (ClCC1CO1), 양 2.717 (원본 단위 미확인) |
+  85줄  48.576  ← | 추가 agent 1 | O (물), 양 48.576 (원본 단위 미확인) |
+  86줄  1.418  ← | 추가 agent 2 | O[Na] ( 수산화나트륨 유래), 양 1.418 (원본 단위 미확인) |
+  87줄  323.395  ← | 온도 (원시 값) | 323.395 (단위 미확인 — °C로 가정하지 않음) |
+  88줄  0.05562  ← | 순위 점수 | 0.05562 (조건 순위 지표, 수율 아님) |
+  96줄  4.715  ← | 반응물 1 | Isopropylamine (CC(C)N), 양 4.715 (원본 단위 미확인) |
+  99줄  347.139  ← | 온도 (원시 값) | 347.139 (단위 미확인) |
+  100줄  0.27417  ← | 순위 점수 | 0.27417 (조건 순위 지표, 수율 아님) |
+  104줄  4.2  ← ### 4.2 Parrot
+  114줄  1.224  ← | 순위 점수 | −1.224 (순위 지표, 수율 아님) |
+  122줄  1.2225  ← | 순위 점수 | −1.2225 (순위 지표, 수율 아님) |
+  124줄  4.3  ← ### 4.3 모델 조건 비교와 특허 문헌
+  128줄  323.40  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  1.224  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  50  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  50  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  60  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  80  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  128줄  98  ← | Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydr
+  129줄  347.14  ← | Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isop
+  129줄  1.2225  ← | Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isop
+  129줄  95  ← | Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isop
+  129줄  96  ← | Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isop
+  137줄  5.1  ← ### 5.1 Yield-BERT
+  145줄  4.209542  ← | MAE | 4.209542 percentage points |
+  146줄  0.948237  ← | R² | 0.948237 |
+  147줄  0.948535  ← | 체크포인트 저장 평가 R²(참고) | 0.948535 |
+  148줄  32.710  ← | 학습 수율 평균 | 32.710% |
+  149줄  27.162  ← | 학습 수율 표준편차 | 27.162% |
+  150줄  188  ← | 테스트 건수 | 1,188 |
+  152줄  5.2  ← ### 5.2 DRFP
+  154줄  577  ← DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며,
+  154줄  225  ← DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며,
+  158줄  20.804731  ← | MAE | 20.804731 percentage points |
+  159줄  0.231522  ← | R² | 0.231522 |
+  160줄  26.362973  ← | 기준선 MAE (상수 예측) | 26.362973 percentage points |
+  161줄  0.062333  ← | 기준선 R² | −0.062333 |
+  165줄  5.3  ← ### 5.3 수율 출처 구분 요약
+  169줄  80  ← | US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약
+  169줄  98  ← | US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약
+  169줄  95  ← | US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약
+  169줄  96  ← | US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약
+  170줄  0.98655  ← | AiZynthFinder 경로 점수 | 모델 순위 점수 (수율 아님) | 0.98655 (경로 상태 점수) |
+  171줄  0.05562  ← | ASKCOS 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: 0.05562; Step 3: 0.27417 |
+  171줄  0.27417  ← | ASKCOS 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: 0.05562; Step 3: 0.27417 |
+  172줄  1.224  ← | Parrot 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: −1.224; Step 3: −1.2225 |
+  172줄  1.2225  ← | Parrot 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: −1.224; Step 3: −1.2225 |
+  184줄  1.45  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  50  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  50  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  60  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  60  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  80  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  184줄  98  ← 4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량
+  188줄  95  ← Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 9
+  188줄  96  ← Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 9
+  213줄  2.0  ← MOPAC 23.2.6(conda-forge, Apache-2.0)을 WSL2 Ubuntu 24.04.5 CPU에서 실행해 경로 관련 5종 중성 분자의 기체상 P
+  219줄  124.68954  ← | Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.01
+  219줄  8.786  ← | Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.01
+  219줄  0.246  ← | Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.01
+  219줄  4.011  ← | Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.01
+  219줄  0.09361  ← | Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.01
+  220줄  71.04949  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  220줄  9.019  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  220줄  0.008  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  220줄  0.348  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  220줄  0.09726  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  220줄  23  ← | 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0
+  221줄  25.12150  ← | Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |
+  221줄  10.784  ← | Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |
+  221줄  0.506  ← | Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |
+  221줄  3.211  ← | Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |
+  221줄  0.06998  ← | Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |
+  222줄  15.25455  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  222줄  9.290  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  222줄  3.591  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  222줄  1.681  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  222줄  0.07571  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  222줄  13  ← | Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |
+  223줄  74.01297  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  223줄  8.672  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  223줄  0.389  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  223줄  0.911  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  223줄  0.09558  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  223줄  31  ← | Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389
+  237줄  116.15  ← | 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |
+  237줄  152.53  ← | 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |
+  237줄  97.97  ← | 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |
+  237줄  125.25  ← | 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |
+  238줄  362.44  ← | 끓는점 BP (상압) | 362.44°C | — |
+  239줄  2.877  ← | 25°C 증기압 | 2.877×10⁻⁷ mmHg | — |
+  239줄  25  ← | 25°C 증기압 | 2.877×10⁻⁷ mmHg | — |
+  241줄  116.15  ← MP 추정값(116.15°C)이 25°C보다 높아 중성 자유 염기가 상온에서 고체일 가능성을 시사하지만, 이는 모델 추정에서의 추론이며 **실측 상태 판정이 아니
+  241줄  25  ← MP 추정값(116.15°C)이 25°C보다 높아 중성 자유 염기가 상온에서 고체일 가능성을 시사하지만, 이는 모델 추정에서의 추론이며 **실측 상태 판정이 아니
+  247줄  47.05  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  247줄  248.39  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  247줄  41  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  247줄  45  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  247줄  42  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  247줄  125  ← | 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인)
+  248줄  58.39  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  248줄  57.2  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  248줄  57.26  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  248줄  123.37  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  248줄  116.05  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  248줄  116.85  ← | Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP
+  249줄  67.46  ← | Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검
+  249줄  289.15  ← | Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검
+  249줄  190  ← | Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검
+  249줄  20  ← | Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검
+  250줄  83.69  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  250줄  101.20  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  250줄  47.27  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  250줄  32.85  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  250줄  17.5  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  250줄  14.4  ← | Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편
+  251줄  89.16  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  87.40  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  66.97  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  82.35  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  0.4  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  1.8  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  251줄  15.4  ← | Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |
+  252줄  146.26  ← | Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |
+  252줄  439.86  ← | Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |
+  252줄  100.02  ← | Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |
+  252줄  0.04  ← | Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |
+  253줄  101.00  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  97.15  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  39.35  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  64.65  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  0.3  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  3.9  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  253줄  25.3  ← | Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |
+  259줄  50  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  50  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  60  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  41  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  45  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  116  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  259줄  117  ← - 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP
+  260줄  82.35  ← - 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82
+  260줄  32.85  ← - 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82
+  262줄  13  ← - 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)
+  262줄  80  ← - 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)
+  268줄  10.1  ← ### 10.1 Discovery Studio Visualizer
+  286줄  10.2  ← ### 10.2 RDKit/FreeSASA 정적 표면 노출 proxy
+  309줄  11.1  ← ### 11.1 하네스 환경 및 발견 상태
+  319줄  11.2  ← ### 11.2 Solar Pro 4 reasoning 비교 실험 (참고)
+  327줄  0.012294  ← | Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |
+  327줄  33  ← | Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |
+  327줄  276  ← | Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |
+  327줄  926  ← | Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |
+  336줄  12.1  ← ### 12.1 실패한·미룬 항목
+  347줄  12.2  ← ### 12.2 모델 출력의 해석 한계
+  356줄  12.3  ← ### 12.3 외부 의존성 (GitHub clone만으로 재현 불가)
+  373줄  13.1  ← ### 13.1 환경 준비
+  377줄  13.2  ← ### 13.2 입력 준비 (모델 미실행)
+  385줄  13.3  ← ### 13.3 AiZynthFinder (실제 경로 검색)
+  392줄  100  ← --iteration-limit 100 --time-limit 120 --timeout-grace 30 --max-transforms 6
+  392줄  120  ← --iteration-limit 100 --time-limit 120 --timeout-grace 30 --max-transforms 6
+  392줄  30  ← --iteration-limit 100 --time-limit 120 --timeout-grace 30 --max-transforms 6
+  397줄  13.4  ← ### 13.4 ASKCOS (실제 조건 추론)
+  406줄  13.5  ← ### 13.5 Parrot (실제 조건 순위)
+  409줄  1800  ← wsl -d Ubuntu-24.04 -- bash -lc 'cd /mnt/c/Users/<user>/AI_Synthesis_Final_Project && sour
+  414줄  13.6  ← ### 13.6 Yield-BERT / DRFP
+  423줄  13.7  ← ### 13.7 EPI Suite (공공 서비스)
+  426줄  60  ← python skill/synthesis-report/scripts/run_epi_suite_batch.py --input skill/synthesis-repor
+  430줄  13.8  ← ### 13.8 RDKit/FreeSASA 정적 SASA proxy
+  438줄  13.9  ← ### 13.9 최종 보고서 파이프라인 (Solar Pro 4 생성 후)
+  445줄  120  ← .venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/md_to_edge_pdf.py repo
+  446줄  20  ← .venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/validate_report_packag
+  449줄  20  ← 예 검색을 통과했으며(5페이지 fixture 통과, 21페이지 fixture 거부), 실제 최종 보고서 PDF는 아직 렌더링되지 않았다. 위 명령은 Markdow
+  457줄  0.98655  ← **합성 경로**는 AiZynthFinder 4.4.1 CPU 검색으로 3단계 상위 경로를 얻었고, 상위 경로는 4개 전구체 모두 스톡 표시, 경로 상태 점수 0
+  461줄  80  ← **수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Ha
+  461줄  98  ← **수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Ha
+  461줄  95  ← **수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Ha
+  461줄  96  ← **수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Ha
+  463줄  116.15  ← **물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery
+  463줄  362.44  ← **물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery

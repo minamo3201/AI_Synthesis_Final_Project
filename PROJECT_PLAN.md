@@ -2,7 +2,7 @@
 
 ## 목표
 
-Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율 적용성 분석, 제출용 Skill과 코드, 근거가 추적되는 결과물 및 Solar Pro 4가 작성할 최종 한국어 DOCX/PDF를 준비한다. 최종 보고서 문장은 Solar Pro 4를 통해서만 생성한다. 현재 사용자 지시에 따라 Solar Pro 4는 호출하지 않는다.
+Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율 적용성 분석, 제출용 Skill과 코드, 근거가 추적되는 결과물 및 Solar Pro 4가 작성할 최종 한국어 DOCX/PDF를 준비한다. 최종 보고서는 사용자가 OpenCode의 Solar Pro 4 max에서 생성했다. 형식 검증은 통과했으나 사후 내용 감사에서 중대한 오류가 발견되어 수정 Skill로 재생성하는 단계가 남아 있다. 이 감사자는 Solar API를 호출하거나 본문을 편집하지 않는다.
 
 ## 단계와 상태
 
@@ -16,8 +16,8 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 | 6 | 구조·경로 그림 | 부분 완료 | 구조/경로/descriptor 그림, DS Ball and stick/CPK 원본 및 report crop 제공. 최종 보고서 배치/실제 PDF 검사 대기 |
 | 7 | Skill·일반화·자동화 | 부분 완료 | `prepare_target.py`의 Aspirin 실제 AiZynthFinder, Paracetamol input-only smoke. 전체 6모델 general pipeline은 검증되지 않음; Metoprolol evidence builder 전용 |
 | 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
-| 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | Markdown→DOCX 및 Edge PDF 변환/20쪽 fixture 검증 완료. 실제 최종 산출물은 Solar Pro 4 대기 |
-| 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md`, `report/final_skill_readiness_audit_2026-12-16.md`; 최종 보고서/PDF 전 |
+| 9 | DOCX/PDF 생성·20쪽 검사 | 형식 검증 완료; 내용 보완 대기 | Solar-authored Markdown/DOCX/PDF 존재. PDF 12쪽, images=4, tables=21, paragraphs=178; validator 통과. 의미 감사의 중대 오류로 보고서 재생성 필요 |
+| 10 | 채점 기준 자체 감사 | 부분 완료, 최종 내용 보완 필요 | 기존 audit과 `logs/final_report_quality_audit_2026-12-16.md`; 시약 구조명 오류, 상태 문장 및 공식 URL 누락 발견 |
 | 11 | Local commit and conditional GitHub push | Complete | Security scan passed; five cumulative commits pushed to origin/main; remote SHA matched local `2747a355dbd6fca86994092e2f7e191578f372b6`. |
 | 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
 
@@ -85,3 +85,12 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [x] Re-ran clean-clone input/Skill checks and RDKit/FreeSASA; .gitattributes preserves MOPAC raw-file hashes and both derived output hashes matched tracked originals.
 - [ ] User will generate the final Solar Pro 4 max report directly in OpenCode. Then run `finalize_report.py` and confirm actual PDF page count <=20; this agent must not call Solar or write final prose.
 - [x] Add and fixture-test fail-fast report finalization; document the prior checker argument failure and build HACL evidence/draft files.
+
+## Post-generation final audit (2026-12-16)
+
+- [x] User-generated Solar Pro 4 max Markdown/DOCX/PDF files verified present and SHA-256 recorded. PDF format validator passed at 12 pages with 4 images, 21 tables, and 178 paragraphs.
+- [x] Audited the 183 checker flags by evidence category and source meaning/units. No value disagreement found in those source comparisons, but `check_numbers.py` remains exit 1 and must not be bypassed.
+- [x] Identified material content problems: peroxide structure/name mismatch in the AiZynth route, stale OpenCode/PDF status statements, and absent official URLs for all six source models.
+- [x] Updated canonical Skill, README, PROGRESS, submission index, HACL evidence/draft, and quality audit. Report prose was not edited; no further Solar API call occurred.
+- [ ] User regenerates with corrected Skill using Solar Pro 4 max and reviews source URLs, chemical identity, execution statuses, and number meanings; rerun package validation after an approved/authorized run.
+- [ ] User completes HACL personal fields, self-assessment, final confirmation, and signature; then submit the corrected document and repository link.

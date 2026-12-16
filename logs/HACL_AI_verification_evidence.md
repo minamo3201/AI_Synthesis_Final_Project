@@ -11,7 +11,7 @@
 |---|---|---|---|
 | Codex CLI | `codex-cli 0.177.4` 설치 확인 | CLI 버전 명령만 확인했습니다. 프로젝트의 개별 명령을 Codex CLI로 직접 호출했다는 로그는 확인되지 않았습니다. 이 작업 공간의 코딩 에이전트는 Codex로 사용되었으나, 실제 백엔드 배포 모델 ID/빌드 표시는 제공되지 않아 미확인으로 남겼습니다. | `codex.cmd --version`; 현재 시스템/대화의 모델 메타데이터는 정확한 API 모델 ID를 노출하지 않았습니다. Git author `Codex (AI Synthesis Project)`는 커밋 작성자 식별값이지 모델 버전 증거가 아닙니다. |
 | OpenCode | 1.19.6 | Solar 비교 검증용 실제 모델 호출 4회: Mini 4.5 high/max, Pro 4 high/max 각 1회. 이후 Pro 4 max 최종 보고서 생성 시도 관련 세션 2개가 확인되었습니다. | `report/solar_reasoning_comparison_2026-12-16.md`, `logs/solar_reasoning_comparison_2026-12-16/`, `logs/solar_final_report_failure_2026-12-16.md`. 인증 키는 확인/복사/기록하지 않았습니다. |
-| Solar Pro 4 | OpenCode model `upstage/solar-pro4`; max 비교 셀에서 reasoning `max` | 소규모 JSON 비교 1회 실행 및 최종보고서 생성 관련 실제 세션에서 사용되었습니다. 최종 Markdown 저장과 제출물 생성은 실패/미완료입니다. | 비교 실험 및 OpenCode 세션 기록. 모델 카탈로그의 버전은 `solar-pro4` 식별자이며 응답의 세부 snapshot은 요청 당시 provider 메타데이터로만 확인됩니다. |
+| Solar Pro 4 | OpenCode model `upstage/solar-pro4`; reasoning `max` | 소규모 JSON 비교 1회와 사용자가 수행한 최종 보고서 생성 1회에서 실제 호출하였습니다. 세 산출물은 생성되고 형식 검증을 통과했으나 본 감사에서 제출 전 중대 내용 오류를 발견하였습니다. | `logs/final_report_quality_audit_2026-12-16.md`; OpenCode sanitized session export 및 사용자가 확인한 결과. 세부 snapshot은 provider 메타데이터 범위입니다. |
 | Solar Mini 4.5 | `upstage/solar-mini-4-5` | high 1회, max 1회 소규모 JSON 비교 검증에 사용하였습니다. 최종 보고서 저자로 사용하지 않았습니다. | 위 reasoning comparison 보고서 및 실행별 `.run.json`. |
 | Pi | `@mariozechner/pi-coding-agent 0.73.1` | Skill 등록 확인 및 사용자 인증 없이 오프라인 custom-model list 확인만 하였습니다. Solar 추론 호출은 없었습니다. | `.agents/skills/synthesis-report/SKILL.md`, `skill/synthesis-report/harnesses/pi-upstage.models.template.json`; `.cache/pi-upstage-template-validation/`의 일회성 로컬 확인은 Git 제외입니다. |
 | Feynman | `0.5.85` | 설치/doctor 확인만 하였습니다. provider 0개, 인증 모델 0개였으며 Solar Pro 4는 Pro-class ID 차단으로 실제 호출하지 않았습니다. | `report/harness_reproducibility_and_final_report_plan_2026-12-16.md`; 공식 설정 문서는 Pro-class 모델 ID 거부를 명시합니다. |
@@ -19,7 +19,7 @@
 
 ### OpenCode 최종 보고서 관련 두 세션 메타데이터
 
-두 세션 모두 `summary.files=0`, `additions=0`, `deletions=0`이었고 최종 산출물 파일은 존재하지 않습니다.
+아래 두 세션은 2026-12-16의 선행 실패 세션이며, 후속 성공 세션과 구분합니다. 선행 세션의 실패를 최종 보고서 생성 결과로 오인하지 않습니다.
 
 | OpenCode session | 모델 메타데이터 | 입력/출력/추론 토큰 | provider 보고 비용 | 확인된 결과 |
 |---|---|---:|---:|---|
@@ -28,11 +28,16 @@
 
 두 세션 합계는 입력 348,645, 출력 4,185, reasoning 678, provider 보고 비용 `$0.2086083`입니다. 이는 두 세션을 단순 합산한 것이며 단일 최종보고서 호출의 사용량이나 청구서가 아닙니다. OpenCode 정보에는 cache read 토큰도 기록되어 있습니다. 개인 정보와 임의의 명령 본문은 저장본에 남기지 않았습니다.
 
+### 최종 보고서 성공 세션
+
+사용자는 OpenCode에서 `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.`라는 최소 프롬프트로 Solar Pro 4 max를 호출하였다고 확인하였습니다. OpenCode 1.19.6, 모델 `upstage/solar-pro4`, reasoning `max`; session `ses_d8249db71ffeLccnC5jP3sncez`; 입력 206,842, 출력 14,927, reasoning 6,799 tokens, cache-read 3,998,400 tokens, OpenCode/provider 표시 비용 `$0.3280278`, 실행 315.948초(약 5분 16초)였습니다. 실제 호출 수의 별도 provider telemetry는 확인할 수 없습니다. 산출물 세 개는 디스크에서 확인했고 사용자가 성공을 보고하였습니다. 검증은 형식 통과를 뜻하며 내용상 제출 승인을 뜻하지 않습니다. 세부 해시 및 오류는 `logs/final_report_quality_audit_2026-12-16.md`에 기록하였습니다.
+
 ## ② 입력 프롬프트 요약
 
 - 실제 사용자 입력의 범위: 프로젝트 관리 지침과 채점 기준, 공식 모델 6개 설치/실행 요청, 모델 결과 검증, Metoprolol 선정 확인, WSL2/Docker/Discovery Studio 관련 사용자 직접 수행, Solar reasoning 비교 승인, 추가 분석, 최종 보고서 실패 해결, HACL AI 검증로그 작성과 최종 push 요청을 포함하였습니다. 대화 원문은 Git에 복사하지 않았습니다.
 - Solar 비교 실험에 실제 사용한 프롬프트: `logs/solar_reasoning_comparison_2026-12-16/`의 동일한 JSON 검증 프롬프트와 11개 입력 파일 스냅샷을 기준으로 하였습니다. 이는 최종 보고서 프롬프트가 아닙니다.
 - 최종 보고서 생성을 위해 사용자가 앞으로 사용할 최소 프롬프트: **“skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.”**입니다. 이것은 향후 사용 예정 문구이며, OpenCode sanitized export가 사용자 메시지 본문을 가려 실제 실패 세션에서 글자 단위로 동일하게 입력되었는지는 미확인입니다.
+- 후속 성공 실행에서는 사용자가 위 최소 프롬프트를 실제로 입력하였다고 확인하였습니다. 따라서 프롬프트의 성공 사용은 확인되었으며, 과거 실패 세션 입력과의 동일성은 계속 미확인입니다.
 - 실제 실패 세션 제목은 보고서/SKill 기반 요청을 나타냈고 `synthesis-report` Skill을 호출한 사실이 확인되었습니다. sanitized export 정책상 세부 사용자 프롬프트 텍스트는 노출하지 않았습니다.
 - 설치/분석 프롬프트의 세부 내용은 이 문서에서 요약하였으며, 확인 가능한 모델실험 프롬프트와 reasoning 비교 프롬프트는 위 실행별 기록을 참조합니다.
 
@@ -120,6 +125,17 @@
 ## 제출 전 보완/사용자 확인 목록
 
 - HWPX 원 양식 파일을 제공하거나 별도 위치에서 찾아 이 초안의 7개 항목/체크 형식을 맞춥니다.
-- 최종 Solar 보고서를 OpenCode에서 사용자가 직접 생성한 뒤 DOCX/PDF와 실제 페이지 수를 검사합니다. 아직 최종 산출물은 없습니다.
+- 과거 준비 단계에는 최종 산출물이 없었으나, 2026-12-16 사용자가 보고서를 생성하고 12쪽 형식 검증을 완료하였습니다. 사후 내용 오류와 다음 조치는 아래 “최종 보고서 생성 후 추가 기록”에 갱신하였습니다.
 - HACL의 개인 정보, 자가평가 체크박스, 본인만 기술할 학습 성찰, 최종 확인/날짜/서명을 사용자가 직접 기입합니다.
 - 제출 시점에 GitHub 링크와 원격 SHA, 제출하는 문서 형식을 다시 확인합니다.
+
+## 최종 보고서 생성 후 추가 기록 (2026-12-16)
+
+- 사용자는 OpenCode 1.19.6에서 Solar Pro 4 max를 선택하고 최소 프롬프트 `skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.`를 입력하여 최종 보고서를 생성하였습니다. 프로젝트 대화에서 실행 문구와 성공을 사용자가 확인하였습니다.
+- 세 파일이 실제 존재합니다: `report/metoprolol_final.md` (35,946 bytes), `.docx` (236,404 bytes), `.pdf` (745,819 bytes). SHA-256은 `logs/final_report_quality_audit_2026-12-16.md`에 기록하였습니다.
+- 성공 세션 metadata: `upstage/solar-pro4`, `max`, session `ses_d8249db71ffeLccnC5jP3sncez`, 입력 206,842 / 출력 14,927 / reasoning 6,799 / cache-read 3,998,400 tokens, 표시 비용 `$0.3280278`, 315.948초. 별도 provider telemetry로 확인 가능한 API request count 및 실제 청구액은 미확인입니다.
+- `validate_report_package.py`는 PDF 12쪽(제한 20쪽), 4개 이미지, 21개 표, 178개 문단으로 `passed: true`를 반환하였습니다. 이는 형식 검증이며 내용상 정확성 검증과 구분합니다.
+- 의미 기반 감사에서 수치 주장을 AiZynthFinder raw output, ASKCOS raw response, Parrot output, Yield-BERT/DRFP 별도 benchmark, US6252113B1, MOPAC summary, EPI Suite response/analysis 및 reasoning logs와 대조하였습니다. `check_numbers.py`는 235개 숫자를 검사하고 183개를 근거 없음으로 표시하였습니다. 그중 22개는 절/표 번호, 8개는 명령·절차·제한 수치이며, 나머지는 checker의 제한된 evidence root, 부호/쉼표 정규화, 또는 의미·단위 판별 부재와 연관되었습니다. 원천 자료에서 의미·단위·대상·단계까지 대조한 수치 불일치는 발견하지 못했습니다. Checker exit 1을 통과로 표시하거나 우회하지 않았으며 자동 `finalize_report.py`는 실패 상태로 남습니다. 상세 분류와 한계는 품질 감사 로그에 기록하였습니다.
+- 중대 내용 오류: AiZynth 경로 SMILES `O=C(OO)c1cccc(Cl)c1`에 보고서가 “chloroacetic acid peroxide”라고 잘못 이름 붙였습니다. 이는 chloroperoxybenzoic acid 계열 구조이며 이름과 구조가 불일치합니다. OpenCode 추론 미실행이라는 문장과 최종 PDF 미렌더 문장도 실제 생성 상태와 모순됩니다. 6개 모델의 공식 저장소 URL 역시 최종 보고서에서 빠졌습니다. 본 감사자는 보고서 본문을 수정하지 않았습니다.
+- Skill에는 구조-이름 확인, 공식 저장소/원문 링크, 현재 산출물 상태 확인, 숫자 checker의 범위와 실패 처리 규칙을 보완하였습니다. 이 감사 단계에서 추가 Solar API를 호출하지 않았습니다.
+- 제출 준비 판정은 `NOT READY`입니다. 사용자는 수정된 Skill로 Solar Pro 4 max 보고서를 재생성하고 재감사해야 하며, HACL 양식의 기본정보·체크박스 자기평가·최종 확인·서명도 직접 확인해야 합니다.

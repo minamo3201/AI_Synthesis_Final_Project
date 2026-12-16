@@ -22,6 +22,12 @@ OpenCode 프로젝트 설정은 `./skill`을 Skill source로 등록한다. 사�
 
 선택 입력: 비교 목적, 이미 알고 있는 반응 단계, 제외할 시약 또는 공급 제한. 입력 구조가 파싱되지 않거나 물질명과 구조가 일치하지 않으면 분석을 진행하지 말고 `results/<slug>/failures.md`에 기록한다.
 
+## 반응물 이름과 구조 확인
+
+- 경로에 포함된 모든 전구체·시약의 SMILES를 원자/작용기 수준에서 검토하고, 표시 이름이 실제 구조와 일치하는지 source record 또는 구조 변환으로 확인한다. 모델이 반환한 이름을 SMILES 확인 없이 복사하지 않는다.
+- 모델의 atom-mapped 반응과 반응 방향을 확인해 전구체 생성 단계가 화학적으로 무엇을 하는지 구분한다. 반응 template 분류가 `Unrecognized`면 생성물·시약 identity 및 반응 유형을 별도로 검토하고, 미확인인 경우 이름을 추정하지 않는다.
+- 예: `O=C(OO)c1cccc(Cl)c1`은 chloroperoxybenzoic acid 계열의 구조이므로 이를 chloroacetic acid peroxide라고 부르면 안 된다. 이름은 모델 텍스트보다 확인된 구조를 따른다.
+
 # 결과 폴더
 
 분석 대상별 산출물은 `results/<slug>/` 아래에 둔다.
@@ -95,7 +101,7 @@ The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig hel
 
 # 보고서 생성
 
-보고서에는 물질 선정 근거, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 경로 및 단계별 조건, 적용 가능한 수율 결과, 결과 비교, 한계와 실패, 재현 절차를 포함한다. 근거가 없는 문장은 미확인으로 표시하거나 제외한다. 그림은 구조식과 반응 경로가 읽히는 크기로 만들고 본문에서 설명한다.
+보고서에는 물질 선정 근거, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 경로 및 단계별 조건, 적용 가능한 수율 결과, 결과 비교, 한계와 실패, 재현 절차를 포함한다. 표와 본문에서 각 모델의 정확한 공식 저장소 URL을 클릭 가능한 링크로 제공하고, URL·branch·commit·환경·실행 방법을 연결한다. 실험값 및 물성 비교에는 가능한 한 직접 확인할 수 있는 특허·NIST·정부·공급자 원문 링크를 붙이고, 공급자/편찬값을 peer-reviewed 측정값처럼 표현하지 않는다. 근거가 없는 문장은 미확인으로 표시하거나 제외한다. 그림은 구조식과 반응 경로가 읽히는 크기로 만들고 본문에서 설명한다.
 
 최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
 
@@ -116,7 +122,7 @@ python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthe
 
 Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
 
-보고서 생성 전에는 근거 manifest, 모델/체크포인트 커밋, 인용, 구조·경로·조건·추가분석 자료를 확인한다. `check_numbers.py`는 Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않음을 확인한 뒤에만 실행한다. DOCX 구조/그림과 실제 렌더된 PDF 쪽수≤20을 검증한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 오류가 나면 원고를 손으로 고치는 대신 Skill/근거/실행 코드를 개선한다.
+보고서 생성 전에는 근거 manifest, 모델/체크포인트 커밋, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 보고서 문안을 쓰기 전 현재 작업 시점의 결과 파일을 확인하고, 과거 preflight 기록의 “아직 생성되지 않음/렌더되지 않음” 같은 상태 문장을 그대로 복사하지 않는다. 완성본이 실제로 존재하는 상태라면 그 상태와 모순되는 문장을 쓰지 않는다. `check_numbers.py`는 Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않음을 확인한 뒤에만 실행한다. 이 스크립트는 `--dir` 내부에서 같은 숫자를 찾는 presence checker일 뿐이며 의미, 단위, 부호, 열거형/명령 숫자, 외부 evidence 경로를 완전히 검증하지 않는다. 보고서의 주장마다 원천 파일을 찾아 의미·부호·단위·분자/반응 단계가 맞는지 검토한다. `check_numbers.py`가 수치를 표시하면 숫자 일치만으로 통과/오류를 판정하지 말고, 검토 범위·결과·미해결 항목을 숫자 감사 로그에 남긴다. 검증기/최종화 스크립트가 숫자 감사 실패를 이유로 중단하면 이를 우회하지 않는다. DOCX 구조/그림과 실제 렌더된 PDF 쪽수≤20을 검증한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 오류가 나면 원고를 손으로 고치는 대신 Skill/근거/실행 코드를 개선한다.
 
 # 추가 분석
 
@@ -188,7 +194,7 @@ The helper writes temporary HTML and an isolated Edge profile under ignored `.ca
 
 ## Controlled reasoning-test observations (2026-12-16)
 
-All four approved one-call JSON evidence checks used identical frozen inputs. Scores were Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each configuration has n=1, so results are limited to this small task and do not establish general quality. The two Pro responses omitted that the official SynthEx offline demo is simulated and not live target inference; Mini max included this distinction. Across all calls: 133125 input, 3822 output, 22309 reasoning, 159256 total tokens; provider-reported cost $0.0425183. Recommend Pro 4 max for the final report because the project requires Pro 4 authorship and the professor will use max reasoning. Mini max tied for the highest observed score with Mini high, but is not the required report author. The current Skill strengthens the missed SynthEx requirement. Details: `report/solar_reasoning_comparison_2026-12-16.md` and per-run logs. The final report has not been generated.
+All four approved one-call JSON evidence checks used identical frozen inputs. Scores were Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each configuration has n=1, so results are limited to this small task and do not establish general quality. The two Pro responses omitted that the official SynthEx offline demo is simulated and not live target inference; Mini max included this distinction. Across all calls: 133125 input, 3822 output, 22309 reasoning, 159256 total tokens; provider-reported cost $0.0425183. Recommend Pro 4 max for the final report because the project requires Pro 4 authorship and the professor will use max reasoning. Mini max tied for the highest observed score with Mini high, but is not the required report author. The current Skill strengthens the missed SynthEx requirement. Details: `report/solar_reasoning_comparison_2026-12-16.md` and per-run logs. Historical status before the user’s final generation attempt: report not yet generated; always check current files and `PROGRESS.md` before describing report status.
 
 PDF renderer stress tests passed for a synthetic five-page fixture with four tables, embedded structure images, page breaks and preserved chemical-symbol code points; the 20-page validator rejected a 21-page fixture for the expected reason. These are renderer/validator fixtures only, not a submitted report or proof of DOCX/PDF pagination equivalence. Reproducible fixture Markdown is in `logs/pdf_fixtures/`; summary is `logs/pdf_fixture_validation_2026-12-16.json`.
 
@@ -221,7 +227,7 @@ $task = 'skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.'
 opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max
 ```
 
-The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. The current Skill requires an explicit sentence distinguishing the official simulated SynthEx offline demo from live target inference because both Pro 4 test responses omitted it. The final report has not yet been generated.
+The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. The current Skill requires an explicit sentence distinguishing the official simulated SynthEx offline demo from live target inference because both Pro 4 test responses omitted it. Treat any statement here about report-generation status as historical; check current outputs before drafting. A later audit found that the generated report mislabeled the structure `O=C(OO)c1cccc(Cl)c1`, omitted direct official repository hyperlinks, and included stale workflow-status statements. These are material Skill/evidence QA findings: verify reagent identity from structures and source records, provide clickable repository and primary-data URLs, and dynamically reconcile generated artifacts and execution status before final prose.
 
 ## Harness availability and credential boundary (2026-12-16)
 

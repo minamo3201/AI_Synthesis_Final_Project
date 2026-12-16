@@ -1,6 +1,6 @@
 # AI 신약 유기합성학 기말 프로젝트
 
-Metoprolol free base에 대해 합성 경로, 반응 조건, 수율 모델 적용성 및 추가 물성 분석을 재현 가능한 근거와 함께 비교한다. 최종 보고서는 교수님 요구대로 Solar Pro 4가 프로젝트 Skill과 검증 자료를 읽고 생성해야 한다. 현재 Solar Pro 4 호출은 대기 중이다.
+Metoprolol free base에 대해 합성 경로, 반응 조건, 수율 모델 적용성 및 추가 물성 분석을 재현 가능한 근거와 함께 비교한다. Solar Pro 4 max가 최소 프롬프트로 최종 보고서 세 파일을 생성했고 PDF 형식 검증(12쪽)은 통과했다. 사후 내용 감사에서 화학 구조명 오류, 현재 상태 문장 오류 및 공식 모델 URL 누락이 확인되어 제출 가능 상태는 **NOT READY**다. 세부 사항은 `logs/final_report_quality_audit_2026-12-16.md` 참조.
 
 ## 교수님 요구 및 채점 기준
 
@@ -77,18 +77,18 @@ python -m venv .venv/repro-pipeline
 
 ## 보고서 상태 및 제한
 
-그림, 실제 모델 출력, 특허 근거 및 추가 분석자료는 준비됐지만 Solar Pro 4 보고서와 최종 PDF는 생성되지 않았다. DOCX 변환은 지원 문서와 synthetic fixture에서 확인했고, Edge headless PDF 렌더링과 실제 쪽수 검증기는 다중 페이지 fixture에서 확인했다. 최종 상태를 완료로 표시하기 전에 실제 PDF로 20쪽 이하 검증을 통과해야 한다.
+Solar Pro 4 max가 최종 Markdown을 작성했습니다. DOCX/PDF도 생성되었고 PDF 12쪽의 구조 검증이 통과했습니다. 단, 사후 과학·출처 감사에서 중대 오류가 발견되어 현재 제출물은 재생성 및 재검토가 필요합니다. 상세 상태는 아래 최신 감사 절을 따릅니다.
 
 ## 데이터 및 보안
 
 교수님 예시 추출본과 원본 ZIP, 외부 모델 clone, 환경, credentials, 모델 weight/학습 데이터는 Git에 올리지 않는다. `.gitignore`는 `models/`, `reference/`, `.venv/`, credential paths와 weight/data 확장자를 제외하고 제출용 코드, Skill, 로그, 구조/경로 그림, 결과표, 보고서 문서는 추적하도록 구성했다.
 
-## 최종 제출 상태 및 재현 순서 (2026-12-16 갱신)
+## 최종 제출 상태 및 재현 순서 (2026-12-16, 일부 사전 기록은 생성 전 상태)
 
-- 이전 점검 문구 이후 Edge 기반 PDF 렌더러와 20쪽 검증 fixture를 확인했습니다. 최종 제출 보고서는 아직 생성되지 않았고, 따라서 실제 제출 PDF의 쪽수도 아직 검증되지 않았습니다.
-- 최근 OpenCode의 Solar Pro 4 max 보고서 시도는 근거 manifest 검사를 통과했지만 `check_numbers.py`를 필수 `--report` 및 `--dir` 인수 없이 실행하여 중단되었습니다. 실패 분석은 `logs/solar_final_report_failure_2026-12-16.md`, 재현성은 `report/harness_reproducibility_and_final_report_plan_2026-12-16.md`를 참조하십시오.
+- 이 절의 첫 두 bullet은 보고서 생성 전 사전 기록입니다. 최종 파일 상태는 아래 `최종 보고서 파일 및 감사 상태`를 기준으로 확인하십시오.
+- 이전 OpenCode 시도에서 manifest 통과 후 `check_numbers.py` 필수 인수를 누락한 실패가 있었습니다. 이후 사용자가 최소 프롬프트로 최종 보고서를 생성했습니다. 과거 실패는 `logs/solar_final_report_failure_2026-12-16.md`에, 후속 생성의 별도 내용 문제는 `logs/final_report_quality_audit_2026-12-16.md`에 기록했습니다.
 - OpenCode에서 짧은 프롬프트로 Skill을 실행할 수 있도록 기본 대상을 manifest의 Metoprolol로 정했습니다. 명시적으로 다른 물질을 입력하면 별도 입력/근거를 만들어야 하며 Metoprolol 실행 결과를 재사용하면 안 됩니다.
-- 최종 Markdown은 Solar Pro 4 max가 생성해야 합니다. 생성 후 파일이 실제로 존재하고 내용이 비어 있지 않은지 확인한 뒤, 다음 명령이 숫자 점검→DOCX→Edge PDF→구조 및 실제 페이지 수 검증을 순서대로 수행합니다.
+- Solar-authored Markdown 생성 후 아래 `finalize_report.py`는 필수 인수를 전달하여 숫자 검사→DOCX→Edge PDF→구조/페이지 수 검사를 순서대로 수행합니다. 숫자 검사가 실패하면 파이프라인은 중단되며 실패를 우회하지 않습니다. 현 보고서 숫자 검사는 183개 항목을 표시하므로, 원천 대조 및 Skill 개선 후 사용자가 재생성한 보고서를 대상으로 상태를 다시 확인해야 합니다.
 
 ```powershell
 .venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
@@ -97,3 +97,11 @@ python -m venv .venv/repro-pipeline
 - AI 검증로그의 근거와 서술 초안은 `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`에 있습니다. 개인 정보, 자가평가 체크박스, 최종 확인과 서명은 사용자가 직접 작성해야 합니다. 교수님 HWPX 원 양식은 프로젝트/예시 추출 경로에서 발견하지 못했습니다.
 - 프로젝트를 교수님이 확인할 수 있도록 한 눈에 보는 증거 경로표는 `report/submission_file_index_2026-12-16.md`에 정리합니다. 예시 추출본은 참고 전용이며 우리 실행 결과로 인용하지 않습니다.
 - 제출기한: 2026-12-21(월) 오전 9시. 필수 제출물은 GitHub 저장소, Solar Pro 4 작성 DOCX 또는 PDF(20쪽 이하), HACL AI 검증로그입니다.
+
+## 최종 보고서 파일 및 감사 상태 (2026-12-16)
+
+- `report/metoprolol_final.md`, `report/metoprolol_final.docx`, `report/metoprolol_final.pdf`가 존재합니다. 최소 프롬프트 기반 Solar Pro 4 max 생성은 성공하였고 Edge PDF는 12쪽으로 형식 검사를 통과하였습니다.
+- 내용 감사에서 mCPBA 계열 구조의 잘못된 시약명, OpenCode 실행 및 PDF 상태 관련 오래된 설명, 6개 공식 모델 URL 누락을 발견했습니다. 보고서 본문은 직접 수정하지 않았습니다. 수정된 Skill로 사용자가 재생성할 때까지 현재 파일은 제출 권장하지 않습니다.
+- 숫자 checker는 235개 중 183개를 표시하였습니다. 원천별 의미·단위 감사 요약과 checker의 범위 한계는 품질 감사 로그에 기록했습니다. checker 실패를 통과 처리하거나 우회하지 않았습니다.
+- Solar 세션: OpenCode 1.19.6, `upstage/solar-pro4` max; input 206,842, output 14,927, reasoning 6,799, cache-read 3,998,400 tokens; OpenCode 표시 비용 $0.3280278; 315.948초. Provider request count와 청구서 금액은 미확인입니다.
+- HACL 근거 및 서술형 초안: `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`. 개인정보, 자기평가 체크박스, 최종 확인/서명은 사용자가 직접 작성해야 합니다.

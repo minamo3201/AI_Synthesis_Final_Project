@@ -63,3 +63,11 @@ Ask only for: paid/API credentials or account login; administrator/system change
 - Parrot CSV continuation rows omit the reaction SMILES. The project evidence builder carries the last nonblank reaction label forward and includes all 15 ranks per reaction. Keep the source CSV immutable.
 - The evidence builder verifies ASKCOS raw-response hashes and existing MOPAC completion/hash data. Patent experimental yields and model rank scores remain distinct.
 - Markdown→DOCX conversion was smoke-checked on a supporting analysis only using a dedicated ignored `.venv/report-docx`. The target is now confirmed as Metoprolol; Solar Pro 4 final report generation remains prohibited in the current task. No paid API/account action is authorized. Conditional push may proceed after the required audit.
+
+## Final report audit update — 2026-12-16
+
+- The user generated `report/metoprolol_final.md`, `.docx`, and `.pdf` with the minimum prompt in OpenCode Solar Pro 4 max. The PDF has 12 pages and passes the package validator (4 images, 21 tables, 178 paragraphs). This format result does not establish scientific correctness.
+- A semantic audit found a material SMILES/name mismatch for `O=C(OO)c1cccc(Cl)c1`, stale statements that OpenCode inference/PDF rendering had not occurred, and missing direct official repository links for the six models. Do not represent the current report as submission-ready. Do not hand-edit Solar-authored prose; improve Skill/evidence and have the user regenerate it.
+- `check_numbers.py` reports 183 missing numeric-presence matches among 235 occurrences. Trace values to source meaning, units, molecule and reaction step; do not override its failure or describe the checker as passed. See `logs/final_report_quality_audit_2026-12-16.md`.
+- Keep `logs/HACL_AI_verification_evidence.md` and `logs/HACL_AI_verification_draft.md` current through final regeneration and validation. Leave personal details, self-assessment, confirmation and signature to the user.
+- Current files, telemetry and submission status are documented in `README.md`, `PROGRESS.md`, `report/submission_file_index_2026-12-16.md`, and the final report quality audit.
