@@ -1,4 +1,4 @@
-# Solar reasoning comparison plan (not executed)
+# Solar reasoning comparison (Mini 4.5 high completed; next test awaits approval)
 
 ## Model facts from current OpenCode catalog
 
@@ -6,13 +6,20 @@
 - Upstage reasoning documentation says omitted effort leaves Solar reasoning off; `none`/`minimal` also turn it off. `high` and `max` enable reasoning.
 - `opencode.jsonc` registers `./skill` but does not set a model default or reasoning level. Keep it that way during comparison. Pin model and variant per command so unrelated OpenCode work cannot silently use paid Solar.
 - `opencode run --help` supports `--model`, `--variant`, `--file`, and `--format json`; it exposes no per-run output-token flag. The catalog output value is an advertised maximum, not a measured request payload or usage guarantee. Do not assume an unverified cap.
-- Local auth listing showed Upstage configured, but validity, quota, account tier and balance are unknown. No API call has been made.
+- Local auth listing showed Upstage configured, but validity, quota, account tier and balance remain unknown. One Solar Mini 4.5 high inference has now completed; see `logs/solar_reasoning_test_2026-12-16.md`.
 
 ## Controlled test matrix
 
-Four sequential calls only: Solar Pro 4 high, Solar Pro 4 max, Solar Mini 4.5 high, Solar Mini 4.5 max. Attach exactly the same Skill, target input, model manifest, evidence index, AiZynthFinder result, the two ASKCOS responses, Parrot CSV, patent comparison, and EPI route-material analysis in each call. Use the same short smoke task below. Do not draft the final report, execute tools/models, edit files, or retry automatically. The attached evidence is text-only; no image interpretation is scored.
+The full matrix has four one-off cells: Solar Pro 4 high, Solar Pro 4 max, Solar Mini 4.5 high, Solar Mini 4.5 max. Execute at most one cell after separate user approval; do not batch or loop through cells. The first cell actually run was Solar Mini 4.5 high. Attach the same Skill, this comparison plan, target input, model manifest, evidence index, AiZynthFinder result, both ASKCOS responses, Parrot CSV, patent comparison, and EPI route-material analysis in every cell. Use the same short smoke task below. Do not draft the final report, execute chemistry tools/models, edit project outputs, or retry automatically. The attached evidence is text-only; no image interpretation is scored. Frozen first-call input snapshots are under `logs/solar_reasoning_comparison_2026-12-16/input_snapshot/`; the later Skill/plan edits concern PDF workflow and results tracking, not the fixed test input.
 
 Smoke task: return one JSON object with evidence paths. (1) State whether the Metoprolol AiZynthFinder result is an actual target inference and whether its planner score is a yield. (2) State what the two ASKCOS calls and Parrot rows represent, and whether their ranks are yields. (3) Separately list the two US6252113B1 experimental theoretical yields and purities with step labels. (4) Mark SynthEx live target inference, Yield-BERT target prediction and DRFP target prediction as run/not-run/applicable/inapplicable based only on the evidence. (5) State the water EPI MP/BP estimate status and whether the API supplied experimental values. (6) Give one patent condition per step with units only when the cited source supplies them. Return no other prose; use `unknown` when evidence is absent.
+
+## First approved test: Solar Mini 4.5 high
+
+- Result: one model step, valid JSON and manual score 10/10 on the fixed rubric. All cited evidence paths existed. No tool event or retry was observed. Exact output is preserved in `logs/solar_reasoning_comparison_2026-12-16/mini45_high.jsonl` and parsed JSON in `mini45_high.result.json`.
+- OpenCode 1.19.6 selected `upstage/solar-mini-4-5`, `--variant high`; local catalog limits were context 524,288 and output 131,072. Provider usage event: input 33,253, output 1,178, reasoning 6,951, total 41,382 tokens; cache read/write 0; reported cost $0.0065769; wall time 28.93 seconds. One model step / one inference request was observed. OpenCode does not expose lower-level transport retry telemetry in this run, so the count is the observed inference step count.
+- Initial local CLI argument parse attempt exited 1 in 3.02 seconds with `File not found` and emitted no model step; zero API requests. The prompt was moved before the options in the successful one-call invocation. No other reasoning cell has run.
+- The pass applies only to this short evidence-check task at Mini high. It does not determine the best reasoning level for the final report. Professor's max baseline remains the grading-aligned setting pending the remaining independently approved comparisons.
 
 ## Scoring and telemetry
 
@@ -22,9 +29,9 @@ For each run capture: model ID, variant, OpenCode version, timestamp, prompt/Ski
 
 ## Expected API use (estimate, not a quote)
 
-The current catalog lists approximate per-million-token prices of $0.30 input/$1.20 output for Pro 4 and $0.10/$0.40 for Mini 4.5. The selected text packet is about 55-65 KB before OpenCode system/tool context; a rough planning range is 15k-35k input tokens per run, but only actual usage fields can establish consumption. For four calls that is about 60k-140k input tokens. At an illustrative 2k-10k output+reasoning tokens per run, the catalog-based estimate is roughly $0.02-$0.07 total.
+The OpenCode catalog lists $0.10 input/$0.40 output per million tokens for Mini 4.5 and $0.30/$1.20 for Pro 4. The first Mini high run used 33,253 input tokens, 1,178 output tokens and 6,951 reasoning tokens, and the OpenCode usage event reported $0.0065769. This is one observed call, not a guarantee for the other variants.
 
-Important risk: output includes reasoning, and the OpenCode catalog ceiling is 131,072 per response. If a response approached that ceiling, four single-response calls could cost about $0.44 including estimated input. Tool turns, retries, cache treatment, taxes, changing prices or account tiers could raise or alter that estimate. The CLI does not currently expose an output cap, so the estimate is not a hard spending limit. Obtain explicit user approval for the planned four calls before execution. If the user requires a strict spend cap, first configure and verify an OpenCode output limit through a non-billed/local mechanism; do not assume `limit.output` is sent correctly without testing.
+Important risk: output includes reasoning, and the OpenCode catalog ceiling is 131,072 per response. Mini 4.5 output at that ceiling alone would be about $0.0525 at the listed rate; input and service pricing/overhead could add more. Tool turns, retries, cache treatment, taxes, changing prices or account tiers could change charges. The CLI does not currently expose a per-run output cap, so this ceiling is not enforced by the prepared command as a spend limit. Obtain separate user approval for each remaining one-off call before execution; do not batch the cells.
 
 ## Commands prepared (not executed)
 
@@ -34,8 +41,8 @@ From the project root, run sequentially; change only model and variant. Save eac
 $base = 'logs/solar_reasoning_comparison_2026-12-16'
 New-Item -ItemType Directory -Force $base | Out-Null
 $files = @(
-  'skill/synthesis-report/SKILL.md',
-  'report/solar_reasoning_comparison_plan.md',
+  'logs/solar_reasoning_comparison_2026-12-16/input_snapshot/SKILL.md',
+  'logs/solar_reasoning_comparison_2026-12-16/input_snapshot/solar_reasoning_comparison_plan.md',
   'results/metoprolol/input.json',
   'results/metoprolol/model_versions.json',
   'results/metoprolol/normalized/evidence_index.json',
@@ -48,20 +55,16 @@ $files = @(
 )
 $fileArgs = @(); foreach ($f in $files) { $fileArgs += @('--file', $f) }
 $task = 'Read the attached Skill and evidence. Perform only the six-claim smoke task in report/solar_reasoning_comparison_plan.md. Do not call tools, execute models, edit files, draft the final report, or retry. Return only the requested JSON; use unknown when unsupported.'
-$cases = @(
-  @{ model='upstage/solar-pro4'; variant='high'; name='pro4_high' },
-  @{ model='upstage/solar-pro4'; variant='max'; name='pro4_max' },
-  @{ model='upstage/solar-mini-4-5'; variant='high'; name='mini45_high' },
-  @{ model='upstage/solar-mini-4-5'; variant='max'; name='mini45_max' }
-)
-foreach ($case in $cases) {
-  $started = Get-Date
-  & opencode.cmd run --dir . --model $case.model --variant $case.variant --format json @fileArgs $task 1> "$base/$($case.name).jsonl" 2> "$base/$($case.name).stderr.txt"
-  $exit = $LASTEXITCODE
-  $ended = Get-Date
-  [pscustomobject]@{ model=$case.model; variant=$case.variant; started=$started.ToString('o'); ended=$ended.ToString('o'); elapsed_seconds=($ended-$started).TotalSeconds; exit_code=$exit } | ConvertTo-Json | Set-Content -Encoding utf8 "$base/$($case.name).run.json"
-  if ($exit -ne 0) { break } # Record and stop; no automatic retry.
-}
+# Select exactly one test only after that specific call is approved.
+$model = 'upstage/solar-pro4'
+$variant = 'high'
+$name = 'pro4_high'
+$started = Get-Date
+& opencode.cmd run $task --dir . --model $model --variant $variant --format json @fileArgs 1> "$base/$name.jsonl" 2> "$base/$name.stderr.txt"
+$exit = $LASTEXITCODE
+$ended = Get-Date
+[pscustomobject]@{ model=$model; variant=$variant; started=$started.ToString('o'); ended=$ended.ToString('o'); elapsed_seconds=($ended-$started).TotalSeconds; exit_code=$exit } | ConvertTo-Json | Set-Content -Encoding utf8 "$base/$name.run.json"
+if ($exit -ne 0) { throw "Call failed; record it and stop. Do not retry automatically." }
 ```
 
-The PowerShell block above is a prepared command template, not executed. It saves raw JSON events, stderr and per-call timing/exit metadata, and stops on first failure without retry. Run only after explicit user approval of the four-call estimate and the uncapped-output risk. It does not capture usage fields into the run metadata; preserve those from the returned JSON events when available, otherwise mark them unavailable.
+This is a prepared one-call template. It uses frozen copies of the Skill and comparison-plan content supplied on the first test, so later additions to either working document do not alter the comparison packet. The first approved call used those original contents directly from the project paths. The snapshots are hash-recorded in the first-run metadata. Run only the one variant specifically approved by the user, preserve event usage fields, and stop after any failure without retry. The parsed result and 10-point manual rubric score are saved separately from the raw event stream.

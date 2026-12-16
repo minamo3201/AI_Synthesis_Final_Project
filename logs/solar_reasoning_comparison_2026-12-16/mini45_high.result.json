@@ -1,0 +1,94 @@
+{
+  "claim_1_aizynthfinder": {
+    "actual_target_inference": true,
+    "planner_score_is_yield": false,
+    "finding": "Actual CPU target route search returned four candidates; the top route has 3 reactions, 4/4 precursors flagged in stock, and a state score of 0.9865529289315002. This is a search/ranking score, not a yield.",
+    "evidence_paths": [
+      "results/candidate_screening/metoprolol/aizynthfinder.json",
+      "results/metoprolol/model_versions.json",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_2_condition_ranks": {
+    "askcos": "Two actual CPU condition-inference calls for step2 and step3 each returned 10 ranked condition recommendations. Scores and ranks are condition-ranking scores, not yields. Raw temperature and amount units were not confirmed in the API response and are recorded as unknown.",
+    "parrot": "Parrot CSV rows are top-k candidate condition rankings for the reaction blocks; for the two Metoprolol route blocks this is 15 ranks per reaction. Rankings are not yields, and temperature prediction was disabled.",
+    "ranks_are_yields": false,
+    "evidence_paths": [
+      "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+      "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+      "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_3_patent_experimental_values": {
+    "step1_glycidyl_ether_intermediate": {
+      "theoretical_yield": "~80%",
+      "purity": "98% GC",
+      "value_type": "patent experimental"
+    },
+    "step2_metoprolol_base": {
+      "theoretical_yield": "~95%",
+      "purity": "96%",
+      "value_type": "patent experimental"
+    },
+    "source": "US6252113B1 working example",
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/epi_suite_route_materials/analysis.md",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_4_model_status": {
+    "synthx_live_target_inference": {
+      "execution_status": "not_run",
+      "applicability": "not_assessed",
+      "note": "The official offline demo is simulated and is not live target inference; the configured Gemini API path requires a credential and paid service."
+    },
+    "yield_bert_target_prediction": {
+      "execution_status": "not_run",
+      "applicability": "inapplicable",
+      "note": "The available checkpoint/data scope does not support these route reactions; the separate held-out benchmark is not a target prediction."
+    },
+    "drfp_target_prediction": {
+      "execution_status": "not_run",
+      "applicability": "inapplicable",
+      "note": "No target regression prediction run; DRFP is a reaction fingerprint representation, and the separate AZ benchmark is not a target yield prediction."
+    },
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_5_water_epi_suite": {
+    "status": "estimates_returned_but_physically_outlier",
+    "mp_estimate_C": 146.26,
+    "bp_estimate_C": 439.86,
+    "measured_reference": "approximately 0 °C at standard pressure for MP; about 100.02 °C for BP",
+    "api_supplied_experimental_values": false,
+    "note": "Both estimates are physically obvious outliers relative to the measured references; they are screening estimates, not measured state determinations.",
+    "evidence_paths": [
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  },
+  "claim_6_patent_conditions": {
+    "step1": {
+      "condition": "p-(2-methoxyethyl)phenol and epichlorohydrin (~1.45 equiv) in water; heat to ~50 °C; add 50% NaOH (~1.4 equiv) over 3 h as the mixture rises to ~60 °C; stir 1 h",
+      "units_supplied_by_source": [
+        "equiv",
+        "°C",
+        "h"
+      ]
+    },
+    "step2": {
+      "condition": "Combine the epoxide with isopropanol and isopropylamine (3–6 equiv); reflux for 2–5 h",
+      "units_supplied_by_source": [
+        "equiv",
+        "h"
+      ]
+    },
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  }
+}

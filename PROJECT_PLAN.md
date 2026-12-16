@@ -37,3 +37,8 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - Discovery Studio Visualizer 다운로드 페이지는 등록 양식을 요구한다. 개인정보/계정 절차 없이 설치를 진행하지 않았다.
 - Pi/Feynman/OpenCode의 Skill 검색은 확인했지만 실제 모델 응답은 provider 인증이 없어 미실행이다.
 - 최종 보고서는 Solar Pro 4가 Skill을 읽고 생성해야 한다. 명시적 허용 및 사용 가능 상태 이전에는 호출하지 않는다.
+
+## Verified follow-up (2026-12-16)
+
+- The user-approved Solar Mini 4.5 high small JSON test completed once: 33,253 input, 1,178 output, 6,951 reasoning tokens; OpenCode-reported cost $0.0065769; 28.93 s; 10/10 manual rubric. Solar Pro 4 and the other two reasoning cells remain unrun and require individual approval.
+- Edge 159 Markdown-to-PDF fixture conversion and actual PDF page count validation passed (one page; image/table fixture and chemistry symbols checked). Word COM export still times out for an unconfirmed reason. Final report generation and final PDF page count remain pending.

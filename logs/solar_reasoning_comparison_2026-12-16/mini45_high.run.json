@@ -1,0 +1,59 @@
+{
+  "model": "upstage/solar-mini-4-5",
+  "variant": "high",
+  "opencode_version": "1.19.6",
+  "started_utc": "2026-12-16T03:08:28.3568805+00:00",
+  "ended_utc": "2026-12-16T03:08:57.2914252+00:00",
+  "elapsed_seconds": 28.9345447,
+  "exit_code": 0,
+  "api_call_count": "one inference API request observed through one OpenCode model step; underlying transport retry counter unavailable",
+  "provider_id": "upstage",
+  "catalog_context_limit": 524288,
+  "catalog_output_limit": 131072,
+  "model_step_count": 1,
+  "api_request_count_observed": 1,
+  "tool_call_count": 0,
+  "retry_count_observed": 0,
+  "usage": {
+    "total_tokens": 41382,
+    "input_tokens": 33253,
+    "output_tokens": 1178,
+    "reasoning_tokens": 6951,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reported_cost": 0.0065769
+  },
+  "response_validation_status": "pass",
+  "manual_score": 10,
+  "manual_score_max": 10,
+  "input_bundle_bytes": 69242,
+  "pre_api_cli_parse_error": {
+    "occurred": true,
+    "api_requests": 0,
+    "cause": "Prompt placed after --file array and parsed as a file path",
+    "resolution": "Placed prompt before options for the single successful invocation"
+  },
+  "attachment_sha256": {
+    "skill/synthesis-report/SKILL.md": "ae2255a42c47a9cff5d87b30b5f18db0ab52cbdd77047aa3fc931a92d307505d",
+    "report/solar_reasoning_comparison_plan.md": "41af55b4e797837b997642060d76f1526b30c45425f73470475dca0f81a31042",
+    "results/metoprolol/input.json": "1bd9bb8e8e6d80d2ac127ced85bd254aaf69e1d7764aa52a1d07e07a014faffc",
+    "results/metoprolol/model_versions.json": "cebaa61720bfee4b32e5a02089937179da132f3774fa03f79b6b0455e2194145",
+    "results/metoprolol/normalized/evidence_index.json": "3530f20bd3c62eade1ad117b0bd81d91eee2cd076ad9aa1fd5fe3624ee1da2b5",
+    "results/candidate_screening/metoprolol/aizynthfinder.json": "b70fe5f7f4db4826a2af1d28c5e1e094257a04e6795d05ef64d3011c5f86d47f",
+    "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json": "55c1f18f96b3fef4457cd18f4098723ca7de94e116290dcf26f1c370fa7140e4",
+    "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json": "1a41352684da3aa659bd772a06a0286066a435fac27715489b4a2040a41ad51c",
+    "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv": "106c96883dc219f81b1d2e00204ec55fd38a30badebc3c79f4b7ace4af3665bf",
+    "report/metoprolol_model_patent_comparison_2026-12-16.md": "41c986eec8ba0e3ab441fe17c96aa4777a9f2ddacc005446b8fc8e668b3e59ac",
+    "results/epi_suite_route_materials/analysis.md": "ebacf85830c03459b976a8b337d9b352d6fc9c7572cdcf497b20298e5a925326"
+  },
+  "prompt_sha256": "7ab358197e6d39d8401bd440fab47edcb4f8c1f426558ff16b6eaacb799bfbb3",
+  "request_count_basis": "One OpenCode step_start and one step_finish; no tool event or retry event; lower-level provider transport retry telemetry not exposed.",
+  "context_usage_tokens": 33253,
+  "input_bundle_bytes_exact": 69242,
+  "attachment_snapshot_paths": [
+    "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/SKILL.md",
+    "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/solar_reasoning_comparison_plan.md"
+  ],
+  "context_limit_semantics": "OpenCode catalog context maximum, not a per-request context setting; the request used the provider-reported input count recorded in usage.",
+  "detailed_checks": "18/18"
+}

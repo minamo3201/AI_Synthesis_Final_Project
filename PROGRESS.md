@@ -64,3 +64,9 @@ Updated: 2026-12-16 (Asia/Seoul)
 - UTF-8/text audit passed for 254 project text files with no invalid decode, replacement characters, or suspicious question-mark runs; a BOM-marked UTF-16 raw log was decoded without changing it. Target evidence manifest confirmed 44 paths and Metoprolol identity. Full audit: `logs/utf8_audit_2026-12-16.json`; evidence preflight: `logs/report_input_audit_2026-12-16.json`.
 - Upstage Solar Pro 4 and Solar Mini 4.5 high/max comparison is designed in `report/solar_reasoning_comparison_plan.md`; no API call was made. Await user approval after the estimated four-call usage/cost and uncapped-output risk are reviewed.
 - Word opened the DOCX fixture and counted one page, but both automated PDF export methods timed out. No final report or PDF exists; 20-page validation remains unrun. See `logs/final_preflight_2026-12-16.md`.
+
+## Solar Mini 4.5 high first test (2026-12-16)
+
+- One approved small JSON validation request completed with one model step; no tools, retries, final report, or other reasoning tests ran. Reported usage: 33,253 input / 1,178 output / 6,951 reasoning tokens; cost $0.0065769; 28.93 seconds; manual score 10/10. Raw event, parsed JSON, hashes, attempt record and validation are in `logs/solar_reasoning_comparison_2026-12-16/`.
+- An initial local argument parse error made zero API requests and was fixed by placing the prompt before CLI options. Remaining three cells await individual approval.
+- Edge 159 headless PDF generation from a fixture passed the existing PDF package validator at 1 page; the PDF contained one structure image and extracted all tested chemical symbols. Word export timeout root cause remains unknown. No final report or PDF exists.

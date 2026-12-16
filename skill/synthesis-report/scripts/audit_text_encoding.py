@@ -4,7 +4,7 @@ from __future__ import annotations
 import argparse, hashlib, json, re
 from pathlib import Path
 
-TEXT_SUFFIXES={'.md','.py','.json','.csv','.txt','.yaml','.yml','.jsonc','.sh','.log'}
+TEXT_SUFFIXES={'.md','.py','.json','.jsonl','.csv','.txt','.yaml','.yml','.jsonc','.sh','.log'}
 ROOT_FILES={'AGENTS.md','README.md','PROJECT_PLAN.md','PROGRESS.md','opencode.jsonc'}
 SCAN_DIRS=('skill/synthesis-report','report','results','logs','reference/ai_synthesis_final_project_example')
 

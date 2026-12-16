@@ -1,0 +1,161 @@
+---
+name: synthesis-report
+description: 입력한 물질의 SMILES를 바탕으로 AI 합성 경로, 반응 조건, 수율 모델을 검증 가능한 방식으로 실행·정리하고, 근거가 확인된 결과를 구조 그림이 포함된 한국어 합성 보고서로 구성한다.
+---
+
+# 목적
+
+이 Skill은 AI 신약 유기합성학 기말 프로젝트의 재현 가능한 실행 절차와 보고 규칙이다. 실제 모델 출력, 입력, 버전, 체크포인트, 실행 환경을 추적한다. 교수님 예시 결과나 외부 논문의 수치를 이 프로젝트에서 새로 실행한 결과처럼 쓰지 않는다.
+
+# 입력
+
+필수 입력:
+
+| 항목 | 설명 |
+|---|---|
+| 물질명 | 가능하면 일반명과 영문명을 함께 기록한다. |
+| SMILES | RDKit으로 파싱하고 입력 이름과 구조가 일치하는지 확인한다. |
+
+선택 입력: 비교 목적, 이미 알고 있는 반응 단계, 제외할 시약 또는 공급 제한. 입력 구조가 파싱되지 않거나 물질명과 구조가 일치하지 않으면 분석을 진행하지 말고 `results/<slug>/failures.md`에 기록한다.
+
+# 결과 폴더
+
+분석 대상별 산출물은 `results/<slug>/` 아래에 둔다.
+
+```text
+input.json                 검증된 물질명과 SMILES
+model_versions.json        저장소 커밋, 환경, 가중치/데이터 해시, 실행 상태
+raw/                       변경하지 않은 모델 원본 출력
+normalized/                파싱·정규화한 결과와 적용 가능성 판정
+tables/                    비교표와 수치 요약
+figures/                   구조도, 경로도, 성능 그림
+failures.md                실패, 미실행, 원인, 해결 시도
+```
+
+가중치, 학습 자료, 외부 저장소, 가상환경, API 키는 이 결과 폴더나 Git 추적 영역에 복사하지 않는다. 결과 폴더에는 제출에 필요한 파생 출력만 둔다.
+
+# 실행 순서
+
+## 범용 입력 준비
+
+현재 프로젝트 최종 분석 대상은 사용자가 확인한 Metoprolol이다. 다른 물질 입력을 받을 때는 선택된 target을 임의 변경하지 말고 별도 새 작업으로 다룬다.
+
+Python 3.12 환경에 `skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt`를 설치한 후 실행한다.
+
+```powershell
+python skill/synthesis-report/scripts/prepare_target.py --name Aspirin --smiles 'CC(=O)Oc1ccccc1C(=O)O'
+```
+
+`prepare_target.py`는 RDKit으로 SMILES를 파싱하고 canonical SMILES·분자식·분자량을 저장하며 `results/<slug>/` 구조, 2D 구조 그림, 6개 모델 버전/미실행 manifest를 준비한다. 이 명령은 모델을 실행하지 않는다. manifest의 모델 상태는 실제 실행 후 근거 파일과 함께 갱신한다. 기존 폴더를 덮어쓰지 않으며 `--overwrite-input`은 input/manifest/structure만 교체하고 raw 결과에는 손대지 않는다. 출력 경로는 저장소의 `results/` 내부로 제한한다.
+
+Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`에서 원본 실행 파일 경로로 연결한다. 파일을 중복 복사하거나 원본을 편집하지 않는다. `build_metoprolol_evidence.py`는 Metoprolol evidence 전용이며 다른 물질의 분석기로 가장하지 않는다. 각 모델은 전용 runner를 해당 입력과 학습 범위에 맞게 실행한다. ASKCOS/Parrot 조건 추천은 반응 SMILES가 검토된 반응에만 적용한다.
+
+1. 입력 SMILES를 RDKit으로 파싱하고 canonical SMILES 및 입력 검증 결과를 저장한다.
+2. `models/`의 공식 저장소 URL, 브랜치, 커밋을 확인한다. 각 모델의 전용 가상환경과 버전 잠금 파일을 사용한다.
+3. 모델 실행 전 가중치·데이터의 공식 출처, 파일 크기, 해시를 확인한다. 실행 때마다 실제 명령, 날짜, 환경, 입력 파일, 출력 파일, 종료 상태를 로그에 남긴다.
+4. 합성 경로 모델은 AiZynthFinder와 SynthEx를 별도로 실행한다. 후보 경로, 사용된 정책, stock, 검색 설정 및 원본 출력 파일을 보존한다.
+5. 합성 조건 모델은 ASKCOS context recommender와 Parrot의 원본 결과를 각각 보존한다. 추천 점수·순위는 반응 조건의 품질 점수이며 수율이 아니다.
+6. 수율 모델은 실제 반응 SMILES와 반응물·시약·생성물 정보를 사용한다. 모델 학습 범위와 반응 유형이 맞는지 판정하기 전에는 결과를 유효 수율로 제시하지 않는다.
+7. raw 결과를 직접 수정하지 않는다. `normalized/`에 스키마, 단위, 누락값, 적용 가능성, 계산 방법을 기록하고 원본과 연결한다.
+8. 그림과 표는 이 프로젝트의 실제 실행 결과에서 생성한다. 그림 캡션에 데이터 분할·모델·평가 기준을 표시한다.
+9. 수치 검증 스크립트로 표·그림·본문에 쓰인 값이 결과 파일과 일치하는지 확인한다.
+10. 재현 지침, 모델 한계, 실패 원인, 추가 분석 결과를 정리한다. 제출 보고서는 최대 20쪽으로 제한한다.
+
+# 모델 및 적용 범위
+
+| 역할 | 공식 저장소 | 주의 사항 |
+|---|---|---|
+| 합성 경로 | https://github.com/MolecularAI/aizynthfinder | 검색 경로는 stock과 정책 가중치, 검색 설정에 따라 달라진다. |
+| 합성 경로 | https://github.com/schwallergroup/synthex/tree/submission | API 기반 실행 및 비용·자격 증명이 필요한지 확인한다. 승인 없이 유료 API를 사용하지 않는다. |
+| 합성 조건 | https://gitlab.com/mlpds_mit/askcosv2/context_recommender | 조건 추천 결과와 순위를 실험 수율로 해석하지 않는다. |
+| 합성 조건 | https://github.com/wangxr0526/Parrot | 저장소 설정의 학습 데이터 범위와 출력 형식을 기록한다. |
+| 수율 | https://github.com/rxn4chemistry/rxn_yields | 현재 확보된 Yield-BERT checkpoint는 Buchwald–Hartwig HTE에 해당한다. 범위를 벗어난 반응은 적용 불가 또는 진단값으로 표시한다. |
+| 수율 특성 표현 | https://github.com/reymond-group/drfp | DRFP는 반응 fingerprint 표현이다. fingerprint 또는 모델 점수 자체를 수율로 부르지 않는다. |
+
+### Yield inference boundary
+
+The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig held-out benchmark only; it does not accept arbitrary route reactions. Do not run the benchmark adapter and relabel its metrics as a target prediction. The checked-in `run_drfp_yield.py --reaction <reaction-smiles>` can produce diagnostic values from the bundled AZ training split, but the result is not an applicable Metoprolol yield unless reaction class and input components are shown to match that training scope. For the current route, both target yield statuses remain `not_run` / `inapplicable`.
+
+각 실행마다 공식 URL, 브랜치, 전체 커밋 ID, 패키지 버전, Python/OS, 장치, 입력 형식, 출력 형식, 가중치·데이터 식별자와 SHA-256, 실제 실행 상태를 `model_versions.json`에 기록한다.
+
+실행 상태는 `success`, `prediction_failed`, `dependency_missing`, `asset_missing`, `not_run` 중 하나로 표시하고, 예측 실패와 미실행을 구분한다. 오류가 나면 최초 오류 메시지, 원인 조사, 수정 또는 대안, 재실행 결과를 `failures.md` 및 `logs/`에 남긴다.
+
+# 수율 해석 규칙
+
+- 모델 원시 출력, 정규화 점수, 예측 수율, 실험 수율을 서로 구별한다.
+- Yield-BERT는 출력 정규화와 역변환에 학습 분할의 평균·표준편차가 필요할 수 있다. 역변환 방식과 클리핑 여부를 기록한다.
+- 수율은 퍼센트와 퍼센트포인트 오차를 구분해 쓴다.
+- 모델이 학습한 반응 유형, 실험 규모, 데이터 분포와 입력 반응이 맞지 않으면 수치를 유효한 수율로 제시하지 않는다.
+- 평균 기준선 등 비교 기준을 함께 계산하고 표본 수, 분할 방법, MAE/R² 등 지표 정의를 밝힌다.
+- 후보 경로의 조건 모델 순위나 AiZynthFinder 경로 점수를 수율 예측값처럼 사용하지 않는다.
+
+# 보고서 생성
+
+보고서에는 물질 선정 근거, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 경로 및 단계별 조건, 적용 가능한 수율 결과, 결과 비교, 한계와 실패, 재현 절차를 포함한다. 근거가 없는 문장은 미확인으로 표시하거나 제외한다. 그림은 구조식과 반응 경로가 읽히는 크기로 만들고 본문에서 설명한다.
+
+최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
+
+DOCX 변환은 `scripts/md_to_docx.py`로 수행한다. PDF 변환기는 별도 설치가 필요할 수 있다. 두 파일을 생성한 후 `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`를 실행한다. 이 검사는 DOCX 압축/열기, 그림과 표 포함, PDF 실제 페이지 수를 검사한다. PDF 페이지가 없거나 20쪽을 넘으면 제출 상태를 통과로 표시하지 않는다. 현재 컴퓨터에는 확인 가능한 LibreOffice/soffice PDF renderer가 없으므로 최종 PDF 변환 자체는 완료되지 않았다.
+
+EPI Suite Web beta 결과의 파일 identity/metadata만 확인할 때는 `scripts/validate_epi_result.py`를 실행한다. 이 도구는 원본 응답 해시, structured estimate, HTTP 상태 및 degraded 서비스 주의가 metadata와 일치하는지만 확인하며 MPBPWIN의 과학적 정확도를 검증하지 않는다.
+
+EPI Suite로 핵심 반응물·중간체·용매를 요청할 때는 `inputs/epi_suite_route_materials.csv`처럼 `name,role,smiles` 열을 가진 CSV를 준비하고 실행한다.
+
+```powershell
+python skill/synthesis-report/scripts/run_epi_suite_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials --timeout 60 --retries 2
+python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthesis-report/inputs/epi_suite_route_materials.csv --output-dir results/epi_suite_route_materials
+```
+
+요청별 원시응답·헤더·SHA-256·structured metadata를 보존한다. `experimentalValues`가 비어 있으면 추정값만 반환한 것이다. HTTP 성공은 물성 정확도를 뜻하지 않는다. 실측값을 찾으면 물질 동일성, 염/고체형, 압력, 측정법을 맞춰 대조하고, 대조값을 못 찾으면 `미확인`으로 쓴다. MP/BP 추정은 단독으로 상태 판정, 용매 선택, 공정온도 또는 정제법 결정에 사용하지 않는다.
+
+## 최종 보고서 필수 절과 종료 점검
+
+Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
+
+보고서 생성 전 `check_numbers.py`, 구조/경로/조건/추가분석 그림 및 표, 체크포인트·커밋 manifest, 인용, DOCX 열기/그림·표, 실제 PDF 쪽수≤20을 확인한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 변환/검증 오류가 나면 원고를 손으로 고치는 대신 Skill이나 입력 근거를 개선하여 재생성한다. 최종 Solar Pro 4 호출과 제출 생성은 사용자 확인이 필요하다.
+
+# 추가 분석
+
+가능한 경우 OpenCode, Pi, Feynman 등 하네스에서 같은 Skill 입력을 비교한다. MOPAC 계산, EPI Suite의 BP/MP 기반 상태 분석, Discovery Studio Visualizer의 3D 구조·반응물 접근성 분석은 설치·접근 가능성과 실제 실행 여부를 각각 확인한다. 실행하지 못한 도구는 결과를 만들지 말고 미실행 또는 접근 불가로 기록한다.
+
+# 승인 및 보안 경계
+
+관리자 권한이 필요한 시스템 변경, 재부팅, 유료 API, API 키·로그인, 대규모 파일 삭제, Solar Pro 4 최종 보고서 생성, 원격 GitHub push는 사용자 확인 없이 진행하지 않는다. 사용자가 이번 작업에서 명시적으로 승인한 범위는 지시된 보안·권한 조건을 충족한 뒤 수행한다. 현재 지시에 따라 Solar Pro 4는 호출하지 않는다. 로컬 코드·환경·로그·검증은 계속 진행할 수 있다. 기존 데이터마이닝 프로젝트와 교수님 원본 ZIP은 수정하지 않는다.
+
+# 현재 실제 벤치마크 결과 (2026-12-14)
+
+- DRFP 공식 AZ split 0 held-out 결과: `results/drfp_reference_dataset/heldout_metrics.json`. 비교표와 MAE 그림은 같은 폴더에 있다. 이 벤치마크는 약물 경로별 수율 예측이 아니다.
+- Yield-BERT 공식 `FullCV_01_split_2768` checkpoint를 사용해 Buchwald–Hartwig HTE held-out 1,188건을 CPU에서 실행했다. 결과는 `results/yieldbert_reference_dataset/heldout_metrics.json`, 그림은 `benchmark_prediction_scatter.png`다. MAE는 4.209542 percentage points, R²는 0.948237이며 checkpoint의 저장 평가 R² 0.948535는 참고값으로 별도 표시한다.
+- 이 두 실행은 공식 데이터의 벤치마크다. 선택된 약물의 합성 결과로 전용하거나 재해석하지 않는다.
+
+# 2026-12-16 추가 실행 기록
+
+- ASKCOS context recommender source commit `d3422bf7681d6dd62abec214ac2ddbb319d6031f`를 기존 Docker image/weights로 WSL2 CPU에서 실행했다. `/health` 및 README input smoke, Metoprolol glycidylation, epoxide opening 각각의 inference 요청이 성공했고 각 응답은 top-10 조건 목록이다. 원본 request/response/status/hash는 `results/model_smoke_tests/askcos/`에 저장했다.
+- ASKCOS Docker build에서 BuildKit이 `buildx` plugin 부재로 실패했다. project runner가 plugin을 확인해 legacy builder fallback을 선택하도록 수정했고, 이후 이미지 build와 API inference가 성공했다. Docker image/build/service/resource log는 `logs/askcos_docker_*.log`에 남아 있다. 빌드 중 일부 upstream pinned dependency incompatibility 경고가 있었고 service runtime에서 SciPy/NumPy warning도 보였다. 수정은 upstream clone이 아니라 project runner 한정이다.
+- 두 Metoprolol 조건 입력은 `inputs/askcos_metoprolol_step2_fp.json`, `inputs/askcos_metoprolol_step3_fp.json`이다. 비교 표·그림·출력 해시 검증은 `scripts/build_metoprolol_evidence.py`를 사용한다. runner 실행 예: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py` (프로젝트 AiZynthFinder Windows venv에는 RDKit/Matplotlib/Pillow가 준비되어 있음).
+- ASKCOS 및 Parrot 점수는 조건 순위 지표이며 수율이 아니다. ASKCOS 응답 temperature/amount 단위는 API 원본에서 확인하지 못했으므로 unknown으로 기록하고 숫자에 단위를 추정하지 않는다.
+- US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
+- 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 대상 Metoprolol은 사용자에 의해 확정되었다. Solar Pro 4 및 paid API는 호출하지 않는다.
+- 최종 근거자료가 준비되면 Solar Pro 4가 이 Skill과 evidence를 읽고 최종 Markdown 보고서를 생성한다. 최종 문장을 사람이 직접 편집하지 않는다. Solar 생성 후 프로젝트 변환기 `skill/synthesis-report/scripts/md_to_docx.py`로 DOCX를 만들고 `validate_docx_artifact.py`로 이미지/표 존재와 파일 열림을 확인한다. Report converter 환경은 `environments/report-docx-windows.lock.txt`에 고정한다. PDF로 변환한 후 렌더된 페이지 수가 20 이하인지 별도 확인한다. 현재 converter smoke test는 supporting analysis 문서만 사용했고 최종 보고서를 생성하지 않았다.
+
+# Solar Pro 4 final report entrypoint and evidence preflight
+
+For the final Metoprolol submission, the short user request is sufficient only when this Skill is explicitly loaded. In OpenCode, use `@synthesis-report`; its Skill body is the authoritative detailed instruction. Do not ask the user for a long report prompt.
+
+Before drafting, read `skill/synthesis-report/inputs/solar_report_evidence_manifest.json`, then run the read-only checker from the project root:
+
+```powershell
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/validate_report_inputs.py --output logs/report_input_audit_2026-12-16.json
+```
+
+Read the manifest's required files and the evidence paths listed in `results/metoprolol/normalized/evidence_index.json`. Read in this order: (1) `AGENTS.md` and this Skill; (2) target `input.json`, model versions and evidence index; (3) target-specific actual model outputs and run statuses; (4) patent comparison and source; (5) EPI estimates and measurement comparison; (6) MOPAC summary/figures, benchmark metrics, limitations and rubric audit; (7) the extracted professor example README only for format. Never treat the example as project output. Do not read or cite the Aspirin/Paracetamol smoke folders as Metoprolol evidence.
+
+The report target must match `results/metoprolol/input.json`, `model_versions.json`, and the evidence-index target. The input checker fails on identity mismatch, missing required evidence, missing source commit/URL, or cross-target evidence references. It does not validate chemistry, model accuracy, or scientific claims. If it fails, stop and report the missing paths.
+
+Label every item as one of: actual target inference, simulated/offline demo, separate benchmark, patent experimental result, or property estimate. AiZynthFinder search scores and ASKCOS/Parrot rank scores are not yields. SynthEx offline demo is not a live target inference. Yield-BERT/DRFP benchmark values are not Metoprolol predictions. Patent yields/purities are experimental patent values. EPI Suite values are estimates and must be distinguished from measured properties.
+
+Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with inline references to tracked figures and supporting evidence. Include target/SMILES, route and intermediates, conditions with unknown units marked unknown, patent results, model-status/applicability table, yield-scope discussion, additional analyses, limitations, external dependencies and reproducibility. Do not run any model, install anything, call APIs, or create a second report during this drafting pass. Do not run iterative Edit/QA model cycles.
+
+After the single draft, local validation is performed outside the model: `check_numbers.py` is only a numeric-presence check, not semantic proof; inspect any flagged values against the cited source. Convert Markdown to DOCX, render a PDF using Word or an approved renderer, then use `validate_report_package.py` to check the DOCX, figures/table and actual PDF page count <=20. If evidence or conversion fails, stop; fix the source/Skill or conversion pipeline and request one new generation only when authorized. Never claim a page-count pass without a rendered PDF.
+
+For OpenCode, select the exact provider/model and explicit variant on each run; do not depend on a project-wide default. The current CLI advertises a 131072 output ceiling and has no `--max-output-tokens` flag. The selected variant changes reasoning effort, not the documented catalog ceiling. The professor's grading baseline is `max`; treat `high` versus `max` as untested until the controlled comparison in `report/solar_reasoning_comparison_plan.md` is approved and run. Do not label either level as empirically optimal before that comparison. After comparing the four controlled outputs, document the recommendation and evidence here. Before any API run, the user must approve a token/cost estimate.

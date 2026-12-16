@@ -1,6 +1,6 @@
 {
   "status": "pass",
-  "scanned_file_count": 254,
+  "scanned_file_count": 265,
   "invalid_utf8_count": 0,
   "replacement_character_count": 0,
   "suspicious_question_run_count": 0,
@@ -323,6 +323,96 @@
       "question_runs_ge_3": []
     },
     {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/comparison_plan_first_call_snapshot.md",
+      "bytes": 7448,
+      "sha256": "e5f637f64de85c1127b5adb86ec612e17ce010271fb072584b0c8e1e9dfad9fc",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/SKILL.md",
+      "bytes": 20840,
+      "sha256": "ae2255a42c47a9cff5d87b30b5f18db0ab52cbdd77047aa3fc931a92d307505d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/solar_reasoning_comparison_plan.md",
+      "bytes": 7515,
+      "sha256": "41af55b4e797837b997642060d76f1526b30c45425f73470475dca0f81a31042",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.jsonl",
+      "bytes": 5630,
+      "sha256": "dc232bc546da71104ae6ac87c494cd6f915eeb08183266ba0fa0c50dbbbb09a1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.prompt.txt",
+      "bytes": 394,
+      "sha256": "17a00cbd7d52d8e4516aebac29fe83504daba90a7eab31a64981b86900f54a8f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.result.json",
+      "bytes": 4398,
+      "sha256": "1147658256a3bd307546257361e50dcd4e5342fa219e684256ae33d24ae3d72d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.run.json",
+      "bytes": 3417,
+      "sha256": "f1e2e8e1aa9ddc72716111e65dc377c3830b8ede90ccbac077882e12054be59c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.validation.json",
+      "bytes": 2517,
+      "sha256": "f9bc3f301b02bc0d843c72069cd1958fa5b41a89ada2f35e9dd51ce82ab24a3d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_test_2026-12-16.md",
+      "bytes": 4808,
+      "sha256": "ea8c253aa79a490d553867f2754b0aaae3fdcfb7689b0e4a5c4267b4a3a0fcac",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
       "path": "logs/synthex_demo_2026-12-15.md",
       "bytes": 4060,
       "sha256": "c9781b18bcc199a9018efbda24fc98c966ec792f66d9d62e139c47434d25aa1f",
@@ -414,8 +504,8 @@
     },
     {
       "path": "PROGRESS.md",
-      "bytes": 8593,
-      "sha256": "95d88506f381146024e91d9194c3a9ea18d59eea1566e0a44fb1d792d8519b3d",
+      "bytes": 9451,
+      "sha256": "d0c0eecdde07c9a9f7ba9d35fc0662b2204f58f5d5054ac7d7ae1b123ec2d34f",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -423,8 +513,8 @@
     },
     {
       "path": "PROJECT_PLAN.md",
-      "bytes": 4478,
-      "sha256": "09e50cf7099170a8a2aecdb3d6e541a31ebf5245a0b24824c3871f4fca6f6cc6",
+      "bytes": 5074,
+      "sha256": "088ba599d1b3c62f8c79ed0917bc3a12d70f9233121c181ea02c6996992fc00a",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -774,8 +864,8 @@
     },
     {
       "path": "report/solar_reasoning_comparison_plan.md",
-      "bytes": 7515,
-      "sha256": "41af55b4e797837b997642060d76f1526b30c45425f73470475dca0f81a31042",
+      "bytes": 9062,
+      "sha256": "938ebc2213453659114f73ee41e40c03e646c992295ace5c6ccf5fee9d307c26",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -1989,8 +2079,8 @@
     },
     {
       "path": "skill/synthesis-report/scripts/audit_text_encoding.py",
-      "bytes": 2921,
-      "sha256": "5a119379ba27b2a684e397dae5b02924cdbc169d2e81245c2a82c0111cabfa20",
+      "bytes": 2930,
+      "sha256": "09f0f74b922b06cd5181ffc9196c103d86d2cb4d4f104d7065928341ce9b0f58",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -2063,6 +2153,15 @@
       "path": "skill/synthesis-report/scripts/md_to_docx.py",
       "bytes": 9424,
       "sha256": "288dea406a7145313fc5206b21d350b46cdd20b214fecce2a816efe653d81ba3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/md_to_edge_pdf.py",
+      "bytes": 7784,
+      "sha256": "1681e4e079562bc7c30772d8a901b4c9b08964863e0ba1b1f9f3e576418e8e0c",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -2286,8 +2385,8 @@
     },
     {
       "path": "skill/synthesis-report/SKILL.md",
-      "bytes": 20840,
-      "sha256": "ae2255a42c47a9cff5d87b30b5f18db0ab52cbdd77047aa3fc931a92d307505d",
+      "bytes": 23016,
+      "sha256": "0f0ee77e6127ceb0d832aa08569f993c65778a074000424e9c305cf48b746408",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
