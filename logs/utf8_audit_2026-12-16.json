@@ -207,8 +207,8 @@
     },
     {
       "path": "logs/final_preflight_2026-12-16.md",
-      "bytes": 6246,
-      "sha256": "546a082b4e8bdd7bd1cec8193bd0a684c5feb649d2dedd815ce9066eb1344936",
+      "bytes": 6456,
+      "sha256": "9a97b4daa71f018c8142dda5ef8a46a2d9187af91fa9d3ce300aeb3d70aa567b",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,
@@ -774,8 +774,8 @@
     },
     {
       "path": "report/solar_reasoning_comparison_plan.md",
-      "bytes": 7467,
-      "sha256": "698c094944e5b5e76beb8f83a7f5c9c45e93c3bd78e284d185945166bcfb4786",
+      "bytes": 7515,
+      "sha256": "41af55b4e797837b997642060d76f1526b30c45425f73470475dca0f81a31042",
       "encoding": "utf-8-sig",
       "strict_text_decode": true,
       "replacement_character_count": 0,

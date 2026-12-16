@@ -35,6 +35,7 @@ $base = 'logs/solar_reasoning_comparison_2026-12-16'
 New-Item -ItemType Directory -Force $base | Out-Null
 $files = @(
   'skill/synthesis-report/SKILL.md',
+  'report/solar_reasoning_comparison_plan.md',
   'results/metoprolol/input.json',
   'results/metoprolol/model_versions.json',
   'results/metoprolol/normalized/evidence_index.json',
