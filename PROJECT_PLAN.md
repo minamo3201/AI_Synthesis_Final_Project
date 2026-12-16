@@ -47,3 +47,8 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 - Mini 4.5 high and Pro 4 high small JSON tests are complete with identical frozen inputs; manual rubric scores are 10/10 and 9/10. Pro missed only the simulated SynthEx offline-demo versus live-inference distinction. Token, cost, timing, exact model and settings are in the per-run JSON records. Both max tests remain pending separate approval; no final report was generated.
 - PDF fixture verification passed for five pages with four tables, structure images, explicit page breaks and tested chemical-symbol code points. The 21-page boundary fixture was rejected by the <=20 validator. Reproducible source fixtures are under `logs/pdf_fixtures/`; final PDF validation must run on the actual generated submission pair.
+
+## Solar Pro 4 max reasoning cell (2026-12-16)
+
+- Approved Pro 4 max test completed once on identical frozen inputs. Score 9/10; the SynthEx offline-demo versus live-inference distinction was again omitted. Mini 4.5 max remains pending separate approval.
+- Three observed calls cumulatively used 114,734 tokens with $0.034707 reported cost. Final report and final PDF remain pending. Edge renderer stress procedure is now recorded in the Skill and tracked fixtures/logs.

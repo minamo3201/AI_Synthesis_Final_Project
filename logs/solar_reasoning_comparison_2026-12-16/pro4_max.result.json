@@ -1,0 +1,70 @@
+{
+  "claim_1": {
+    "aizynthfinder_is_actual_target_inference": true,
+    "planner_score_is_yield": false,
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/candidate_screening/metoprolol/aizynthfinder.json"
+    ]
+  },
+  "claim_2": {
+    "askcos_step2_represents": "actual CPU condition inference request; 10 ranked condition entries; scores are not yields",
+    "askcos_step3_represents": "actual CPU condition inference request; 10 ranked condition entries; scores are not yields",
+    "parrot_rows_represent": "actual CPU candidate condition prediction; 15 ranked entries per reaction; rankings are not yields",
+    "ranks_are_yields": false,
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+      "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+      "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv"
+    ]
+  },
+  "claim_3": {
+    "step1_glycidyl_ether": {
+      "theoretical_yield_percent": 80,
+      "gc_purity_percent": 98,
+      "label": "US6252113B1 glycidyl ether intermediate"
+    },
+    "step2_metoprolol_base": {
+      "theoretical_yield_percent": 95,
+      "purity_percent": 96,
+      "label": "US6252113B1 metoprolol base"
+    },
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  },
+  "claim_4": {
+    "synthex_live_target_inference": "not_run",
+    "synthex_applicable": "not_assessed",
+    "yield_bert_target_prediction": "not_run",
+    "yield_bert_applicable": "inapplicable",
+    "drfp_target_prediction": "not_run",
+    "drfp_applicable": "inapplicable",
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/metoprolol/normalized/evidence_index.json",
+      "results/yieldbert_reference_dataset/heldout_metrics.json",
+      "results/drfp_reference_dataset/heldout_metrics.json"
+    ]
+  },
+  "claim_5": {
+    "water_epi_mp_estimate_celsius": 146.26,
+    "water_epi_bp_estimate_celsius": 439.86,
+    "estimate_status": "EPI Suite web beta MPBPWIN v1.44 returned selected estimates; both water MP/BP are physically obvious outliers; estimate only, not measured",
+    "api_supplied_experimental_values": false,
+    "evidence_paths": [
+      "results/epi_suite_route_materials/analysis.md",
+      "results/epi_suite_metoprolol/raw_response.json"
+    ]
+  },
+  "claim_6": {
+    "step2_patent_condition": "epichlorohydrin, aqueous 50% NaOH; temperature ~50 to ~60 °C (source-supplied units)",
+    "step3_patent_condition": "isopropylamine in isopropanol, reflux 2-5 h (source-supplied units: h, solvent name; temperature as reflux descriptor)",
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  }
+}

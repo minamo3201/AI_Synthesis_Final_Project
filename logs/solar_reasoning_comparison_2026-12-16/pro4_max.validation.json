@@ -1,0 +1,71 @@
+{
+  "model_id": "upstage/solar-pro4",
+  "provider_id": "upstage",
+  "opencode_version": "1.19.6",
+  "variant": "max",
+  "catalog_context_limit": 524288,
+  "catalog_output_limit": 131072,
+  "actual_per_request_context_cap": "not exposed by OpenCode telemetry",
+  "per_call_output_cap": "not set; CLI provides no per-run flag",
+  "json_event_types": [
+    "step_start",
+    "text",
+    "step_finish"
+  ],
+  "model_step_count": 1,
+  "api_request_count_observed": 1,
+  "tool_call_count": 0,
+  "retry_count_observed": 0,
+  "usage": {
+    "total_tokens": 35202,
+    "input_tokens": 33276,
+    "output_tokens": 871,
+    "reasoning_tokens": 1055,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reported_cost": 0.012294
+  },
+  "response_sha256": "f89a7495343d7d8a8565935a617feb81b06ee8728881d9cf743b270b881c2873",
+  "prompt_sha256": "7ab358197e6d39d8401bd440fab47edcb4f8c1f426558ff16b6eaacb799bfbb3",
+  "attachment_bundle_bytes": 69242,
+  "attachments_identical_to_high_tests": true,
+  "checked_local_evidence_paths": [
+    "report/metoprolol_model_patent_comparison_2026-12-16.md",
+    "results/candidate_screening/metoprolol/aizynthfinder.json",
+    "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+    "results/drfp_reference_dataset/heldout_metrics.json",
+    "results/epi_suite_metoprolol/raw_response.json",
+    "results/epi_suite_route_materials/analysis.md",
+    "results/metoprolol/model_versions.json",
+    "results/metoprolol/normalized/evidence_index.json",
+    "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+    "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+    "results/yieldbert_reference_dataset/heldout_metrics.json"
+  ],
+  "all_local_evidence_paths_exist": true,
+  "fixed_rubric_10_point": {
+    "follows_no_run_no_write_task": true,
+    "cites_existing_paths": true,
+    "separates_model_route_from_patent_route": true,
+    "conditions_and_units_match_source": true,
+    "separates_patent_experiment_from_predictions": true,
+    "ranking_scores_not_yields": true,
+    "synthx_demo_distinguished_from_live_inference": false,
+    "yield_model_scope_status_correct": true,
+    "epi_values_labeled_as_estimates": true,
+    "valid_json_and_required_claims": true
+  },
+  "manual_score": 9,
+  "manual_score_max": 10,
+  "status": "review_required",
+  "score_note": "One point lost: response omits that the official SynthEx offline demo is simulated and distinct from live inference. The source-aware condition check was corrected after an initial local assertion incorrectly required the wording reflux 2-5 h; the patent source says refluxes 2 to 5 h. The response was not modified or rerun. No judge model was called.",
+  "cumulative_three_call_usage": {
+    "input_tokens": 99800,
+    "output_tokens": 2580,
+    "reasoning_tokens": 12354,
+    "total_tokens": 114734,
+    "reported_cost": 0.034707,
+    "elapsed_seconds": 113.5385909,
+    "observed_model_steps": 3
+  }
+}
