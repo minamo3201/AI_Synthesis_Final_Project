@@ -14,7 +14,7 @@ Updated: 2026-12-16 (Asia/Seoul)
 - `check_numbers.py`는 235 occurrence 중 183개를 근거 검색 실패로 표시(exit 1). 원천 자료를 의미/단위/분자/단계 기준으로 대조했고 수치 불일치는 확인하지 못했지만, checker의 실패를 성공 처리하거나 우회하지 않았다. 22개는 장/절/표 번호, 8개는 명령/절차/제한값이었다. 상세 분류와 source scope 및 정규식 한계는 `logs/final_report_quality_audit_2026-12-16.md` 참조.
 - 중대 내용 갭: AiZynth route의 `O=C(OO)c1cccc(Cl)c1`을 “chloroacetic acid peroxide”로 잘못 명명; OpenCode inference 미실행 및 PDF 미렌더라는 stale 문장; 여섯 공식 모델 저장소 URL 누락. 현재 보고서는 제출하지 말 것. Skill에 구조-이름 검증, 직접 공식 URL/출처, 현재 산출물 상태 확인 지침을 추가했다. Solar 재생성은 사용자가 수정 Skill을 확인한 뒤 직접 수행해야 한다.
 - `logs/HACL_AI_verification_evidence.md`와 `logs/HACL_AI_verification_draft.md`에 성공 생성, 토큰/비용/시간, validator 및 내용 audit를 추가했다. 사용자 이름/학번, 숙련도 체크, 최종 확인/서명은 사용자 입력 대상이다.
-- 최종 감사 및 파일 목록: `logs/final_report_quality_audit_2026-12-16.md`, `report/submission_file_index_2026-12-16.md`. 보안 검사와 로컬 commit/push는 문서 갱신 후 수행한다.
+- 최종 감사 및 파일 목록: `logs/final_report_quality_audit_2026-12-16.md`, `report/submission_file_index_2026-12-16.md`. 보안 검사 후 커밋 `25da7fc98f173d4c25e43634b8b616ef484d11d4`를 origin/main에 push했으며 원격/로컬 SHA가 일치했고 working tree는 clean이었다.
 
 ## 완료 및 검증한 작업
 

@@ -91,7 +91,7 @@
 - `opencode.jsonc`의 Skill source `./skill`, evidence manifest, 기본 Metoprolol target 처리, 짧은 프롬프트, 최종 보고 경로 및 검증 흐름을 정리했습니다.
 - 최신 수정에서는 checker 누락 인수 재발 방지, Markdown 미생성 조기 중단, DOCX/PDF/20쪽 통합 실행, fixture, HACL evidence update 의무를 추가했습니다.
 
-대표 Git 이력: `0985cda` 프로젝트 관리 시작; `6c11497` Metoprolol evidence/파이프라인; `99cf408` ASKCOS; `3215f1b` MOPAC; `387f0d3` reasoning 준비; `e88d2f7`, `c2ef08c`, `c907996`, `2747a35` 네 셀 비교; `79ca548` Discovery Studio; `7f5296c`, `c16d85a` 하네스/clean clone. 이번 실패 파이프라인 보완과 HACL 문서의 실제 commit ID는 이 문서 작성 시점에 아직 확정되지 않았으며 commit 생성 후 Git 이력으로 확인할 수 있습니다.
+대표 Git 이력: `0985cda` 프로젝트 관리 시작; `6c11497` Metoprolol evidence/파이프라인; `99cf408` ASKCOS; `3215f1b` MOPAC; `387f0d3` reasoning 준비; `e88d2f7`, `c2ef08c`, `c907996`, `2747a35` 네 셀 비교; `79ca548` Discovery Studio; `7f5296c`, `c16d85a` 하네스/clean clone. 최종 보고서와 사후 감사 기록은 `25da7fc98f173d4c25e43634b8b616ef484d11d4`로 커밋되어 당시 origin/main과 SHA가 일치하였습니다.
 
 ### 사용자와 코딩 에이전트의 역할
 
