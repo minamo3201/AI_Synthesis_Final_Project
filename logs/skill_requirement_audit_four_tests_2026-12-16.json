@@ -1,0 +1,27 @@
+{
+  "skill_path": "skill/synthesis-report/SKILL.md",
+  "status": "pass",
+  "passed": 13,
+  "total": 13,
+  "checks": {
+    "metoprolol_target_and_smiles_required": true,
+    "solar_pro4_authors_final_report": true,
+    "explicit_recommended_model_id": true,
+    "explicit_max_reasoning_variant": true,
+    "synthx_simulated_demo_distinguished_from_live": true,
+    "model_ranks_are_not_yields": true,
+    "patent_experimental_values_separated": true,
+    "epi_values_labeled_estimates": true,
+    "report_covers_route_conditions_yield_and_limits": true,
+    "edge_pdf_renderer_command_present": true,
+    "twenty_page_validator_command_present": true,
+    "report_input_manifest_preflight_present": true,
+    "final_report_not_manually_edited": true
+  },
+  "recommended_execution": {
+    "model_id": "upstage/solar-pro4",
+    "reasoning_variant": "max",
+    "command_template_present": true
+  },
+  "api_calls_made": 0
+}

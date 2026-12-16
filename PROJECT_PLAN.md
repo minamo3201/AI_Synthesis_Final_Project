@@ -50,5 +50,12 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 ## Solar Pro 4 max reasoning cell (2026-12-16)
 
-- Approved Pro 4 max test completed once on identical frozen inputs. Score 9/10; the SynthEx offline-demo versus live-inference distinction was again omitted. Mini 4.5 max remains pending separate approval.
+- Approved Pro 4 max test completed once on identical frozen inputs. Score 9/10; the SynthEx offline-demo versus live-inference distinction was again omitted. All four reasoning cells are complete once each; no further Solar call is authorized by these tests.
 - Three observed calls cumulatively used 114,734 tokens with $0.034707 reported cost. Final report and final PDF remain pending. Edge renderer stress procedure is now recorded in the Skill and tracked fixtures/logs.
+
+
+## Four-cell reasoning comparison complete (2026-12-16)
+
+- Mini 4.5 max completed with 10/10 and explicitly distinguished the simulated SynthEx offline demo from live inference. All four cells used identical frozen inputs; per-cell results and cumulative usage are in the reasoning comparison report/logs.
+- Recommend Pro 4 max for final report generation only because Pro 4 is the mandated report author and max matches the professor's grading environment. This recommendation is assignment-aligned, not a claim of superior empirical performance. The final report requires separate approval and has not been generated.
+- A matplotlib comparison graph, reproducible generator, and local Skill requirements audit were added. Skill audit passed 13/13; Edge PDF test procedure remains in Skill.

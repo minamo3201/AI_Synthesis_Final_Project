@@ -1,4 +1,4 @@
-# Solar reasoning comparison (Mini 4.5 high and Pro 4 high/max completed; Mini max awaits approval)
+# Solar reasoning comparison (all four approved cells completed once)
 
 ## Model facts from current OpenCode catalog
 
@@ -83,5 +83,14 @@ This is a prepared one-call template. It uses frozen copies of the Skill and com
 - Used the identical frozen Skill snapshot, comparison-plan snapshot, 9 evidence attachments and exact prompt from the prior cells. SHA-256 values matched the Pro high manifest for all 11 files; attachment bytes 69,242; prompt SHA-256 unchanged. No hint was added about the SynthEx demo distinction.
 - Exact model `upstage/solar-pro4`; explicit `--variant max`; OpenCode 1.19.6; catalog context/output 524,288/131,072. A per-request context cap is not exposed, and no output cap was set. One invocation/one observed model step completed, no tools/retries/auth/quota errors; low-level provider retry telemetry is unavailable. Usage: 33,276 input / 871 output / 1,055 reasoning / 35,202 total; cost reported $0.012294; 31.87 s.
 - Fixed rubric score 9/10. It correctly marked SynthEx live inference not run, but again omitted that the official offline demo is simulated and not a live target inference; this was not supplied as an extra hint. Other rubric items passed. No separate model judge was called. A first local literal check marked the patent condition wording false because the response used `2-5 h` while the source says `2?5 h` and `refluxes`; the source-aware manual check was corrected. The raw model response was not modified or rerun.
-- Compared with Pro high, Pro max used 1,724 fewer total tokens and 3,293 fewer reasoning tokens; it scored the same 9/10, and its reported cost and time were lower. These are single-call observations. Mini 4.5 max remains unrun and awaits separate approval.
+- Compared with Pro high, Pro max used 1,724 fewer total tokens and 3,293 fewer reasoning tokens; it scored the same 9/10, and its reported cost and time were lower. These are single-call observations. Mini 4.5 max completed as the fourth cell; no additional Solar call is covered by these approvals.
 - Logs: `pro4_max.jsonl`, `pro4_max.result.json`, `pro4_max.run.json`, `pro4_max.validation.json`. PowerShell initially redirected the raw JSONL as UTF-16LE; its event content was decoded and normalized to UTF-8 without changing or repeating the model response.
+
+
+## Fourth approved test: Solar Mini 4.5 max (2026-12-16)
+
+- The 11 attachment hashes (69,242 bytes) and exact prompt SHA-256 matched all prior cells. Skill and plan were taken from the original comparison snapshots. No new hint was added.
+- Model `upstage/solar-mini-4-5`; explicit `--variant max`; OpenCode 1.19.6; catalog context/output 524,288/131,072. A per-request context cap is not exposed and no output cap was set. One invocation/step finished in 55.50 s with 33,325 input, 1,242 output, 9,955 reasoning, 44,522 total tokens; cost $0.0078113. No tool/retry/auth/quota event; transport retry telemetry unavailable.
+- Manual fixed score 10/10, including explicit statement that the simulated offline SynthEx demo is not live target inference. All local citations existed; no judge model was called.
+- Four-cell Solar total: 133,125 input, 3,822 output, 22,309 reasoning, 159,256 total tokens; reported cost $0.0425183; 169.04 s summed elapsed; four observed model steps.
+- The final table/figure are in `report/solar_reasoning_comparison_2026-12-16.md` and `.png`. Mini max scored 10/10, but recommend Pro 4 max for the actual report due to the explicit Solar Pro 4 author requirement and professor's max environment. This is an assignment-aligned choice, not a general quality claim.

@@ -1,0 +1,97 @@
+{
+  "claim_1": {
+    "metoprolol_aizynthfinder_actual_target_inference": true,
+    "planner_score_is_yield": false,
+    "summary": "AiZynthFinder 4.4.1 CPU search is an actual target route search for Metoprolol. The top route is a 3-step route with a state/search score of 0.9865529289315002; this is a ranking/score, not a yield.",
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/candidate_screening/metoprolol/aizynthfinder.json",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_2": {
+    "askcos_calls": "Two actual CPU condition-recommendation inference requests, step2_o_alkylation and step3_epoxide_opening; each HTTP request succeeded and returned 10 ranked condition entries. Their scores/ranks are condition quality/rank indicators, not yields.",
+    "parrot_rows": "Parrot CSV rows are top-k candidate condition predictions per reaction (15 per reaction across three reaction SMILES, including the two Metoprolol route reactions); ranks are not yields.",
+    "ranks_are_yields": false,
+    "evidence_paths": [
+      "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+      "results/model_smoke_tests/askcos/status_20261215_145218_14390.json",
+      "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+      "results/model_smoke_tests/askcos/status_20261215_145306_14911.json",
+      "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_3": {
+    "step2_o_alkylation": {
+      "step_label": "first glycidyl ether intermediate",
+      "theoretical_yield": "~80%",
+      "purity": "98% GC"
+    },
+    "step3_epoxide_opening": {
+      "step_label": "metoprolol base",
+      "theoretical_yield": "~95%",
+      "purity": "96%"
+    },
+    "source_note": "Patent experimental report values, not model predictions.",
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_4": {
+    "synthex_live_target_inference": {
+      "execution_status": "not_run",
+      "applicability": "not_assessed",
+      "note": "The offline demo is simulated and is not a live target inference; the configured Gemini API path requires a credential and paid service."
+    },
+    "yield_bert_target_prediction": {
+      "execution_status": "not_run",
+      "applicability": "inapplicable",
+      "note": "The available checkpoint/data scope is Buchwald-Hartwig HTE, not these route reactions; the separate benchmark is not a target prediction."
+    },
+    "drfp_target_prediction": {
+      "execution_status": "not_run",
+      "applicability": "inapplicable",
+      "note": "No target regression prediction was run; the AZ benchmark is separate, and DRFP alone is a fingerprint representation, not a yield model."
+    },
+    "evidence_paths": [
+      "results/metoprolol/model_versions.json",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_5": {
+    "water_episode": {
+      "mp_estimate_c": 146.26,
+      "bp_estimate_c": 439.86,
+      "status": "estimate_only; API supplied no experimental values; water MP/BP estimates are physically clear outliers.",
+      "api_supplied_experimental_values": false
+    },
+    "evidence_paths": [
+      "results/epi_suite_route_materials/analysis.md",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_6": {
+    "step2_o_alkylation": {
+      "patent_condition": "4-(2-methoxyethyl)phenol with epichlorohydrin (~1.45 eq) in water; heat to ~50 °C, add 50% NaOH (~1.4 eq) over 3 h while rising to ~60 °C, then stir ~1 h at ~60 °C.",
+      "units_supplied_by_source": [
+        "eq",
+        "°C",
+        "h"
+      ]
+    },
+    "step3_epoxide_opening": {
+      "patent_condition": "Epoxide with isopropylamine (3-6 eq) in isopropanol; reflux 2-5 h.",
+      "units_supplied_by_source": [
+        "eq",
+        "h"
+      ]
+    },
+    "note": "One condition per step; units are included only where the cited source supplies them. No reflux temperature is given for step 3.",
+    "evidence_paths": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  }
+}

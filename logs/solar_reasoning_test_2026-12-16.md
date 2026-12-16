@@ -32,11 +32,11 @@ Cumulative across the three approved calls: 99,800 input / 2,580 output / 12,354
 - A first local condition assertion falsely failed because it required a literal phrase not used by the source (`reflux 2-5 h`); the patent says `refluxes 2 to 5 h`. The source-aware check was corrected, yielding 9/10 without changing or rerunning the model output.
 - Windows PowerShell initially redirected the JSONL as UTF-16LE. The event text was decoded and reserialized as UTF-8; JSON event content was unchanged and no model call was repeated.
 
-## Comparison interpretation
+## Three-cell interpretation at that checkpoint (superseded below)
 
-Pro max and Pro high both scored 9/10; Mini high scored 10/10. Pro max used fewer reported reasoning tokens and lower reported cost/time than Pro high on these individual small-task calls, but did not correct the SynthEx offline-demo distinction. These three calls do not establish general model quality or a preferred final-report reasoning variant. The Mini 4.5 max cell remains unrun and requires separate approval. Do not draft the final report in this comparison task.
+Pro max and Pro high both scored 9/10; Mini high scored 10/10. Pro max used fewer reported reasoning tokens and lower reported cost/time than Pro high on these individual small-task calls, but did not correct the SynthEx offline-demo distinction. These three calls do not establish general model quality or a preferred final-report reasoning variant. At that checkpoint the Mini 4.5 max cell remained unrun; it was later approved and completed below. Do not draft the final report in this comparison task.
 
-Raw JSONL, parsed results, run metadata and rubric validation are saved as `pro4_max.*`, `pro4_high.*` and `mini45_high.*` under `logs/solar_reasoning_comparison_2026-12-16/`.
+Raw JSONL, parsed results, run metadata and rubric validation are saved as `mini45_max.*`, `pro4_max.*`, `pro4_high.*` and `mini45_high.*` under `logs/solar_reasoning_comparison_2026-12-16/`.
 
 ## Edge headless PDF fixtures
 
@@ -57,3 +57,24 @@ Raw JSONL, parsed results, run metadata and rubric validation are saved as `pro4
 - The report-input checker passed for Metoprolol and all 44 required evidence paths; final report Markdown/DOCX/PDF remain absent.
 - UTF-8 audit passed across 281 text files with no invalid UTF-8, replacement characters, or suspicious question-mark runs.
 - The changed-file security scan found no credential patterns or files above 5 MB. The project worktree was checked locally; no push was made.
+
+## Fourth approved cell: Solar Mini 4.5 max
+
+- One approved OpenCode call completed, exit 0, model `upstage/solar-mini-4-5`, explicit `--variant max`, OpenCode 1.19.6, catalog context/output 524288/131072. The exact frozen 11-file packet and prompt hash matched all three earlier cells.
+- Usage: 33325 input / 1242 output / 9955 reasoning / 44522 total tokens; reported cost $0.0078113; 55.50 seconds. One model step/request was observed; no tool or retry event, auth/quota error, or abnormal token consumption. Transport-level retry telemetry is not exposed.
+- Manual rubric: 10/10. It explicitly states the official SynthEx offline demo is simulated and is not live target inference. All other evidence claims, units, scope boundaries and JSON fields passed; all cited evidence paths exist.
+- All four approved cells cumulative: 133125 input / 3822 output / 22309 reasoning / 159256 total; reported cost $0.0425183; elapsed time 169.0385 seconds; four observed model steps/requests.
+- The PowerShell stdout redirection again produced UTF-16LE JSONL; events were normalized to UTF-8 without content changes or model retry. The report builder initially expected `model_id` and `fixed_rubric_10_point` fields that the first Mini record stores under legacy names. It was made schema-tolerant (`model` and `rubric_10_point` fallbacks), after which table/chart generation succeeded. The first Skill-audit pass also treated existing Korean yield/patent rules as absent because its phrase checks were English-only; checks were aligned to the Skill's bilingual text and the mandatory English statement was added. The successful audit is `logs/skill_requirement_audit_2026-12-16.json`. These were local tooling/checker corrections; no extra Solar call occurred.
+
+## Four-cell interpretation and recommendation
+
+- Results: Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, Mini 4.5 max 10/10. Only the two Pro outputs failed the SynthEx offline-demo distinction. Each configuration has one small JSON run, so do not infer population-level quality or full-report accuracy.
+- Recommend Solar Pro 4 max for the final report because the assignment requires Solar Pro 4 authorship and the professor will grade under max reasoning. Mini max scored 10/10 but is not the required report author. The changed current Skill now requires the distinction both Pro cells omitted.
+- The generated table/plot are `report/solar_reasoning_comparison_2026-12-16.md` and `.png`. The actual report remains ungenerated.
+
+## Post-four-cell audits
+
+- Local Skill requirements audit passed 13/13, including explicit Pro 4 max recommendation/model ID, SynthEx simulated-demo distinction, separation of patent experimental values from model predictions, EPI estimates, evidence manifest, and Edge/20-page workflow. Audit made zero API calls.
+- Report-input preflight passed Metoprolol identity and all 44 required evidence paths; final report outputs remain absent.
+- Final UTF-8 audit passed 293 text files with no invalid UTF-8, replacement characters, or suspicious question-mark runs.
+- Existing Edge fixtures were rechecked locally: multipage PDF has 5 pages; boundary fixture has 21 pages. The prior validator pass/rejection records remain unchanged.

@@ -95,7 +95,7 @@ The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig hel
 
 최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
 
-DOCX 변환은 `scripts/md_to_docx.py`로 수행한다. PDF 변환기는 별도 설치가 필요할 수 있다. 두 파일을 생성한 후 `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`를 실행한다. 이 검사는 DOCX 압축/열기, 그림과 표 포함, PDF 실제 페이지 수를 검사한다. PDF 페이지가 없거나 20쪽을 넘으면 제출 상태를 통과로 표시하지 않는다. 현재 컴퓨터에는 확인 가능한 LibreOffice/soffice PDF renderer가 없으므로 최종 PDF 변환 자체는 완료되지 않았다.
+DOCX is created with `scripts/md_to_docx.py`. The installed Microsoft Edge headless renderer is the current no-install PDF path: run `scripts/md_to_edge_pdf.py`, then `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`. The validator checks DOCX integrity, embedded visuals/tables and the rendered PDF page count. Edge passed a five-page multipage fixture and the validator rejected a 21-page fixture as expected. These are fixture tests only; the actual submission PDF must still be rendered and checked.
 
 EPI Suite Web beta 결과의 파일 identity/metadata만 확인할 때는 `scripts/validate_epi_result.py`를 실행한다. 이 도구는 원본 응답 해시, structured estimate, HTTP 상태 및 degraded 서비스 주의가 metadata와 일치하는지만 확인하며 MPBPWIN의 과학적 정확도를 검증하지 않는다.
 
@@ -120,7 +120,7 @@ Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요�
 
 # 승인 및 보안 경계
 
-관리자 권한이 필요한 시스템 변경, 재부팅, 유료 API, API 키·로그인, 대규모 파일 삭제, Solar Pro 4 최종 보고서 생성, 원격 GitHub push는 사용자 확인 없이 진행하지 않는다. 사용자가 이번 작업에서 명시적으로 승인한 범위는 지시된 보안·권한 조건을 충족한 뒤 수행한다. 현재 지시에 따라 Solar Pro 4는 호출하지 않는다. 로컬 코드·환경·로그·검증은 계속 진행할 수 있다. 기존 데이터마이닝 프로젝트와 교수님 원본 ZIP은 수정하지 않는다.
+User confirmation remains required for system changes, reboot, paid APIs/credentials, large file deletion and final report generation. Perform only individually approved Solar comparison calls; do not make other Solar API calls without authorization. Push only under explicit authorization and after the security scan. Preserve the data-mining project and professor ZIP.
 
 # 현재 실제 벤치마크 결과 (2026-12-14)
 
@@ -135,8 +135,8 @@ Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요�
 - 두 Metoprolol 조건 입력은 `inputs/askcos_metoprolol_step2_fp.json`, `inputs/askcos_metoprolol_step3_fp.json`이다. 비교 표·그림·출력 해시 검증은 `scripts/build_metoprolol_evidence.py`를 사용한다. runner 실행 예: `python skill/synthesis-report/scripts/build_metoprolol_evidence.py` (프로젝트 AiZynthFinder Windows venv에는 RDKit/Matplotlib/Pillow가 준비되어 있음).
 - ASKCOS 및 Parrot 점수는 조건 순위 지표이며 수율이 아니다. ASKCOS 응답 temperature/amount 단위는 API 원본에서 확인하지 못했으므로 unknown으로 기록하고 숫자에 단위를 추정하지 않는다.
 - US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
-- 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 대상 Metoprolol은 사용자에 의해 확정되었다. Solar Pro 4 및 paid API는 호출하지 않는다.
-- 최종 근거자료가 준비되면 Solar Pro 4가 이 Skill과 evidence를 읽고 최종 Markdown 보고서를 생성한다. 최종 문장을 사람이 직접 편집하지 않는다. Solar 생성 후 프로젝트 변환기 `skill/synthesis-report/scripts/md_to_docx.py`로 DOCX를 만들고 `validate_docx_artifact.py`로 이미지/표 존재와 파일 열림을 확인한다. Report converter 환경은 `environments/report-docx-windows.lock.txt`에 고정한다. PDF로 변환한 후 렌더된 페이지 수가 20 이하인지 별도 확인한다. 현재 converter smoke test는 supporting analysis 문서만 사용했고 최종 보고서를 생성하지 않았다.
+- Additional analysis statuses and blockers are in `report/additional_analyses_and_harness_review_2026-12-16.md` and `report/score_coverage_audit_2026-12-16.md`. Metoprolol is user-confirmed. The four approved Solar reasoning comparison calls are recorded under `logs/solar_reasoning_comparison_2026-12-16/`; no final report has been generated.
+- After final evidence preflight, Solar Pro 4 generates one Markdown report. Convert that same Markdown to DOCX and Edge-rendered PDF, validate the DOCX and actual PDF page count, and never manually edit final prose. Only the synthetic PDF fixtures have been rendered so far; the final report and PDF are not present.
 
 # Solar Pro 4 final report entrypoint and evidence preflight
 
@@ -158,7 +158,7 @@ Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with
 
 After the single draft, local validation is performed outside the model: `check_numbers.py` is only a numeric-presence check, not semantic proof; inspect any flagged values against the cited source. Convert Markdown to DOCX, render a PDF using Word or an approved renderer, then use `validate_report_package.py` to check the DOCX, figures/table and actual PDF page count <=20. If evidence or conversion fails, stop; fix the source/Skill or conversion pipeline and request one new generation only when authorized. Never claim a page-count pass without a rendered PDF.
 
-For OpenCode, select the exact provider/model and explicit variant on each run; do not depend on a project-wide default. The current CLI advertises a 131072 output ceiling and has no `--max-output-tokens` flag. The selected variant changes reasoning effort, not the documented catalog ceiling. The professor's grading baseline is `max`; treat `high` versus `max` as untested for final-report generation until the controlled comparison is complete. Do not label either level as empirically optimal before that comparison. After comparing the approved outputs, document the recommendation and evidence here. Run at most one comparison cell per user approval; the user must approve each individual API call and its token/cost risk before execution.
+For the final report, use model `upstage/solar-pro4` with explicit `--variant max`. This is the project-required authoring model and matches the professor's grading environment. In the four one-call smoke tests, Mini 4.5 high scored 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each setting was tested once on a small JSON evidence check; these scores do not predict full-report quality. Pro 4 high and max both omitted the simulated offline-demo versus live-inference distinction, so the current Skill makes that distinction mandatory. Mini max scored 10/10 but does not replace the required Solar Pro 4 report author. Pin the exact model and variant in every OpenCode command; the model catalog advertises a 131072 output ceiling but the CLI has no per-run output cap. The actual per-request context cap and provider transport retries are not exposed. Do not run iterative edit/QA cycles or a judge model.
 
 # Local PDF rendering fallback
 
@@ -176,7 +176,7 @@ The helper writes temporary HTML and an isolated Edge profile under ignored `.ca
 
 ## Controlled reasoning-test observations (2026-12-16)
 
-Solar Mini 4.5 high and Solar Pro 4 high have each completed one approved small JSON evidence-check test using the same frozen Skill, prompt, Metoprolol input, evidence files and rubric. Mini scored 10/10; Pro scored 9/10 because its answer did not state that the official SynthEx offline demo is simulated and distinct from live target inference. On these single observations, Mini used 33,253 input / 1,178 output / 6,951 reasoning tokens, reported $0.0065769 and took 28.93 s; Pro used 33,271 / 531 / 4,348 tokens, reported $0.0158361 and took 52.74 s. These data do not establish that either model is better for a complete report. Do not transfer high results to max. The professor's max grading baseline remains untested; use an explicitly pinned `--variant max` only after the user approves that individual call. Record actual usage and score before setting a final recommendation. The Pro 4 max cell also scored 9/10 (33,276 input / 871 output / 1,055 reasoning; $0.012294; 31.87 s). It again marked live SynthEx inference not run but omitted the simulated-offline-demo distinction. This omission is now an explicit mandatory reporting check below. The Mini 4.5 max cell remains unrun and requires separate approval. The final report has not been generated.
+All four approved one-call JSON evidence checks used identical frozen inputs. Scores were Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each configuration has n=1, so results are limited to this small task and do not establish general quality. The two Pro responses omitted that the official SynthEx offline demo is simulated and not live target inference; Mini max included this distinction. Across all calls: 133125 input, 3822 output, 22309 reasoning, 159256 total tokens; provider-reported cost $0.0425183. Recommend Pro 4 max for the final report because the project requires Pro 4 authorship and the professor will use max reasoning. Mini max tied for the highest observed score with Mini high, but is not the required report author. The current Skill strengthens the missed SynthEx requirement. Details: `report/solar_reasoning_comparison_2026-12-16.md` and per-run logs. The final report has not been generated.
 
 PDF renderer stress tests passed for a synthetic five-page fixture with four tables, embedded structure images, page breaks and preserved chemical-symbol code points; the 20-page validator rejected a 21-page fixture for the expected reason. These are renderer/validator fixtures only, not a submitted report or proof of DOCX/PDF pagination equivalence. Reproducible fixture Markdown is in `logs/pdf_fixtures/`; summary is `logs/pdf_fixture_validation_2026-12-16.json`.
 
@@ -197,3 +197,16 @@ The Edge headless PDF path and page-limit validator were tested using tracked fi
 ```
 
 Expected fixture results: multipage PDF 5 pages and validator pass; page-limit PDF 21 pages and validator rejection `PDF exceeds page limit: 21>20`. These fixtures test the renderer/validator, not final-report pagination. For the actual submission, render the final Markdown with Edge and validate the paired DOCX/PDF; do not claim the 20-page requirement passes until that actual PDF is checked.
+
+## Final-report reasoning recommendation from the four-cell check
+
+For the final report, use model ID `upstage/solar-pro4` with explicit `--variant max`. The project requires Solar Pro 4 authorship, and the professor plans to assess the report in a max-reasoning environment. This is an assignment-alignment decision, not evidence that Pro 4 max scored best: the one small JSON task scored Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, Mini 4.5 max 10/10. Each cell ran once, so the comparison does not establish full-report accuracy or repeatability. Mini max had the highest observed score, but it is not the required final-report author. Do not describe max as empirically superior to high.
+
+Use this explicit OpenCode invocation only after the separate final-report-generation approval. It matches the recommended model and variant above; the short request is enough because the registered Skill contains the detailed instructions:
+
+```powershell
+$task = '@synthesis-report Metoprolol을 대상으로 합성 경로, 반응 조건 및 수율에 관한 최종 보고서를 작성해 줘.'
+opencode.cmd run $task --dir . --model upstage/solar-pro4 --variant max
+```
+
+The report-generation pass must cite the evidence manifest and state execution status for each model. EPI Suite values are estimates, not measurements. Patent experimental yields and purities are not model predictions. The current Skill requires an explicit sentence distinguishing the official simulated SynthEx offline demo from live target inference because both Pro 4 test responses omitted it. The final report has not yet been generated.

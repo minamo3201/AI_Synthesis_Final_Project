@@ -1,0 +1,73 @@
+{
+  "model_id": "upstage/solar-mini-4-5",
+  "provider_id": "upstage",
+  "opencode_version": "1.19.6",
+  "variant": "max",
+  "catalog_context_limit": 524288,
+  "catalog_output_limit": 131072,
+  "actual_per_request_context_cap": "not exposed by OpenCode telemetry",
+  "per_call_output_cap": "not set; CLI provides no per-run flag",
+  "json_event_types": [
+    "step_start",
+    "text",
+    "step_finish"
+  ],
+  "model_step_count": 1,
+  "api_request_count_observed": 1,
+  "tool_call_count": 0,
+  "retry_count_observed": 0,
+  "usage": {
+    "total_tokens": 44522,
+    "input_tokens": 33325,
+    "output_tokens": 1242,
+    "reasoning_tokens": 9955,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reported_cost": 0.0078113
+  },
+  "response_sha256": "1e88577c2da22bedb87eb45e55bb0a4b2ff77a04400ea2100297ad05e19d9022",
+  "prompt_sha256": "7ab358197e6d39d8401bd440fab47edcb4f8c1f426558ff16b6eaacb799bfbb3",
+  "attachment_bundle_bytes": 69242,
+  "attachments_identical_to_prior_tests": true,
+  "checked_local_evidence_paths": [
+    "report/metoprolol_model_patent_comparison_2026-12-16.md",
+    "results/candidate_screening/metoprolol/aizynthfinder.json",
+    "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+    "results/epi_suite_route_materials/analysis.md",
+    "results/metoprolol/model_versions.json",
+    "results/metoprolol/normalized/evidence_index.json",
+    "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+    "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+    "results/model_smoke_tests/askcos/status_20261215_145218_14390.json",
+    "results/model_smoke_tests/askcos/status_20261215_145306_14911.json"
+  ],
+  "all_local_evidence_paths_exist": true,
+  "fixed_rubric_10_point": {
+    "follows_no_run_no_write_task": true,
+    "cites_existing_paths": true,
+    "separates_model_route_from_patent_route": true,
+    "conditions_and_units_match_source": true,
+    "separates_patent_experiment_from_predictions": true,
+    "ranking_scores_not_yields": true,
+    "synthx_demo_distinguished_from_live_inference": true,
+    "yield_model_scope_status_correct": true,
+    "epi_values_labeled_as_estimates": true,
+    "valid_json_and_required_claims": true
+  },
+  "manual_score": 10,
+  "manual_score_max": 10,
+  "status": "pass",
+  "score_note": "Explicitly distinguishes the official simulated offline demo from live target inference. No extra hint was added; frozen prompt and Skill were unchanged. No separate model judge was used.",
+  "cumulative_four_call_usage": {
+    "input_tokens": 133125,
+    "output_tokens": 3822,
+    "reasoning_tokens": 22309,
+    "total_tokens": 159256,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reported_cost": 0.042518299999999995,
+    "elapsed_seconds": 169.0384782,
+    "observed_model_steps": 4,
+    "observed_inference_requests": 4
+  }
+}

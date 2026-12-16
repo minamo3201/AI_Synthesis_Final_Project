@@ -1,0 +1,2648 @@
+{
+  "status": "pass",
+  "scanned_file_count": 293,
+  "invalid_utf8_count": 0,
+  "replacement_character_count": 0,
+  "suspicious_question_run_count": 0,
+  "invalid_files": [],
+  "suspicious_runs": [],
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 5955,
+      "sha256": "37b29ea66009a2612026f81834ec27742cbef215c64ae8cae11c2956f5fb68af",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/aizynthfinder_assets_manifest.json",
+      "bytes": 2993,
+      "sha256": "e961d976d7f1a2a9fa2bfaece452b67f22079f492d0c8c51e4aacd7c8d6f6291",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/aizynthfinder_setup_2026-12-15.md",
+      "bytes": 3561,
+      "sha256": "34ec2637363339b499c848a036751206cc835d92df358e64cec1441a3df382c0",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/aizynthfinder_smoke_2026-12-14.log",
+      "bytes": 15442,
+      "sha256": "66c30c047a4b056b6940342fc59a0d9b69ae81525ec83d34e9b9b75b60c9fa0f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_build_20261215_144139_8015.log",
+      "bytes": 839,
+      "sha256": "30df8145372d7d8986e79f9a55fb46146c371afaf6e8d4d0941fd255f4ff4547",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_build_20261215_144252_8199.log",
+      "bytes": 71829,
+      "sha256": "0156d472b9b972f30cd51a0fd20f886e1cbd4d1076a073891731c1e13fa229ee",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_build_20261215_145218_14390.log",
+      "bytes": 429,
+      "sha256": "3a23c3b3eef485a6b3f91ed62daf68d6ab97611ad7c0b982f2545c05990caded",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_build_20261215_145306_14911.log",
+      "bytes": 429,
+      "sha256": "cee6d5175e33f75961b97a2aac89c482ff3fb02483f897ded0a7ea008902a4c2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_resources_20261215_144252_8199.log",
+      "bytes": 1003,
+      "sha256": "260f51ba7f135b6303939c3ecde20eb79c5c17d5d4c2a29c6dc83690e63f661e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_resources_20261215_145218_14390.log",
+      "bytes": 1005,
+      "sha256": "2cd5fe3b68c8a476ee485b77df9aa3769b3bb78ab62d240d577e322fbc50ee78",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_resources_20261215_145306_14911.log",
+      "bytes": 671,
+      "sha256": "93a9db2e3a4245ac72296a19bb869d3f7813bb628586a2e548a09577e69fdde9",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_service_20261215_144252_8199.log",
+      "bytes": 3604,
+      "sha256": "6d2c57057db6861850fe65cb1f47d5abecc1d3dcf0f1b7d5fa064bc0dc4668bc",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_service_20261215_145218_14390.log",
+      "bytes": 3371,
+      "sha256": "46fcc4dab237d7fccd991d54e2e74f6998ce019f632fd1bea66e050b3cd7bf87",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_docker_service_20261215_145306_14911.log",
+      "bytes": 3137,
+      "sha256": "dd664abdf61c4b561be39a79067e3bfc4bf9d1bedec5a1e5ec52ce39e9f03e48",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/askcos_inspection_2026-12-15.md",
+      "bytes": 3643,
+      "sha256": "085a90579619ca575da3c75f5f1255cc8a62bc82a1dfc69b4ac167bb3e3349ea",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/aspirin_generalization_aizynthfinder_2026-12-16.log",
+      "bytes": 1064,
+      "sha256": "300982b696ec6f89b6f85163602bcae2be458af5229c2cfb7cc01ca55239afbf",
+      "encoding": "utf-16",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/candidate_screening_2026-12-15.md",
+      "bytes": 4318,
+      "sha256": "9faf210b3a8305d56a16a5c8e63074a510c413117e36e6db0e7d6e47a3a6c49e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/continuation_2026-12-16.md",
+      "bytes": 7458,
+      "sha256": "2741220f5c15cd49e6dbabb57e117d0ed059a2487e98a428c73d40b244debb7c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/continuation_2026-12-16b.md",
+      "bytes": 10279,
+      "sha256": "f1b745cd22bef7275dc735e0f52a2dfb872bd941e9168aef8fa44570a53265d7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/drfp_benchmark_2026-12-14.md",
+      "bytes": 6869,
+      "sha256": "70425a34c995f2ca89436a404222916c5a0b78d7d9713d9fdc57379c5675ce24",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/execution_status_2026-12-15.md",
+      "bytes": 5218,
+      "sha256": "b781097085fc4e84755283a86b78efe71231e6eb859ea892543224ce5a5af1d2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/final_completion_prep_2026-12-16.md",
+      "bytes": 9376,
+      "sha256": "677f3c47e64ddce1c338f0d6404adaed473ae908bbc72819b1e7852c26539b4c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/final_preflight_2026-12-16.md",
+      "bytes": 6456,
+      "sha256": "9a97b4daa71f018c8142dda5ef8a46a2d9187af91fa9d3ce300aeb3d70aa567b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/github_initialization.md",
+      "bytes": 1728,
+      "sha256": "f49d71248d6c665ef9ab2390fabb87b3e45c8a0a79766345b938bc20869bccda",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/linux_execution_prep_2026-12-15.md",
+      "bytes": 5555,
+      "sha256": "22f44cc54084387348d6eb3cb31ff365c37a2d93ffeee8c9d3ac99ce1b2d78ca",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/mopac_execution_2026-12-15.md",
+      "bytes": 5139,
+      "sha256": "fe502807e85363c61231e465bcca12febe797dbca489efbda9e6a790a2331f43",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/mopac_install_2026-12-15.log",
+      "bytes": 3023,
+      "sha256": "eceaac3afca5bbe415980db25c7c7f82dbeacfb80bc7d46e83e23d3a62c175c7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/parrot_assets_download_2026-12-14.md",
+      "bytes": 2244,
+      "sha256": "3f083fffa6f03eca1c48cb08db4a0ab47c88b8ca679cd28c52f56980d86df968",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/parrot_assets_manifest.json",
+      "bytes": 2809,
+      "sha256": "44a43715e137b4e91372fdd325765c53b1109bf8660be031275004183d6acc5e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/parrot_wsl_environment_2026-12-15.log",
+      "bytes": 64889,
+      "sha256": "b9425ee7505922c2c6dad6d37984347061679194154e5ebba9278d5bfc616042",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/pdf_fixture_validation_2026-12-16.json",
+      "bytes": 3097,
+      "sha256": "aeae7447220e16b3f49445305704e3f4d2291b547c061261e7ea1659500a8fe1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/pdf_fixtures/multipage_test.md",
+      "bytes": 8317,
+      "sha256": "a93ab075411e7012aa1ed11b3203beb56fdd06a560a90050d2b2aa162a54a797",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/pdf_fixtures/page_limit_21.md",
+      "bytes": 2528,
+      "sha256": "0641ee6461253ebb6056be0f3b060169b17067408033405f92124be52eb14aa4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/professor_reference_audit_2026-12-16.json",
+      "bytes": 5945,
+      "sha256": "dea15a0deb814121a8a7790cfe583061f3ade7f3ec996cf0befea888186b64fd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/report_docx_environment_2026-12-16.txt",
+      "bytes": 63,
+      "sha256": "d039d4290ba8cadc0131624b7fbb895134274ba28e5c14677decf06fbfaef1e2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/report_input_audit_2026-12-16.json",
+      "bytes": 444,
+      "sha256": "1ef891d4ac7a1d31ee1e4ae5a83665341fc7bb320d88475dea1647b06896ec42",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/report_input_audit_four_tests_2026-12-16.json",
+      "bytes": 444,
+      "sha256": "1ef891d4ac7a1d31ee1e4ae5a83665341fc7bb320d88475dea1647b06896ec42",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/report_input_audit_reasoning_comparison_2026-12-16.json",
+      "bytes": 444,
+      "sha256": "1ef891d4ac7a1d31ee1e4ae5a83665341fc7bb320d88475dea1647b06896ec42",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/report_input_audit_reasoning_max_2026-12-16.json",
+      "bytes": 444,
+      "sha256": "1ef891d4ac7a1d31ee1e4ae5a83665341fc7bb320d88475dea1647b06896ec42",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/repository_verification.md",
+      "bytes": 6450,
+      "sha256": "992e5a638b736f45e111335abd9e0f9632389e9eadb06f578216f14de8c32028",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/setup.log.md",
+      "bytes": 5816,
+      "sha256": "8facdbb42006ba77f49d882677a54b149a550271fcee918f741444dbaa143c6e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/skill_requirement_audit_2026-12-16.json",
+      "bytes": 946,
+      "sha256": "feefa2202c712938bb35d1240d1bad089a5c400e721e74b30b767f0df49066bd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/skill_requirement_audit_four_tests_2026-12-16.json",
+      "bytes": 946,
+      "sha256": "feefa2202c712938bb35d1240d1bad089a5c400e721e74b30b767f0df49066bd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/SKILL.md",
+      "bytes": 20840,
+      "sha256": "ae2255a42c47a9cff5d87b30b5f18db0ab52cbdd77047aa3fc931a92d307505d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/input_snapshot/solar_reasoning_comparison_plan.md",
+      "bytes": 7515,
+      "sha256": "41af55b4e797837b997642060d76f1526b30c45425f73470475dca0f81a31042",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.jsonl",
+      "bytes": 5630,
+      "sha256": "dc232bc546da71104ae6ac87c494cd6f915eeb08183266ba0fa0c50dbbbb09a1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.prompt.txt",
+      "bytes": 394,
+      "sha256": "17a00cbd7d52d8e4516aebac29fe83504daba90a7eab31a64981b86900f54a8f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.result.json",
+      "bytes": 4398,
+      "sha256": "1147658256a3bd307546257361e50dcd4e5342fa219e684256ae33d24ae3d72d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.run.json",
+      "bytes": 3417,
+      "sha256": "f1e2e8e1aa9ddc72716111e65dc377c3830b8ede90ccbac077882e12054be59c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_high.validation.json",
+      "bytes": 2517,
+      "sha256": "f9bc3f301b02bc0d843c72069cd1958fa5b41a89ada2f35e9dd51ce82ab24a3d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_max.jsonl",
+      "bytes": 5655,
+      "sha256": "88da95a9b5900d35b140fd96498e9bd3c942e537087195e658fc2c23f17672e7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_max.result.json",
+      "bytes": 4421,
+      "sha256": "1e88577c2da22bedb87eb45e55bb0a4b2ff77a04400ea2100297ad05e19d9022",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_max.run.json",
+      "bytes": 4222,
+      "sha256": "ff4b2173c9d9c748fd84ade6e4175e120bffcba48864704123e71b4a8ef73d2e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/mini45_max.validation.json",
+      "bytes": 2981,
+      "sha256": "15479e2ec72e13645bc4b6b7ccbefab92a2ca04eef38165159f896d37de03f46",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_high.jsonl",
+      "bytes": 2858,
+      "sha256": "82956c0e385322adad7bf2a9d44b69021f03535abdf98d1effd5401a633cd33a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_high.result.json",
+      "bytes": 2153,
+      "sha256": "0d58ea203d380603d504ca0e2c27e7f186ffde0416b231fd061a3491952a93ea",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_high.run.json",
+      "bytes": 3770,
+      "sha256": "aa41e29a56c7a7536b41a5097e5ef93476241d6bc96348de450e2700bef7ecd4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_high.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_high.validation.json",
+      "bytes": 2099,
+      "sha256": "676888bb9f40e161655cf7a6dec9e2fbf5784181e24fb82b22bc45893efb53ea",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_max.jsonl",
+      "bytes": 4506,
+      "sha256": "014938ddb7589b0b2ddb22dda24282078bdb3e87989f1fd31d3ddfe972a99bfd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_max.result.json",
+      "bytes": 3038,
+      "sha256": "f89a7495343d7d8a8565935a617feb81b06ee8728881d9cf743b270b881c2873",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_max.run.json",
+      "bytes": 4130,
+      "sha256": "baa70d380897b5324766bdc8fac6c54181027fe8b0ad70356513ba8c2caacfb2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_max.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_comparison_2026-12-16/pro4_max.validation.json",
+      "bytes": 3070,
+      "sha256": "3340688faaca8f08bfd59997f4b1936a1963284a493651e69d68c2fd0b02a39a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/solar_reasoning_test_2026-12-16.md",
+      "bytes": 9909,
+      "sha256": "e3414755f8e8ae8a62bfb6da2d08fa24750309ea00085c59a5131a396f2feb0f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/synthex_demo_2026-12-15.md",
+      "bytes": 4060,
+      "sha256": "c9781b18bcc199a9018efbda24fc98c966ec792f66d9d62e139c47434d25aa1f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/synthex_wsl_demo_2026-12-15.log",
+      "bytes": 1902,
+      "sha256": "791b8aa7b3bfc5520ec74c1d2821585f583c76df548a403a18e91c791d913635",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/utf8_audit_2026-12-16.json",
+      "bytes": 87237,
+      "sha256": "1bee0312b7f183436c3a6d2ba8b39f4d222225f5ee274ce358450bca4837630a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/utf8_audit_reasoning_comparison_2026-12-16.json",
+      "bytes": 90120,
+      "sha256": "1c67df7d78e1b74f12b98271c8c97649c6134472dae330f25216caf4fd06a2d6",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/utf8_audit_reasoning_max_2026-12-16.json",
+      "bytes": 92435,
+      "sha256": "2db404762852b58f5826739fa10f8e114b98bb6068550dd885c85a55e28ba3b3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/wsl2_docker_setup_prep_2026-12-14.md",
+      "bytes": 2307,
+      "sha256": "38a9f8c209db3c6eae3d4061cc4d70158d7fbc20db8173bb3969c2a8cd55cc99",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/wsl_and_remote_push_2026-12-15.md",
+      "bytes": 2628,
+      "sha256": "cda3c0ae94148f2add00ff85c518ebf16a72482be3051f80bdc6ed794c06ab59",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/wsl_model_execution_2026-12-15.md",
+      "bytes": 6988,
+      "sha256": "9eee74d7ff793ce9b234dabb753409ff1a0b39af11b6df501aa7eed8225cd005",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/wsl_post_user_install_check_2026-12-15.md",
+      "bytes": 1938,
+      "sha256": "0f009d8040d7acdbc4e128220d4652e450021fa23bb178cb0dd5d6aa765bb95a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/yield_scope_and_score_audit_2026-12-15.md",
+      "bytes": 4912,
+      "sha256": "c10691e62f23f6fd49f2225706cde219aa658d08d57169d6088a3b62583ae778",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/yieldbert_benchmark_2026-12-15.md",
+      "bytes": 2466,
+      "sha256": "5b1fa1a641e53c31779195b4f719652e94dd06f614fe5c241266f7bd2379ab71",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "logs/yieldbert_environment_gate_2026-12-14.md",
+      "bytes": 3695,
+      "sha256": "a04172b24d6646a1f7739260203bd0e470e3ada79f3332c3eb7007df904e5811",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "opencode.jsonc",
+      "bytes": 76,
+      "sha256": "625cd6a529cec103f6e3bbc1fdfc65e1d509de25ad335bbbd950a44cf5da2862",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "PROGRESS.md",
+      "bytes": 14519,
+      "sha256": "84befb65bf1a77cce847907094ecc3e119b0a593fc249ce038dbdc7fe116852d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "PROJECT_PLAN.md",
+      "bytes": 7182,
+      "sha256": "726e1d322b6cc48569d4e6ed576946a269b6d9541376acd5be174fc94dc0ecfd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "README.md",
+      "bytes": 7441,
+      "sha256": "f2fff5de9862c89d17720de6bdbea5f3f77a5774462697a619f8bc3e332bdf16",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/README.md",
+      "bytes": 3384,
+      "sha256": "a3bea46d0be48c02198fd9ad93f546e12ea6eb58eb8b52db40fafb1d023e0119",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/report/report.md",
+      "bytes": 10738,
+      "sha256": "19d728fdaa7821c34d43e5a5460f8b631a855abe645659f2ec3b906e0f6a3f41",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/input.json",
+      "bytes": 106,
+      "sha256": "1cfb924f4ddc8a9a060adf8cd379b28178021efa81ce68b189be985d8d3af04e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/names.json",
+      "bytes": 1608,
+      "sha256": "95a924a30fe6101afc8d12461f84fb75ab4ca799bde8736d2d6e23df88ff2854",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/aizynth_catalog_stock.json",
+      "bytes": 748,
+      "sha256": "13a60e199bc493ce9c44849897596f2b15f40ed156db884be3322654162ea2cb",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/aizynth_plain_summary.json",
+      "bytes": 1326,
+      "sha256": "83fc4dc0b6718437bd70bb7f40e6e738e154316b7192f28e2c8a66b4de216d12",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/aizynth_route.json",
+      "bytes": 3229,
+      "sha256": "b60ace3e57a6bfbcb9ffac5dd2e2f81c7aed5d3ea604de92c777cbd523d4e737",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/aizynth_summary.json",
+      "bytes": 2610,
+      "sha256": "e307c3ac9906b251ef8834943feb47d10393428f3837a9c637eef5560cebf486",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/askcos_raw.json",
+      "bytes": 3950,
+      "sha256": "62f48295c9f4a37267aa5247881b43ef61224e6ac6c71b653bcfdb4b91703b65",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/drfp_heldout_metrics.json",
+      "bytes": 747,
+      "sha256": "f295453dca9b5e090615785f17ca7a18f59918ecb075ab222a5a95f968c97f96",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/drfp_route_results.json",
+      "bytes": 5279,
+      "sha256": "eef88f65f401c60cc5f11347e838514814efc2c440630defa885676ee9e6465b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/model_versions.json",
+      "bytes": 1609,
+      "sha256": "d2efb88523e4412a93bfee724d100a5d28ef0658520dbb20eeaa9d5865817b09",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/parrot_raw.csv",
+      "bytes": 1198,
+      "sha256": "42e908d16e035113246885b956593c97eed8ac7221c2847c6e7d74271431e290",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/route_reactions.json",
+      "bytes": 527,
+      "sha256": "8b9ab28ef9de3a387ca5092b86739e9b3f36e72453568c1a1aac222078cb3dfc",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/raw/yieldbert_route_results.json",
+      "bytes": 6343,
+      "sha256": "936f988d3a62143f7aced68cc0e189892b0ebe119a7c97423fba4f508f4af8f1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/step_notes.md",
+      "bytes": 2017,
+      "sha256": "59c0f4ae37e480efe94451248044194ca674d50d50419643e4d75bcb1062afc7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/summary.json",
+      "bytes": 11832,
+      "sha256": "ce944230019095aafeede1db250ec3fc63bbb095d6a3dba309dc0b299902936a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/tables/conditions_top3.csv",
+      "bytes": 803,
+      "sha256": "6e3fd10347a953cf9493ab0b60ddf70665ce9c3169812cbbc07c63c6d97a554f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/tables/model_checks.csv",
+      "bytes": 495,
+      "sha256": "d42f8cbc081d4cd7af329ac0fc8bb5b8c26963892cad69e0aa284e2b6fdc0ca7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/tables/route_steps.csv",
+      "bytes": 611,
+      "sha256": "6e578cf3b45ed601b88c51fa9f5dfc185a832b1034f65bd358870b52b53451a5",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/results/propranolol/tables/yields.csv",
+      "bytes": 210,
+      "sha256": "8e7d2f958ee95c3577f457b4fc98cc31b4d6ed7e479a8e957f14ce6961320741",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/skill/synthesis-report/scripts/check_numbers.py",
+      "bytes": 3103,
+      "sha256": "ebee7ed26eef95ead5d971f41207310f1177ac8d0214ece1230ece236f73c796",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/skill/synthesis-report/scripts/collect_results.py",
+      "bytes": 15566,
+      "sha256": "dbe10c2cf127cdbe2201bcd42c0103d6763f828b8857e152b4c989b6fea0ae13",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/skill/synthesis-report/scripts/make_figures.py",
+      "bytes": 8293,
+      "sha256": "f43ee59e22bd3916aec58deba2bd8e216d225938a2392999fb85e634eb2b7fd3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/skill/synthesis-report/scripts/md_to_docx.py",
+      "bytes": 9424,
+      "sha256": "288dea406a7145313fc5206b21d350b46cdd20b214fecce2a816efe653d81ba3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "reference/ai_synthesis_final_project_example/skill/synthesis-report/SKILL.md",
+      "bytes": 12885,
+      "sha256": "a3cae9bee01828d40cfa883c535e8d9c5268762087de09284d2cd64760d030ea",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/additional_analyses_and_harness_review_2026-12-16.md",
+      "bytes": 12835,
+      "sha256": "a64d7d81b513486e5780d054432a23cddf836d3543034413e0a76dd561c4b914",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/candidate_screening_2026-12-15.md",
+      "bytes": 8078,
+      "sha256": "b228011c0e07557794bdd759a7b4052abf08c3e4177aa3384ffaf6ca2349246b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/candidate_selection_proposal_2026-12-15.md",
+      "bytes": 6168,
+      "sha256": "eb86b1b9f4c8f7f00e7ef05b710b6c5052dbe2e3cc0bad418200823e65b6a250",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/example_analysis_and_environment_plan.md",
+      "bytes": 17257,
+      "sha256": "2208e1c3c6883527ffae904d3823cbf505f79a53a0e521b963a55dd19db224f2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/final_skill_readiness_audit_2026-12-16.md",
+      "bytes": 13823,
+      "sha256": "a318d4857dd9064da847e9cc9637aa736137f95aef6266616eb1a286ea560983",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "bytes": 5821,
+      "sha256": "41c986eec8ba0e3ab441fe17c96aa4777a9f2ddacc005446b8fc8e668b3e59ac",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/mopac_metoprolol_2026-12-15.md",
+      "bytes": 2744,
+      "sha256": "609d8c37592cafebbba949e6965c11325185a50a36711e597afc7d88b4667a93",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/repository_environment_inventory.md",
+      "bytes": 4506,
+      "sha256": "ca55c75b9574a6bfc59871a496b2bc5a1449eb99e3edd09a1794e2930f1a0329",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/score_coverage_audit_2026-12-15.md",
+      "bytes": 4080,
+      "sha256": "ae6d7dc6d21eb5f04cddcf14e2c495005f66ab7fad14e6dba1105126682cc9d4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/score_coverage_audit_2026-12-16.md",
+      "bytes": 4863,
+      "sha256": "7bd7aa1d203ffa8ea33c08c2a7b621c84aa673db41d9117839ef83f742a77579",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/solar_pro4_prompt.md",
+      "bytes": 146,
+      "sha256": "a54666181ac2fd5287abdad001669211c6a4b0d855c050a0b27c1e748e1a34f1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/solar_reasoning_comparison_2026-12-16.md",
+      "bytes": 4133,
+      "sha256": "f60d0d480a4efa8327a3a43de090184297a82c638335e682d922843cbb50a36c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/solar_reasoning_comparison_plan.md",
+      "bytes": 14268,
+      "sha256": "23053c422e7c90373342615d5d1e62abe820b8568e954d986c54bbb592a66b2c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/wsl2_docker_install_preparation.md",
+      "bytes": 6299,
+      "sha256": "13906f8ad4e2610680c3381f8e1f07afc9c7e966ea159c4eef4dd70767b1b817",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "report/yield_model_applicability_2026-12-15.md",
+      "bytes": 4145,
+      "sha256": "1e6624abd71f2dad6d71f28bee1826b89d3a47246b4c7f64352b4dc5534426ed",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/failures.md",
+      "bytes": 534,
+      "sha256": "dc5de6c464a4fdc88980b0bc935953dcd814c00de8c471595afdda09c2f55661",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/input.json",
+      "bytes": 358,
+      "sha256": "24b47dbfa03b983ec5a06837ca8c8c15cfe651f1132a645c076e485f83dce206",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/model_versions.json",
+      "bytes": 3586,
+      "sha256": "1d848a5995781c9e93b3d18e2825ab7e2092fb89249626ac444ab225c26f487d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual.json",
+      "bytes": 2232,
+      "sha256": "830a92559bab04432b20f1221051411d00e7d7a9806964233a76a99755bd41b3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual.log",
+      "bytes": 1565,
+      "sha256": "251d08b918827d621b25e1c064831130a16bed725ff9cce9360ef70e0a1bdae8",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual_status.json",
+      "bytes": 363,
+      "sha256": "2b086b5d2e121ffb0152253a151d514943162c97bfa9dbf7880bbb603c61eb9a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/raw/aizynthfinder_actual_summary.json",
+      "bytes": 573,
+      "sha256": "693fe5cd161cffedafc895c4887d145c04795e6f8afa7dd6c0d41f82490b851e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/_workflow_smoke_aspirin/README.md",
+      "bytes": 373,
+      "sha256": "5e77bbc75a2d941824fa1e3289d87f58351ca47a4dec3b9312c2fcc359a996bf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/candidate_summary.csv",
+      "bytes": 1446,
+      "sha256": "40fab85b0e35d6cf6abb4e546c126d41e4499a145cffb2cfaf304c07a48f3e52",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/candidate_summary.json",
+      "bytes": 4232,
+      "sha256": "10f999e438912aff2d06409d047d4acd0d6267dd66df5f27a0cd4c08f8798cee",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/condition_inputs_chemistry_reviewed.json",
+      "bytes": 4261,
+      "sha256": "d2e57a77e932474398340f3cd2c92080dc7d3a1a2b1cf05e0b7e2a887a8f3a7a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/condition_inputs_chemistry_reviewed.txt",
+      "bytes": 165,
+      "sha256": "5ed3d513009e40d1f97ada94f80c1409edd3bd55c7cba8e8854f39ad28c46574",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/condition_inputs_review_only.csv",
+      "bytes": 1975,
+      "sha256": "b9395d0e3cac8c9819086a8a370ea65dd4c3f916428cfe448bcab064c369ea8d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/condition_inputs_review_only.json",
+      "bytes": 4367,
+      "sha256": "b8201e0c50a39bce807a4ec5f7da6390f618cfb8d6ac6536ed951b9c5a15348d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/condition_inputs_review_only.txt",
+      "bytes": 264,
+      "sha256": "8763210eedec43ed47e9c4ee279118b2993267b41f64e48d5ba24d01c99227d6",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/input.json",
+      "bytes": 1312,
+      "sha256": "86f012fcda7963618dd874d26f360f19268f3320371c159fea87b4a3145f6571",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/lidocaine/aizynthfinder.json",
+      "bytes": 2318,
+      "sha256": "8bc688771443d2f03001700e185633575085e391cac3b120f01b243ad7382c27",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/lidocaine/aizynthfinder.log",
+      "bytes": 1489,
+      "sha256": "a39ffb5a70a0fed7ca061ff691ef0cdb1f812202446d137ff6e6baa86c08c2c9",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/lidocaine/aizynthfinder_status.json",
+      "bytes": 356,
+      "sha256": "0157316cb61d4e6ee73038cd0f97fff59b387a9dfebc83df5673c006b0fe27f5",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/lidocaine/aizynthfinder_summary.json",
+      "bytes": 571,
+      "sha256": "8aa00016ff55a9e79c80d21c03c152c01e314682b01ff1988732e7fa25e11821",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol/aizynthfinder.json",
+      "bytes": 11255,
+      "sha256": "b70fe5f7f4db4826a2af1d28c5e1e094257a04e6795d05ef64d3011c5f86d47f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol/aizynthfinder.log",
+      "bytes": 1525,
+      "sha256": "8296e61eb9982d03af4ecdf12737637afd0a2cc85d45ee87d303a8f4263dea14",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol/aizynthfinder_status.json",
+      "bytes": 360,
+      "sha256": "d86cbfdec7e654f40f4cdb13ed5ec6166a0e93f881699b11b1a59b5913aac04a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol/aizynthfinder_summary.json",
+      "bytes": 574,
+      "sha256": "aea29771be34988b852a34a5586b3241315b5e8115454d07b021809c97a94a15",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol_evidence_validation.json",
+      "bytes": 2101,
+      "sha256": "0a11d51c75bac01ad05fc0fa4d57f0ca4a7ffdd0ba4b75f208f6915d1695dd13",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/metoprolol_model_patent_condition_comparison.csv",
+      "bytes": 1113,
+      "sha256": "772753b0f9a1a58a1ef9c1e65dbe2aac2cdfb01fec46f6a163a286eb06f5ec5c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+      "bytes": 1717,
+      "sha256": "106c96883dc219f81b1d2e00204ec55fd38a30badebc3c79f4b7ace4af3665bf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/parrot_candidate_conditions_2026-12-15.log",
+      "bytes": 2152,
+      "sha256": "7a8c18e90c82bfadb83f855cd6014feadc870a7b79ea5079a9b6f1690931f174",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/parrot_candidate_conditions_2026-12-15_status.json",
+      "bytes": 1622,
+      "sha256": "f8aa1592c782efac5edefbf0a8e762ac5510143785680875050fbafb8ef1a21d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/propranolol/aizynthfinder.json",
+      "bytes": 2329,
+      "sha256": "8e43bb603de6192bc1144fc5e330e0ad2fce6ade736693660e317bca8210a87a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/propranolol/aizynthfinder.log",
+      "bytes": 1491,
+      "sha256": "72da58c35d2fb453fb18ff0dd1c5fcb813a6c8ceaa8f23e9797241b65c24ddc2",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/propranolol/aizynthfinder_status.json",
+      "bytes": 365,
+      "sha256": "a4590e86b48a5f6c99dcd3e133cd6156b7936014a30d6322c690a98e4c013ccb",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/candidate_screening/propranolol/aizynthfinder_summary.json",
+      "bytes": 578,
+      "sha256": "a34e2c969dc3dbf2256d6445b4f1e65a2bef3111e8fd8795d0af05bd375e014b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/drfp_reference_dataset/benchmark_summary.csv",
+      "bytes": 224,
+      "sha256": "c63f837605a2c00b915c8e7a808233178735d0e3d4a5c48491334dcecdcc5662",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/drfp_reference_dataset/heldout_metrics.json",
+      "bytes": 44933,
+      "sha256": "2c7deedbd148542b6ab0b9c752290d295ddbf1181b0b501b447c7250f30095d9",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/drfp_reference_dataset/README.md",
+      "bytes": 1992,
+      "sha256": "bbe7f1a72b9c55e9692e22ef15692ddfb73ecf7afebde99c2dba361af29f886c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/metadata.json",
+      "bytes": 2305,
+      "sha256": "276c929946bc9433b0cd13bc03b38d1e8cf250b16b308488c0b91dab873fa53c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/pretty_response.json",
+      "bytes": 8671,
+      "sha256": "55fa5def99226c411c85016f9c574338876909676500bcbac7306f8fd32e5bcf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/raw_response.json",
+      "bytes": 3654,
+      "sha256": "7fbfb93332293430a7941ed4080895820c39aa5efaefba3f16c5a8996635adfe",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/README.md",
+      "bytes": 749,
+      "sha256": "7ae983a63f9188375bb7f09ec62d6f1a12a953599e3b0727385e443812e31836",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/response_headers.txt",
+      "bytes": 868,
+      "sha256": "b026b04bec0d20ad883daedd56bd6273e9ff6e41670424d9cfe90c499fcea854",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_metoprolol/service_info.json",
+      "bytes": 1360,
+      "sha256": "5fa75996127ed61c60168359d591b37acb0b2b2103024faaf62c5015a79e5e6b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/4__2_methoxyethyl_phenol.headers.json",
+      "bytes": 956,
+      "sha256": "6115bf3632e044e9b42d90d27d23b1568ce76c563e04aaef4128674efa43c46d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/4__2_methoxyethyl_phenol.metadata.json",
+      "bytes": 1111,
+      "sha256": "1fd4682c85a5be02d778033f8eab1de88f72e9cb1d2c63f577e487d9a2320b94",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/4__2_methoxyethyl_phenol.raw.json",
+      "bytes": 3556,
+      "sha256": "dd201c543025adaa1e8cf8851cf3c8c3d8e8bee38ac40997b51491fac33d7ef4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/analysis.md",
+      "bytes": 5251,
+      "sha256": "ebacf85830c03459b976a8b337d9b352d6fc9c7572cdcf497b20298e5a925326",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/comparison.csv",
+      "bytes": 1650,
+      "sha256": "4b30c82ce2ac0e5f61096b4a3b9782f4e7eb13a2348fbbbd69c82046da3d524b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/epichlorohydrin.headers.json",
+      "bytes": 956,
+      "sha256": "0dc339fd3c57c016b7922deb13be06ed160f3c05b6ccab915e3522d065e2a701",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/epichlorohydrin.metadata.json",
+      "bytes": 1086,
+      "sha256": "681cd8567cc776605fe1bfd858a7f2a8454c7a0ad125d475105092169424ea76",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/epichlorohydrin.raw.json",
+      "bytes": 3519,
+      "sha256": "be4715960ac9c0fef51774095bc50e534d578abcb34d1c0bafd5fbd6372915a3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropanol.headers.json",
+      "bytes": 956,
+      "sha256": "76f7898f0f966755df59ed742775ecebd7efced220e7acc68ebb2f792664f18b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropanol.metadata.json",
+      "bytes": 1080,
+      "sha256": "5e93b0a8fd3839485afdd457f43e6d051227a2815ae3d9f50924ba2e25bfeaaf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropanol.raw.json",
+      "bytes": 3505,
+      "sha256": "e811db81f6f3287c24ed0bfc2fc4339072e1190b0e60c569bdc5d32306ad440d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropylamine.headers.json",
+      "bytes": 956,
+      "sha256": "847669669d8e39bbe2a04c497bb5b5c499e60b85af12f19c1ee10ea90bf5d0dc",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropylamine.metadata.json",
+      "bytes": 1077,
+      "sha256": "4ceeb65a357013d7960db29ee897582660e4c9e9651e802522d0e1c0ec793547",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/isopropylamine.raw.json",
+      "bytes": 3470,
+      "sha256": "385c87b9be23ac0c4fe841e6de97f606f94d38ed245f119653690fcbc8a4bb68",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/methanol.headers.json",
+      "bytes": 956,
+      "sha256": "a30e0db9b0cad036e1017184bd2cf0aaf3a81a32df91f89b8dc2cdfa2f277458",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/methanol.metadata.json",
+      "bytes": 1087,
+      "sha256": "3ebaf0c0cf7a1a73683a360cf90a2af4d927de382ff6013432ed0e1abbfe0094",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/methanol.raw.json",
+      "bytes": 3448,
+      "sha256": "95329c87be3ed8c13defa2858ab2c3aa27af968935cde711d208b2eefc62badf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/metoprolol_glycidyl_ether.headers.json",
+      "bytes": 956,
+      "sha256": "4c41c28df495ca4c47f14cd2457e4b6e699e9a340537aaeeab500a3f01adca6d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/metoprolol_glycidyl_ether.metadata.json",
+      "bytes": 1143,
+      "sha256": "f33f26c88972885cd8be81b3825f3087cab1a97e901f0b737c961fea00774a3e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/metoprolol_glycidyl_ether.raw.json",
+      "bytes": 3559,
+      "sha256": "588eb580d54ab47a30b881aedcf4538fa0eb985a0f3db1fb2eb50f4432a863a1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/validation.json",
+      "bytes": 2615,
+      "sha256": "bb91c0d17c4445948911603c5826c376bbe0a89b3e0ef9d53d2f32089c53b9e7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/water.headers.json",
+      "bytes": 956,
+      "sha256": "f29f2a1a9ef79893a0fd8a379b37e149a352f872b916db499f7f59359e9b10c6",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/water.metadata.json",
+      "bytes": 1065,
+      "sha256": "69feef726a5e5076e5ba0c5f37f33169c02e01abfd94ba8b9ae5414564db51ff",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/epi_suite_route_materials/water.raw.json",
+      "bytes": 4257,
+      "sha256": "01e5dd32ea7cd706fda6dba594d9f7ee87d4135b5bca8175da8a7ceece9986c7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/metoprolol/failures.md",
+      "bytes": 984,
+      "sha256": "71460962d682aeff59e22a89e150d84e11e377eadd6e468cc0d6249225b75b26",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/metoprolol/input.json",
+      "bytes": 379,
+      "sha256": "1bd9bb8e8e6d80d2ac127ced85bd254aaf69e1d7764aa52a1d07e07a014faffc",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/metoprolol/model_versions.json",
+      "bytes": 8122,
+      "sha256": "cebaa61720bfee4b32e5a02089937179da132f3774fa03f79b6b0455e2194145",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/metoprolol/normalized/evidence_index.json",
+      "bytes": 2728,
+      "sha256": "3530f20bd3c62eade1ad117b0bd81d91eee2cd076ad9aa1fd5fe3624ee1da2b5",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/acetophenone.json",
+      "bytes": 6673,
+      "sha256": "31ae41ff917a4de50a8d3f1a68d48973a659f3c1c42f6471463113bcc922c775",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/acetophenone_project_runner.json",
+      "bytes": 6673,
+      "sha256": "31ae41ff917a4de50a8d3f1a68d48973a659f3c1c42f6471463113bcc922c775",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/acetophenone_project_runner.log",
+      "bytes": 1529,
+      "sha256": "9af33654e043189692da7159e706770e6dd63877499ed34effd5a3246060125f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/acetophenone_project_runner_summary.json",
+      "bytes": 588,
+      "sha256": "123d3d7b0633896bdea7450c0fddf8c87dc16def9238e1ad15e73c43526f7ffb",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/model_versions.json",
+      "bytes": 2818,
+      "sha256": "9a3facda5d08bde518d2a482334dfbdccb37a18eaf066107a7c926ab1a710154",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/aizynthfinder/README.md",
+      "bytes": 1453,
+      "sha256": "ca0a1f2f9b13aa4743bea432a8f9c3bb416e3ad516387a41c01fa8469388fe10",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/health_20261215_144252_8199.json",
+      "bytes": 20,
+      "sha256": "af922dd42751c2db40d86fc944a56bdacc070d95cc0b1c477cdcf730853cf3b1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step2_health_20261215_145218_14390.json",
+      "bytes": 20,
+      "sha256": "af922dd42751c2db40d86fc944a56bdacc070d95cc0b1c477cdcf730853cf3b1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step2_request_20261215_145218_14390.json",
+      "bytes": 106,
+      "sha256": "ccb1d596014a4fa5140a1602672f321b12bd5f3264137c7f49da6325fda4c01b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+      "bytes": 3005,
+      "sha256": "55c1f18f96b3fef4457cd18f4098723ca7de94e116290dcf26f1c370fa7140e4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step3_health_20261215_145306_14911.json",
+      "bytes": 20,
+      "sha256": "af922dd42751c2db40d86fc944a56bdacc070d95cc0b1c477cdcf730853cf3b1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step3_request_20261215_145306_14911.json",
+      "bytes": 116,
+      "sha256": "d1240cec3fd1088244e987ce8dd7ac3999c67d2faa192b12ea7cf7e8e36f325d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+      "bytes": 2609,
+      "sha256": "1a41352684da3aa659bd772a06a0286066a435fac27715489b4a2040a41ad51c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/readme_v2_fp_request_20261215_144252_8199.json",
+      "bytes": 132,
+      "sha256": "ab94ae0e339a12c8fe853f1a6f3256c9207b403c85cda057ad3f7cccc7467775",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/readme_v2_fp_response_20261215_144252_8199.json",
+      "bytes": 3259,
+      "sha256": "e2ddfe30503bfaa397b05938bf1e27e87e25a8629498833ab64130a8615a8b27",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/status_20261215_144139_8015.json",
+      "bytes": 653,
+      "sha256": "663cddba2b63a518491d1dee45c7408fe8b171d7fc427b7d3006f98ad223d6af",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/status_20261215_144252_8199.json",
+      "bytes": 807,
+      "sha256": "7f46845374cfbec7dbcb85042f1c0fa4920a1819040d8dce0e93c1bdb542d5c0",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/status_20261215_145218_14390.json",
+      "bytes": 821,
+      "sha256": "32e75e21a0c89b5926bb4a9587c52981822bd49e93ec20c49ddc981fee9a1be8",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/askcos/status_20261215_145306_14911.json",
+      "bytes": 821,
+      "sha256": "0b258fcaba43701b2e859051380da5ce80fb456966ee8854b8417e41d5d9aff7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/parrot_wsl_asset_manifest.json",
+      "bytes": 1724,
+      "sha256": "918b803e9577e518086052f838b77a97b7a2ad3673e1c1bbf02244f445fe4b9d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/parrot_wsl_cpu_demo_2026-12-15.csv",
+      "bytes": 3904,
+      "sha256": "c0c8468fcdbdf66a41f4cd328dad7684cc0419193670ab8e17ec6b50bc85857a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/parrot_wsl_cpu_demo_2026-12-15.log",
+      "bytes": 2152,
+      "sha256": "e7c4dcd03c8db5ff4c7881302c1c7047267dd65b5b74b2b383dceee39ea52e37",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/parrot_wsl_cpu_demo_2026-12-15_status.json",
+      "bytes": 1516,
+      "sha256": "abe0d646d732b7f1da86f3aeb640064c8bde2a501da5fe58c9e80aca061b5084",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/analyses.json",
+      "bytes": 316,
+      "sha256": "15f9e2d819bcc177d10c3cb96d9979fa464c7179484ac4a2ced262b52efd8e04",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/demo-summary.json",
+      "bytes": 417,
+      "sha256": "e48cfea311932623a9369b503224915388c0ea2e450a85d6f729ecf11d0a7150",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/manifest.json",
+      "bytes": 11271,
+      "sha256": "1472e4a392ab0dcfe2f2b5d8be56797d5b816ec9b2f4975495f177b226d27599",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/reviewed_routes.json",
+      "bytes": 869,
+      "sha256": "223a127d84b0a11d15fa91a80489dd9b871c045c5d7bd1675c09a71314d58b9e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/reviewed_routes.tree.json",
+      "bytes": 685,
+      "sha256": "660a59596d73143cc7c9ca7d26c58b3157cc0bdf62df2b1bf4d98937cb012f54",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/routes.json",
+      "bytes": 688,
+      "sha256": "1cefa8cf754919de5f287c71049d11b9ca5c78c1efebb8b0d9386f481abc2bef",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/routes.tree.json",
+      "bytes": 685,
+      "sha256": "660a59596d73143cc7c9ca7d26c58b3157cc0bdf62df2b1bf4d98937cb012f54",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/stitched_routes.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/model_smoke_tests/synthex_wsl_demo_2026-12-15/strategies.json",
+      "bytes": 133,
+      "sha256": "7f62c2cb943e20ee4d3e91e6e3d6f1abf443afebc47c336db0326504176b93cb",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/4_2_methoxyethyl_phenol.stdout.log",
+      "bytes": 96,
+      "sha256": "04e165b1f4bcd3f83bdafc5f1d297a103891cfcb009e039d4523494df070b20f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/epichlorohydrin.stdout.log",
+      "bytes": 88,
+      "sha256": "a2a3b6394412abd5010df09355f400688d084294f5ad2aef5e031c24e206e92c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/input_manifest.json",
+      "bytes": 2235,
+      "sha256": "e2b7eb5339437496c47ce32861c51a690e70e463dc4cbd72c2bf1eeb58c52b2d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/isopropylamine.stdout.log",
+      "bytes": 87,
+      "sha256": "9486cb083fd8724a54ba48a28ce099368bb7da0ce2056b77d24f949ce176adf5",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/metoprolol.stdout.log",
+      "bytes": 83,
+      "sha256": "fd93c1ce7fcda62a1a3ac0d86f1319971421a3bcf16ed677893b45bf5cab7568",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/metoprolol_glycidyl_ether_intermediate.stdout.log",
+      "bytes": 111,
+      "sha256": "5c0777cb93033bf8dece682329058e13808499b6ddf9d1a0d5ffa7f65c631f55",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/mopac_metoprolol/summary.json",
+      "bytes": 5718,
+      "sha256": "c8e19b6430a89326993d23287871f8b9246898b92ecb72d646e393501c892457",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/paracetamol/failures.md",
+      "bytes": 146,
+      "sha256": "bfb3a804ce8be4598624b77440248892425f81f88fdfeb2963dab3fb407a8aa8",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/paracetamol/input.json",
+      "bytes": 361,
+      "sha256": "0897de91e76565624f229a7add7356c05eee09e9c73461626e450568d22c674d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/paracetamol/model_versions.json",
+      "bytes": 2326,
+      "sha256": "69e567fe06d89051ca3f615a7f24a591e4d8c7c5403530ce15f1c342b17ba08c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/yield_model_scope_assessment.json",
+      "bytes": 4244,
+      "sha256": "590568cba781c058a0d147876bad53f5a4874a8dfa510d636692c17ef9a16e1d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/yieldbert_reference_dataset/benchmark_summary.csv",
+      "bytes": 318,
+      "sha256": "15b4f91602a543d29b56a73b698f450b6382291cd588ff378fabaf311a1a7c15",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/yieldbert_reference_dataset/heldout_metrics.json",
+      "bytes": 253450,
+      "sha256": "5f0e7fe07bee7f6ef7f6e78a7e0d3b95931a6dcda27e7b0a87981a22a159a77e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "results/yieldbert_reference_dataset/README.md",
+      "bytes": 1594,
+      "sha256": "9cf9b5cceff06b60773cbd74ea5dcb7768d3519350ee442ac088c965bc4e352a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/aizynthfinder-windows-cpu.lock.txt",
+      "bytes": 3459,
+      "sha256": "2f654fb871ff804b0dfc6c8ac3e07f7ac1bd081757e08db83d335e0caf91a6db",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/drfp-windows-cpu.lock.txt",
+      "bytes": 1182,
+      "sha256": "6652cf1e31718e2108bf8f4bed333ed446ba046e5f06cecfe443fcd9925e16e8",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt",
+      "bytes": 215,
+      "sha256": "cf7241dd42d7768a86d4193c4cc0aa09b1cc0c0e4f89d1031e7b74631bf8521b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/harnesses/package-lock.json",
+      "bytes": 236495,
+      "sha256": "1cde5057a66aa9ecab8e75a8c3bd6d34076097baa3d184dc2d5b2339a8e1de32",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/harnesses/package.json",
+      "bytes": 184,
+      "sha256": "d5181d8f833aac4eb834716e78c4c15d1d2b09f91323acbbdc13bfe235540589",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/parrot-wsl-cpu.yaml",
+      "bytes": 6504,
+      "sha256": "b4a380c272f5116eef3ca3a25c94710664f3b1b74312972bd590b3517aa9117e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/report-docx-windows.lock.txt",
+      "bytes": 74,
+      "sha256": "6a40d2d62424129a75382a450b27821b8e3185a1e0de3be4c7b767eae09c9931",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/synthex-windows-python312.lock.txt",
+      "bytes": 539,
+      "sha256": "ff100a1a85b3ca307ccfab393d48bbba33f58974e674c185fe6d1166f588b041",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/environments/yieldbert-windows-cpu.lock.txt",
+      "bytes": 650,
+      "sha256": "73d42b7d679eb08be3f5655d854e8e53ed2ce3c334cbbb30b0fc25f2434db127",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/askcos_metoprolol_step2_fp.json",
+      "bytes": 106,
+      "sha256": "ccb1d596014a4fa5140a1602672f321b12bd5f3264137c7f49da6325fda4c01b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/askcos_metoprolol_step3_fp.json",
+      "bytes": 116,
+      "sha256": "d1240cec3fd1088244e987ce8dd7ac3999c67d2faa192b12ea7cf7e8e36f325d",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/askcos_readme_v2_fp_smoke.json",
+      "bytes": 132,
+      "sha256": "ab94ae0e339a12c8fe853f1a6f3256c9207b403c85cda057ad3f7cccc7467775",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/epi_suite_route_materials.csv",
+      "bytes": 369,
+      "sha256": "b3c59e26064dedea9b14fad59f34e03c0dc92c2131ec1085bad09c38870f42cb",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/README.md",
+      "bytes": 369,
+      "sha256": "c157c396c4ab0e9048b8c64dc83544818c540edfcdf475a755ea0967c8c534a0",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/inputs/solar_report_evidence_manifest.json",
+      "bytes": 2103,
+      "sha256": "544c17ce3b5a21fa397761d223b57de0bb4ddc5218c79b090e338d4c6dab019e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/assess_yield_model_scope.py",
+      "bytes": 7046,
+      "sha256": "d972c8e9b7efca4ec8b897343861622da87adfc184e028de7704a3018080ef12",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/audit_skill_requirements.py",
+      "bytes": 2886,
+      "sha256": "4ac9d93cf312ef235de0f1dc3bedf3bf1d78446235b0c021d0b43d484d4c2c4b",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/audit_text_encoding.py",
+      "bytes": 2930,
+      "sha256": "09f0f74b922b06cd5181ffc9196c103d86d2cb4d4f104d7065928341ce9b0f58",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/build_metoprolol_evidence.py",
+      "bytes": 17242,
+      "sha256": "9831acce36ce789c52c5193113e478773b6f4013fb6cf77504d1efd4cc5be3a0",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/build_solar_reasoning_comparison.py",
+      "bytes": 9891,
+      "sha256": "8009f2e84b64e421a813898256beaf29dc3edff3d62ffe3246e945b24e787323",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/check_numbers.py",
+      "bytes": 3103,
+      "sha256": "ebee7ed26eef95ead5d971f41207310f1177ac8d0214ece1230ece236f73c796",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/collect_results.py",
+      "bytes": 15566,
+      "sha256": "dbe10c2cf127cdbe2201bcd42c0103d6763f828b8857e152b4c989b6fea0ae13",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/draw_aizynth_route.py",
+      "bytes": 3062,
+      "sha256": "56959aad936ebcc132d81e09c9317a8511b0e94ef21587c6679cbbf872618b7f",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/extract_parrot_archives.py",
+      "bytes": 1936,
+      "sha256": "ef640c640cf5e9f3fb63edb4299f47a86949ee950e6c53075d43388653574ed7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/fetch_parrot_archives.py",
+      "bytes": 2992,
+      "sha256": "f31cc421148702fb4a1ddced31c7073e9347be39c6d09d74708a15ea7e5dce34",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/make_figures.py",
+      "bytes": 8293,
+      "sha256": "f43ee59e22bd3916aec58deba2bd8e216d225938a2392999fb85e634eb2b7fd3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/md_to_docx.py",
+      "bytes": 9424,
+      "sha256": "288dea406a7145313fc5206b21d350b46cdd20b214fecce2a816efe653d81ba3",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/md_to_edge_pdf.py",
+      "bytes": 7784,
+      "sha256": "1681e4e079562bc7c30772d8a901b4c9b08964863e0ba1b1f9f3e576418e8e0c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/plot_candidate_structures.py",
+      "bytes": 2025,
+      "sha256": "eb6999d47f81300c50a49b9ba16b25f0737c03bf54dd64f694e4438fac0dc730",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/plot_drfp_benchmark.py",
+      "bytes": 1758,
+      "sha256": "73faa3a292db8fb58e1497ea8d1f12ed5de5ca8f01f9f4119cbc32b990afd674",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/plot_yieldbert_benchmark.py",
+      "bytes": 1469,
+      "sha256": "f95e511ea689f514189a58d502c94c5c03cf5c7f27f0532cd80ee0d7e3ec5878",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/prepare_condition_inputs.py",
+      "bytes": 4274,
+      "sha256": "3755785067c846359661e1b858dda10851651d41f2520e93a88d0c64a3cea3a8",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/prepare_mopac_metoprolol_inputs.py",
+      "bytes": 3515,
+      "sha256": "82a7f4b8f7baa0e9f1e27e513017ec6bc42caacd34220deb45c577581d2388e1",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/prepare_target.py",
+      "bytes": 4229,
+      "sha256": "f5ce7e973a824c39a2c79758ecb9357b5f882aaec7d580f723d6d51abdf3c9fd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/record_parrot_asset_manifest.py",
+      "bytes": 2031,
+      "sha256": "74cc5d442ae66cabdab0f8b1b3d34ba6daf51ba6e928f1931daec44e9df3e7e9",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/render_mopac_geometry.py",
+      "bytes": 4239,
+      "sha256": "764585cee906dcf3e7b57a6096bda8d37a68f4484a8545750df9735e5e4011fa",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_aizynthfinder.py",
+      "bytes": 5170,
+      "sha256": "6f235814e64e630d486dd803c168c697080c512bbdf3a12bdbc192d0aa21bc42",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_askcos_cpu_smoke.sh",
+      "bytes": 9101,
+      "sha256": "27c7ffb54dc70534f7407ea6a8fd61bb715549bfe8ad2776ba0465dd1c3869e7",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_drfp_yield.py",
+      "bytes": 6122,
+      "sha256": "c7ea2d44bebc14887683fc07bafbac845d245bce31cd7fad5c9f288ef2d02c2c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_epi_suite_batch.py",
+      "bytes": 5835,
+      "sha256": "fa2e7b6ade130feb581362dc5b8bc0f61a557fd9a00e1eb130655fe0001376dd",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_parrot_cpu.py",
+      "bytes": 11657,
+      "sha256": "102d0c164c18058805aa71d2a8e3848bed55584c6f1a4c472e98485c161b8141",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_synthex_wsl_demo.sh",
+      "bytes": 1783,
+      "sha256": "60250ed14a063ce9a058e0315e56a90b273dc1dbd4b3adeecf555c01860980d6",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/run_yieldbert.py",
+      "bytes": 5533,
+      "sha256": "4055cd701cb0055347bea6d678b59c9cd787e47feff2672629991eb26bf01c79",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/select_chemistry_reviewed_condition_inputs.py",
+      "bytes": 3147,
+      "sha256": "86679585d786167aac3a68df5dedf7c946637eb365c0eb6b85cec3a25bcc94e5",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/setup_parrot_wsl_cpu.sh",
+      "bytes": 2220,
+      "sha256": "d4b5d25c89e10b11b479417d7e4e470d86f88bde894181d61030dfce7fe3e63e",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/summarize_candidate_screen.py",
+      "bytes": 3870,
+      "sha256": "c0e62ac0e486ca3b2c031cb8fe56cf17ce573dbeed2e899face63094cf1906cf",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/summarize_mopac_outputs.py",
+      "bytes": 3505,
+      "sha256": "99d6a8cee76699dda3e0f6a36af307c91081d86f3df14a5edb168a34e321f994",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_docx_artifact.py",
+      "bytes": 1093,
+      "sha256": "b56bc0075c376364f2fe1af7614481e11e1436fee1f83682e3eff4a689779788",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_epi_batch.py",
+      "bytes": 2742,
+      "sha256": "a5546093a0c8fadaa7b65f0485cf5bc0daa9e43d1ee7aa9435eb772b16062130",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_epi_result.py",
+      "bytes": 2118,
+      "sha256": "712893f8c71cd978e159d5ef6cdaa44842df996bb6a5de46bbeb1bf613b3af3c",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_report_inputs.py",
+      "bytes": 4861,
+      "sha256": "4ec45bdf234a06dab75fae1f482b8fb133b61b8e538d4d9c80a9a5623136d11a",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/scripts/validate_report_package.py",
+      "bytes": 2386,
+      "sha256": "2d3b3225be51fde40281c8be38c4d8a33a6be520cc577106b36ef6a3141a49c4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    },
+    {
+      "path": "skill/synthesis-report/SKILL.md",
+      "bytes": 28084,
+      "sha256": "7631674c2b16f4ebe2949de536f15aa9a3169c1d32827427e0fff22dddf363a4",
+      "encoding": "utf-8-sig",
+      "strict_text_decode": true,
+      "replacement_character_count": 0,
+      "question_runs_ge_3": []
+    }
+  ]
+}

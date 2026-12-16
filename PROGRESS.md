@@ -84,3 +84,18 @@ Updated: 2026-12-16 (Asia/Seoul)
 - Usage: 33,276 input / 871 output / 1,055 reasoning / 35,202 total; reported cost $0.012294; 31.87 seconds. Manual fixed rubric: 9/10. It still omitted the required distinction that the offline SynthEx demo is simulated and not live target inference. No extra hint, retry or judge call was used.
 - Across three calls (Mini high, Pro high, Pro max): 99,800 input / 2,580 output / 12,354 reasoning / 114,734 total tokens; reported cumulative cost $0.034707; cumulative elapsed time 113.54 seconds; 3 observed model steps. Mini max remains unrun pending separate approval. The final report remains ungenerated. Post-max preflight passed: 44 required evidence files present; UTF-8 audit passed for 281 files; changed-file security scan found no credential patterns or files above 5 MB.
 - The raw Pro max JSONL was initially written by PowerShell as UTF-16LE; it was normalized to UTF-8 preserving event content. A local condition-rubric assertion initially produced a false negative due to literal hyphen/en-dash and `reflux`/`refluxes` wording; the source-aware check corrected the score to 9/10 without changing or rerunning model output. Details are in `logs/solar_reasoning_test_2026-12-16.md`.
+
+
+## Four-cell Solar reasoning comparison complete (2026-12-16)
+
+- Mini 4.5 max: one successful call, 33325 input / 1242 output / 9955 reasoning / 44522 total tokens; $0.0078113 reported; 55.50 s; one observed step; manual rubric 10/10. Frozen input hashes matched all earlier tests.
+- Across all four: 133125 input / 3822 output / 22309 reasoning / 159256 total; $0.0425183 reported; 169.04 s; 4 observed steps. Pro 4 high and max each missed only the explicit simulated SynthEx offline-demo distinction; Mini high and max scored 10/10.
+- Comparison table/plot and generation script are complete. Current Skill recommends explicit `upstage/solar-pro4 --variant max` for the final report because Pro 4 is required and professor grading uses max; Mini max had a tied highest smoke score but cannot author the required report. This is a limited one-run comparison. Final report is not generated.
+- Local Skill checklist passed 13/13. Edge fixture procedure remains documented. The final report generation and GitHub push were requested; prepare security checks before pushing.
+
+
+### Final audits after graph generation
+
+- `audit_skill_requirements.py`: 13/13 passed; the configured report model and variant match the invocation template.
+- Report-input manifest: Metoprolol identity and 44/44 evidence paths passed; final report outputs remain absent.
+- UTF-8 audit: 293 files passed. PDF fixtures remain 5 pages (valid) and 21 pages (correctly rejected).
