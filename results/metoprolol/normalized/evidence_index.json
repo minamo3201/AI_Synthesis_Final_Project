@@ -3,6 +3,13 @@
   "input": "results/metoprolol/input.json",
   "model_versions": "results/metoprolol/model_versions.json",
   "evidence": {
+    "chemical_identity_registry": {
+      "status": "success",
+      "files": [
+        "skill/synthesis-report/inputs/chemical_identity_registry.json"
+      ],
+      "related_evidence": []
+    },
     "aizynthfinder": {
       "status": "success",
       "files": [
@@ -95,6 +102,20 @@
         "skill/synthesis-report/scripts/analyze_reactive_site_accessibility.py"
       ],
       "interpretation_limit": "RDKit/FreeSASA static site exposure proxy from existing MOPAC geometry; not a Discovery Studio calculation or reaction accessibility prediction."
+    },
+    "additional_analyses_and_harness_review_2026-12-16": {
+      "status": "success",
+      "files": [
+        "report/additional_analyses_and_harness_review_2026-12-16.md"
+      ],
+      "related_evidence": []
+    },
+    "synthex_demo_2026-12-15": {
+      "status": "success",
+      "files": [
+        "logs/synthex_demo_2026-12-15.md"
+      ],
+      "related_evidence": []
     }
   },
   "derived_figures": [

@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "report": "C:\\Users\\minal\\AI_Synthesis_Final_Project\\report\\metoprolol_final.md",
+  "model_count": 6,
+  "identity_count": 7,
+  "crosswalk_mapping_count": 9,
+  "expected_outputs_present": true,
+  "hangul_character_count": 6189,
+  "errors": [],
+  "interpretation": "Static content checks only; chemical meaning and source authority still require review."
+}

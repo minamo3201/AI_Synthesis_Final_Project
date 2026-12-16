@@ -16,10 +16,10 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 | 6 | 구조·경로 그림 | 완료 | 구조/경로/descriptor 그림, DS Ball and stick/CPK 원본 및 report crop 제공. 최종 보고서 배치/실제 PDF 검사 대기 |
 | 7 | Skill·일반화·자동화 | 부분 완료 | `prepare_target.py`의 Aspirin 실제 AiZynthFinder, Paracetamol input-only smoke. 전체 6모델 general pipeline은 검증되지 않음; Metoprolol evidence builder 전용 |
 | 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
-| 9 | DOCX/PDF 생성·20쪽 검사 | 형식 검증 완료; 내용 보완 대기 | Solar-authored Markdown/DOCX/PDF 존재. PDF 12쪽, images=4, tables=21, paragraphs=178; validator 통과. 의미 감사의 중대 오류로 보고서 재생성 필요 |
-| 10 | 채점 기준 자체 감사 | 부분 완료, 최종 내용 보완 필요 | 기존 audit과 `logs/final_report_quality_audit_2026-12-16.md`; 시약 구조명 오류, 상태 문장 및 공식 URL 누락 발견 |
+| 9 | DOCX/PDF 생성·20쪽 검사 | 형식 통과; 수치 감사 미통과 | 최신 Markdown에서 DOCX/PDF 재생성. PDF 10쪽, images=4, tables=22, paragraphs=191; package validator 통과. check_numbers.py는 303건 중 106 실패(exit 1), 완전 QA 미통과 |
+| 10 | 채점 기준 자체 감사 | 내용 일부 확인; 수치 QA 미완료 | 핵심 화학 정체성, 단계 대응, URL, SynthEx 구분 static audit 통과. checker의 단위/물질/단계 및 인용 실패는 로그에 공개, 모든 106건 개별 수동 판정은 미완료 |
 | 11 | Local commit and conditional GitHub push | Complete | Security scan passed; five cumulative commits pushed to origin/main; remote SHA matched local `2747a355dbd6fca86994092e2f7e191578f372b6`. |
-| 12 | 최종 Solar Pro 4 보고서 | 활성 세션 지침 동기화 | 사용자의 정확한 최소 프롬프트가 보고서 작성·변환·검증을 이미 승인함. 현재 활성 세션에서 수행 |
+| 12 | 최종 Solar Pro 4 보고서 | 파일 생성; 제한으로 검증 중단 | 사용자가 API request limit로 중단했다고 보고. 최신 Markdown 백업, DOCX/PDF 생성 및 PDF 10쪽 검사 완료. Content/package pass, numeric audit fail 106/303; Solar 재호출은 하지 않음 |
 
 ## 증거·화학 원칙
 

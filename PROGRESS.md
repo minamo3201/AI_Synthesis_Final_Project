@@ -181,3 +181,12 @@ Updated: 2026-12-16 (Asia/Seoul)
 - Corrected instructions: the exact minimum prompt itself authorizes the active Solar report-author session to write/save Korean Markdown, run DOCX/Edge-PDF conversion and verify actual pages. Solar may fix its own prose from cited evidence and revalidate at most twice; it must never alter source evidence, invent values, suppress errors, or ask for another approval/separate Solar request. Codex remains prohibited from Solar API calls and report-prose authoring.
 - OpenCode project config continues to register ./skill and does not impose a model default; the active session already has Solar Pro 4 max selected. Other APIs, Pi/Feynman tests, and comparisons remain outside this report authorization.
 - HACL evidence/draft updated. This policy correction does not claim the new report has been written or passed validation. The report must pass its existing content/numeric audits and actual PDF <=20 pages before submission.
+
+## 최신 Solar 보고서 한도 중단 후 상태 (2026-12-16)
+
+- 사용자가 Solar Pro 4 max 재생성 중 API request limit로 중단했다고 보고하였습니다. 별도 세션/사용량 telemetry는 확인되지 않았으며 Codex는 추가 호출하지 않았습니다.
+- 최신 `report/metoprolol_final.md`(48,684 bytes; SHA-256 `2c83555937c09af973fcb4306ce384df19628f7a28fc0695a5273b17c3bdb4cb`)를 `report/archive/api_limit_2026-12-16/`에 동일 해시로 백업하였습니다. 기존 DOCX/PDF는 preaudit 파일과 같아 이전 버전이었습니다.
+- 최신 원고의 static content audit은 통과하였습니다. 핵심 정체성/경로/URL/SynthEx 구분을 확인하였습니다.
+- 기존 DOCX 변환은 표의 6번째 파싱 열로 실패했습니다. 원본 원고·스크립트 수정 없이 임시 변환본에서 표 셀을 합쳐 DOCX와 Edge PDF를 재생성하였습니다. 패키지 검사 통과: PDF 10쪽, 이미지 4, 표 22, 문단 191. 페이지 시각 검토에서 두드러진 잘림/빈 페이지는 발견하지 않았습니다.
+- 최신 수치 checker는 exit 1: 303건 중 197 verified, 106 failed, manifest errors 0. 실패에 자동 추출/인용형식 오탐이 있으나 전체를 오류 없음으로 확정하지 않았습니다. 따라서 형식상 PDF는 준비됐으나 자동 수치 검증은 미통과이며 완전한 QA 통과로 보고하지 않습니다.
+- Solar 제한 event, 변환 실패/우회 절차, 결과 해시와 시각 점검은 `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`, `logs/final_report_api_limit_review_2026-12-16.md`에 기록하였습니다.

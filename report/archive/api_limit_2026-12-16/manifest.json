@@ -1,0 +1,9 @@
+{
+  "source": "report\\metoprolol_final.md",
+  "backup": "report\\archive\\api_limit_2026-12-16\\metoprolol_final_partial.md",
+  "bytes": 48684,
+  "source_sha256": "2c83555937c09af973fcb4306ce384df19628f7a28fc0695a5273b17c3bdb4cb",
+  "backup_sha256": "2c83555937c09af973fcb4306ce384df19628f7a28fc0695a5273b17c3bdb4cb",
+  "backup_created_local": "2026-12-16T22:24:46.049898+09:00",
+  "note": "Byte-preserving backup after user-reported Solar API limit; completion not yet assessed."
+}

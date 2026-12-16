@@ -56,7 +56,9 @@ The previously generated Solar Pro 4 max MD/DOCX/PDF are preserved as unapproved
 ## 제출물 경로와 현재 사용 판정
 
 - GitHub 프로젝트: https://github.com/minamo3201/AI_Synthesis_Final_Project
-- 최종 보고서 제출 경로(재생성 후 검증된 파일만 제출): report/metoprolol_final.docx 또는 report/metoprolol_final.pdf. 같은 원고 Markdown은 report/metoprolol_final.md에 둡니다.
-- 필수 AI 검증 로그: logs/HACL_AI_verification_draft.md를 교수님 HWPX 양식에 옮긴 뒤 사용자 기본정보·체크박스·확인·서명을 작성합니다. 근거 상세는 logs/HACL_AI_verification_evidence.md입니다.
-- 비교용 이전 Solar 보고서: report/archive/preaudit_2026-12-16/ 아래 세 파일. 제출 금지.
-- 현재 보고서 파일은 새 내용/숫자 감사에서 실패한 이전 버전이므로 재생성·finalizer 통과 전에는 제출하지 않습니다.
+- 최신 보고서 파일: `report/metoprolol_final.md`, `report/metoprolol_final.docx`, `report/metoprolol_final.pdf`. Markdown SHA-256 `2c83555937c09af973fcb4306ce384df19628f7a28fc0695a5273b17c3bdb4cb`; PDF 10쪽, 패키지 validator 통과.
+- 보고서 본문은 Solar Pro 4 max 작성 산출물입니다. 이번 재생성 중 API request limit에 도달했다는 사용자 보고가 있었고 별도 telemetry는 확인되지 않았습니다. 최신 Markdown static content audit은 통과했지만 numeric audit exit 1(303개 중 197 verified, 106 failed)입니다. 수치 검증 전체 통과로 표시하지 않습니다. 상세 분류는 `logs/final_report_api_limit_review_2026-12-16.md`를 참조하십시오.
+- 기존 DOCX 변환은 표 인용 구분자가 여섯 번째 열로 파싱되어 실패하였습니다. 원본 Markdown을 수정하지 않고 ignored `.cache/final_report_conversion/`의 임시 변환본을 사용하여 새 DOCX/PDF를 생성했습니다. 임시 변환본은 제출 파일에 포함하지 않았으므로 재변환은 동일한 표 정규화 절차가 필요합니다.
+- 필수 AI 검증 로그: `logs/HACL_AI_verification_draft.md`를 교수님 HWPX 양식에 옮긴 뒤 기본정보·체크박스·확인·서명을 사용자가 작성합니다. 근거 상세는 `logs/HACL_AI_verification_evidence.md`입니다.
+- 비교용 구 보고서: `report/archive/preaudit_2026-12-16/` 아래 세 파일. 제출하지 않습니다.
+- 제출 판단: PDF는 20쪽 제한과 형식 검증을 통과했으나, numeric audit이 실패 상태입니다. 이를 통과했다고 가장하지 말고, 제출 전 교수님이 요구한 QA 수준과 수치 checker의 실패를 확인합니다.
