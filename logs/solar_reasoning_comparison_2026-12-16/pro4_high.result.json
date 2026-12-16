@@ -1,0 +1,69 @@
+{
+  "claim_1": {
+    "actual_target_inference": true,
+    "planner_score_is_yield": false,
+    "evidence": [
+      "results/candidate_screening/metoprolol/aizynthfinder.json",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_2": {
+    "representation": "ASKCOS context recommender and Parrot provide ranked condition recommendations for the two reaction steps; their ranks are not yields.",
+    "ranks_are_yields": false,
+    "evidence": [
+      "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+      "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
+      "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+      "results/metoprolol/model_versions.json"
+    ]
+  },
+  "claim_3": {
+    "step_2": {
+      "theoretical_yield": "~80%",
+      "purity": "98% GC",
+      "source": "US6252113B1"
+    },
+    "step_3": {
+      "theoretical_yield": "~95%",
+      "purity": "96%",
+      "source": "US6252113B1"
+    },
+    "evidence": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md",
+      "https://patents.google.com/patent/US6252113B1/en"
+    ]
+  },
+  "claim_4": {
+    "syntex": {
+      "status": "not_run",
+      "applicability": "not_assessed"
+    },
+    "yield_bert": {
+      "status": "not_run",
+      "applicability": "inapplicable"
+    },
+    "drfp": {
+      "status": "not_run",
+      "applicability": "inapplicable"
+    },
+    "evidence": [
+      "results/metoprolol/model_versions.json",
+      "results/metoprolol/normalized/evidence_index.json"
+    ]
+  },
+  "claim_5": {
+    "water_mp_estimate": 146.26,
+    "water_bp_estimate": 439.86,
+    "api_provided_experimental_values": false,
+    "evidence": [
+      "results/epi_suite_route_materials/analysis.md"
+    ]
+  },
+  "claim_6": {
+    "step_2_condition": "epichlorohydrin, aqueous 50% NaOH, temperature ~50→60 °C",
+    "step_3_condition": "isopropylamine (3–6 eq) in isopropanol, reflux 2–5 h",
+    "evidence": [
+      "report/metoprolol_model_patent_comparison_2026-12-16.md"
+    ]
+  }
+}

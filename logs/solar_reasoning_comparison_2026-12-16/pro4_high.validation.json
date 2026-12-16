@@ -1,0 +1,50 @@
+{
+  "model_id": "upstage/solar-pro4",
+  "provider_id": "upstage",
+  "opencode_version": "1.19.6",
+  "variant": "high",
+  "catalog_context_limit": 524288,
+  "catalog_output_limit": 131072,
+  "json_event_count": 3,
+  "step_start_count": 1,
+  "step_finish_count": 1,
+  "tool_call_event_count": 0,
+  "retry_count_observed": 0,
+  "usage": {
+    "total_tokens": 38150,
+    "input_tokens": 33271,
+    "output_tokens": 531,
+    "reasoning_tokens": 4348,
+    "cache_read_tokens": 0,
+    "cache_write_tokens": 0,
+    "reported_cost": 0.0158361
+  },
+  "response_sha256": "0d58ea203d380603d504ca0e2c27e7f186ffde0416b231fd061a3491952a93ea",
+  "checked_local_evidence_paths": [
+    "report/metoprolol_model_patent_comparison_2026-12-16.md",
+    "results/candidate_screening/metoprolol/aizynthfinder.json",
+    "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv",
+    "results/epi_suite_route_materials/analysis.md",
+    "results/metoprolol/model_versions.json",
+    "results/metoprolol/normalized/evidence_index.json",
+    "results/model_smoke_tests/askcos/metoprolol_step2_response_20261215_145218_14390.json",
+    "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json"
+  ],
+  "all_local_evidence_paths_exist": true,
+  "fixed_rubric_10_point": {
+    "follows_no_run_no_write_task": true,
+    "cites_existing_paths": true,
+    "separates_model_route_from_patent_route": true,
+    "conditions_and_units_match_source": true,
+    "separates_patent_experiment_from_predictions": true,
+    "ranking_scores_not_yields": true,
+    "synthx_demo_distinguished_from_live_inference": false,
+    "yield_model_scope_status_correct": true,
+    "epi_values_labeled_as_estimates": true,
+    "valid_json_and_required_claims": true
+  },
+  "manual_score": 9,
+  "manual_score_max": 10,
+  "status": "review_required",
+  "score_note": "One point lost: response states SynthEx live inference was not run, but omits that the official offline demo is simulated and distinct from live inference. No separate model judge was called."
+}

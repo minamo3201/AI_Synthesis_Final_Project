@@ -42,3 +42,8 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 
 - The user-approved Solar Mini 4.5 high small JSON test completed once: 33,253 input, 1,178 output, 6,951 reasoning tokens; OpenCode-reported cost $0.0065769; 28.93 s; 10/10 manual rubric. Solar Pro 4 and the other two reasoning cells remain unrun and require individual approval.
 - Edge 159 Markdown-to-PDF fixture conversion and actual PDF page count validation passed (one page; image/table fixture and chemistry symbols checked). Word COM export still times out for an unconfirmed reason. Final report generation and final PDF page count remain pending.
+
+## Reasoning comparison and PDF pagination stress test (2026-12-16)
+
+- Mini 4.5 high and Pro 4 high small JSON tests are complete with identical frozen inputs; manual rubric scores are 10/10 and 9/10. Pro missed only the simulated SynthEx offline-demo versus live-inference distinction. Token, cost, timing, exact model and settings are in the per-run JSON records. Both max tests remain pending separate approval; no final report was generated.
+- PDF fixture verification passed for five pages with four tables, structure images, explicit page breaks and tested chemical-symbol code points. The 21-page boundary fixture was rejected by the <=20 validator. Reproducible source fixtures are under `logs/pdf_fixtures/`; final PDF validation must run on the actual generated submission pair.

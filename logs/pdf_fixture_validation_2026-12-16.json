@@ -1,0 +1,54 @@
+{
+  "renderer": "Microsoft Edge 159 headless via skill/synthesis-report/scripts/md_to_edge_pdf.py",
+  "fixture_only": true,
+  "submission_pdf_created": false,
+  "multipage_fixture": {
+    "markdown": "logs/pdf_fixtures/multipage_test.md",
+    "docx": ".cache/docx-pdf-preflight/multipage_test.docx",
+    "pdf": ".cache/docx-pdf-preflight/multipage_test.pdf",
+    "pdf_pages": 5,
+    "docx_tables": 4,
+    "docx_images": 1,
+    "pdf_images": 5,
+    "page_markers": {
+      "PAGE-01": true,
+      "PAGE-02": true,
+      "PAGE-03": true,
+      "PAGE-04": true
+    },
+    "chemical_symbol_codepoints_preserved": {
+      "U+00B0": true,
+      "U+00B1": true,
+      "U+03B2": true,
+      "U+2192": true,
+      "U+2082": true,
+      "U+2084": true,
+      "U+2212": true,
+      "U+00B5": true
+    },
+    "validator_passed_under_20_pages": true,
+    "docx_output": ".cache/docx-pdf-preflight/multipage_test.docx",
+    "pdf_output": ".cache/docx-pdf-preflight/multipage_test.pdf"
+  },
+  "page_limit_fixture": {
+    "markdown": "logs/pdf_fixtures/page_limit_21.md",
+    "docx": ".cache/docx-pdf-preflight/page_limit_21.docx",
+    "pdf": ".cache/docx-pdf-preflight/page_limit_21.pdf",
+    "pdf_pages": 21,
+    "visuals_and_table_present": true,
+    "validator_expected_exit": 1,
+    "validator_observed_rejection": "PDF exceeds page limit: 21>20",
+    "docx_output": ".cache/docx-pdf-preflight/page_limit_21.docx",
+    "pdf_output": ".cache/docx-pdf-preflight/page_limit_21.pdf"
+  },
+  "edge_nonfatal_stderr": "Non-fatal Edge plugin_browser_pipe name collision reported while another browser process may own it; stable PDFs were written and validated.",
+  "word_export_root_cause": "Unknown; previous COM export timed out; Edge fallback remains in use.",
+  "reproduction_commands": [
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/md_to_docx.py logs/pdf_fixtures/multipage_test.md .cache/docx-pdf-preflight/multipage_test.docx",
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/md_to_edge_pdf.py logs/pdf_fixtures/multipage_test.md .cache/docx-pdf-preflight/multipage_test.pdf --timeout 120 --settle-timeout 15",
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/validate_report_package.py --docx .cache/docx-pdf-preflight/multipage_test.docx --pdf .cache/docx-pdf-preflight/multipage_test.pdf --max-pages 20 --require-visuals",
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/md_to_docx.py logs/pdf_fixtures/page_limit_21.md .cache/docx-pdf-preflight/page_limit_21.docx",
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/md_to_edge_pdf.py logs/pdf_fixtures/page_limit_21.md .cache/docx-pdf-preflight/page_limit_21.pdf --timeout 120 --settle-timeout 15",
+    ".venv\\report-docx\\Scripts\\python.exe skill/synthesis-report/scripts/validate_report_package.py --docx .cache/docx-pdf-preflight/page_limit_21.docx --pdf .cache/docx-pdf-preflight/page_limit_21.pdf --max-pages 20 --require-visuals (expected exit 1)"
+  ]
+}

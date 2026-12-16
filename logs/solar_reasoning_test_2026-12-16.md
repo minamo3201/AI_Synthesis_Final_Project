@@ -1,39 +1,44 @@
-﻿# Solar Mini 4.5 high reasoning smoke test — 2026-12-16
+# Solar reasoning comparison and PDF renderer validation ? 2026-12-16
 
-## Authorization and scope
+## Approved Solar Pro 4 high call
 
-The user approved one Solar Mini 4.5 `high` test only. The test used the project synthesis Skill, Metoprolol identity/evidence and the six-claim JSON check. It was not a final report generation. No Solar Pro 4 request or other Mini reasoning level was run. No second judge model, model/tool execution, edit or automatic retry occurred.
+- Exact model: `upstage/solar-pro4`; OpenCode 1.19.6; explicit `--variant high`; catalog context/output limits 524,288/131,072 tokens. Project configuration has no default variant. OpenCode did not expose a separate per-request context cap; no per-call output cap was configured, and the CLI exposes no per-run output-cap option. Catalog maxima are not per-call guarantees.
+- One approved CLI invocation completed in 52.7359 seconds, exit code 0. One `step_start` and one `step_finish` were observed; no tool event, retry event, authentication error, quota error or abnormal token use. Provider transport retry telemetry is not exposed by this event stream. No automatic retry or judge-model call occurred.
+- Usage: 33,271 input, 531 output, 4,348 reasoning, 38,150 total; cache read/write 0; OpenCode-reported cost $0.0158361. Observed inference-step/request count: one.
+- Identical comparison inputs: 69,242 attachment bytes, all 11 file contents matched the frozen Mini high packet; prompt SHA-256 `7ab358197e6d39d8401bd440fab47edcb4f8c1f426558ff16b6eaacb799bfbb3`.
+- Manual fixed-rubric result: 9/10. Evidence paths existed; JSON-only task/no-tool compliance, actual AiZynth target inference versus ranking score, patent step yields/purities, condition ranks not being yields, not-run/applicability statuses, EPI values labeled as estimates, and patent condition ranges/units passed. One item failed: it marked SynthEx live inference not run but omitted that the offline demo is simulated and distinct from live target inference. No separate judge model was called. See raw JSONL, parsed JSON, run record and validation JSON in `logs/solar_reasoning_comparison_2026-12-16/`.
 
-## Attempt record
+## Comparison with Solar Mini 4.5 high
 
-1. Local CLI syntax attempt: `opencode.cmd run --dir . --model upstage/solar-mini-4-5 --variant high --format json --file ... <prompt>` exited 1 in 3.02 seconds with `File not found` because OpenCode 1.19.6 treated the trailing positional prompt as another `--file` value. It emitted no `step_start` event, so API request count was zero. This local invocation failure is described in `mini45_high.run.json`; it did not contact Solar.
-2. Corrected one-time invocation placed the prompt positional first, followed by explicit model/variant/options and the same 11 attachments. It completed successfully. No retry was issued.
+| Metric | Mini 4.5 high | Pro 4 high |
+|---|---:|---:|
+| Model ID | `upstage/solar-mini-4-5` | `upstage/solar-pro4` |
+| Catalog context/output | 524,288 / 131,072 | 524,288 / 131,072 |
+| Input tokens | 33,253 | 33,271 |
+| Output tokens | 1,178 | 531 |
+| Reasoning tokens | 6,951 | 4,348 |
+| Total tokens | 41,382 | 38,150 |
+| Reported cost | $0.0065769 | $0.0158361 |
+| Elapsed | 28.9345 s | 52.7359 s |
+| Manual score | 10/10 | 9/10 |
+| Observed model steps | 1 | 1 |
 
-## Effective settings and usage
+On these two single small-task runs, Pro used 5,773 fewer total tokens and 2,603 fewer reasoning tokens, but also produced 647 fewer output tokens and lost one rubric point. Pro's reported cost was approximately 2.41 times Mini's; runtime was approximately 1.82 times Mini's. This is not enough evidence to generalize model quality or select high for the final report. The professor's max baseline remains untested; both max calls await separate user approval. No final report was generated.
 
-- Provider/model: `upstage/solar-mini-4-5` (Solar Mini 4.5)
-- OpenCode: 1.19.6
-- Reasoning: explicitly selected `high` with `--variant high`; the project config has no model/reasoning default.
-- Context/output settings: OpenCode catalog advertises maximum context 524,288 and output 131,072 tokens. These are catalog limits, not a per-request context or output budget field. The CLI exposes no per-run output cap.
-- Actual request usage event: input 33,253; output 1,178; reasoning 6,951; total 41,382; cache read/write 0.
-- OpenCode-reported cost: $0.0065769. Account balance and invoice were not inspected.
-- Elapsed wall time: 28.93 s.
-- Calls: one OpenCode model step and one inference request observed; zero tool-call events and zero retries observed. The local parser error above produced zero API requests. OpenCode did not expose a lower-level transport retry counter.
-- Prompt hash and input attachment SHA-256 values are in `mini45_high.run.json`. Original Skill and test-plan input snapshots are preserved under `input_snapshot/` to keep future approved tests content-identical.
+## Edge headless PDF fixtures
 
-## Output validation
+- Renderer: installed Microsoft Edge 159 headless through `skill/synthesis-report/scripts/md_to_edge_pdf.py`; DOCX creation via `md_to_docx.py`; package/page validation via `validate_report_package.py --max-pages 20 --require-visuals`.
+- Multipage fixture: four tables and structure image in DOCX; Edge PDF had 5 pages and 5 embedded image instances. All four section markers survived; code points for ?, ?, ?, ?, ?, ?, ?, ? were present in extracted PDF text. The package validator passed.
+- Boundary fixture: DOCX had a table and structure image; rendered PDF had exactly 21 pages. The validator exited 1 with `PDF exceeds page limit: 21>20` (visual/table requirements passed), demonstrating the limit check works.
+- Edge emitted a non-fatal `plugin_browser_pipe` collision warning while another process may own the pipe; both PDFs were written stably and validated. The existing Word COM export timeout's root cause remains unknown. LibreOffice is still not installed.
+- Reproducible synthetic Markdown inputs are tracked in `logs/pdf_fixtures/`; generated DOCX/PDF outputs are under ignored `.cache/docx-pdf-preflight/`. No submission DOCX/PDF was generated. Exact commands and counts are in `logs/pdf_fixture_validation_2026-12-16.json`.
 
-Raw OpenCode event stream: `mini45_high.jsonl`; stderr: `mini45_high.stderr.txt`; parsed response: `mini45_high.result.json`; validation: `mini45_high.validation.json`.
+## Final local checks
 
-The response is a valid JSON object with the six required claim groups. The fixed 10-point rubric scored **10/10**. All eight source paths cited by the response exist. It correctly distinguishes the AiZynthFinder route score and condition ranks from yields; separates the US6252113B1 experimental yields/purities; marks SynthEx live inference not run and Yield-BERT/DRFP target predictions inapplicable; identifies the EPI water values as estimates with no experimental values in that response; and gives the patent conditions with units supported by the cited text. This score applies only to this short smoke task, not report quality or max-level comparison.
+- Encoding audit: 274 text files scanned, 0 invalid UTF-8 files, 0 replacement characters and 0 suspicious question-mark runs (`logs/utf8_audit_reasoning_comparison_2026-12-16.json`).
+- Report input preflight: Metoprolol identity and all 44 required evidence paths passed; final Markdown/DOCX/PDF are correctly still absent (`logs/report_input_audit_reasoning_comparison_2026-12-16.json`).
 
-## Other work in this continuation
+## Status and next gates
 
-- Word COM test: `ExportAsFixedFormat` and `SaveAs2` had previously stalled for 30–40 seconds after opening the fixture and returning a page count. No matching Word application fault event was found in the queried application log window. The root cause remains unknown; a hidden/modal wait or export pipeline issue is only a hypothesis.
-- Free renderer: the installed Microsoft Edge 159.0.4402.55 generated a PDF from a synthetic Markdown fixture via the new `md_to_edge_pdf.py` helper. The PDF was one page, contained one image, and text extraction preserved `° ± β → ₂ −`. The existing package validator passed the corresponding fixture DOCX (one image, one table) and PDF (one page, <=20). A nonfatal Edge plugin-pipe warning was emitted while an existing Edge process was open, but output completed; no user Edge window was stopped.
-- LibreOffice remains uninstalled. Its official Windows requirements say administrator rights are needed; no installation or elevation was attempted. Official headless conversion syntax and the Edge fallback are documented in `SKILL.md`.
-- Text decoding checks are recorded in `logs/utf8_audit_2026-12-16.json`. `PROGRESS.md` was restored from the intact pre-corruption history with the Aspirin inference line corrected from its run artifact. Korean content checks and BOM-aware UTF-8/UTF-16 text scanning passed; PowerShell display garbling was distinguished from actual file content using Unicode-escape inspection.
-
-## Pending
-
-Solar Pro 4 high/max and Solar Mini 4.5 max remain unrun and require separate approval. Do not start another model call until the user has reviewed this result. The final report, DOCX and PDF do not exist; final 20-page validation has not run.
+- Completed: Mini high and Pro high one-call comparison; multi-page PDF and 21-page rejection tests; docs and Skill updated.
+- Pending: Pro max and Mini max each require separate approval. Do not batch. Do not generate the final report yet. Use professor's max baseline when authorized and do not claim final DOCX/PDF page-count validation until the actual report pair is rendered and checked.
