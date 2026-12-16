@@ -78,4 +78,5 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [x] Recorded DS as visualization-only. Installed menu metadata and official product docs indicate the built-in solvent-accessibility task is for protein residues; no small-molecule reaction accessibility score was claimed.
 - [x] Reused four existing MOPAC PM7 geometries to calculate a separate RDKit/FreeSASA static per-site SASA proxy and export SDFs for inspection. No MOPAC rerun; no DS SASA or reaction-trajectory calculation.
 - [x] Updated evidence index/manifest and Skill guidance. Input preflight now checks the expanded evidence graph (59 paths).
-- [ ] Run final sensitive-data/size/diff checks, local commit, then security-check and push this explicitly authorized update. Do not call Solar or create the final report.
+- [x] Pre-push security scan passed (22 files, 468,176 bytes, max 73,958; no secrets, personal profile paths, excluded trees, or oversized files); local commit `79ca548` pushed to the existing origin and remote/local SHA matched.
+- [ ] Continue to hold Solar API and final report generation until separately authorized. Do not modify the Data Mining project.
