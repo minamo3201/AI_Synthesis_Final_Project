@@ -82,5 +82,5 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [ ] Continue to hold Solar API and final report generation until separately authorized. Do not modify the Data Mining project.
 
 - [x] Record harness provider support/auth boundaries and prepare a credential-free Pi Solar provider template; Feynman Pro-class restriction documented.
-- [ ] Re-run clean-clone RDKit/FreeSASA verification after committing .gitattributes byte-preservation fix for MOPAC raw outputs.
+- [x] Re-ran clean-clone input/Skill checks and RDKit/FreeSASA; .gitattributes preserves MOPAC raw-file hashes and both derived output hashes matched tracked originals.
 - [ ] Generate the final Solar Pro 4 max report only after separate approval; convert and verify the submitted PDF actual page count.

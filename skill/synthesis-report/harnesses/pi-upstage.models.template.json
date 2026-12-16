@@ -10,6 +10,12 @@
           "name": "Solar Pro 4 (Upstage)",
           "reasoning": true,
           "input": ["text"],
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.06,
+            "cacheWrite": 0.3
+          },
           "contextWindow": 524288,
           "maxTokens": 131072,
           "compat": { "supportsReasoningEffort": true },

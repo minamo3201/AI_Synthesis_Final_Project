@@ -133,6 +133,6 @@ Updated: 2026-12-16 (Asia/Seoul)
 
 - OpenCode 1.19.6 has an Upstage auth entry without exposing its value. Pi 0.73.1 has no configured Solar model/key; Feynman 0.5.85 has no authenticated model and explicitly blocks Pro-class IDs. No Solar call was made.
 - Added a credential-free Pi custom-provider template and a harness/reproduction plan. Pi inference needs a separately approved user credential and one approved smoke request; Feynman cannot provide Solar Pro 4 parity under current policy.
-- Fresh clone passed the 59-file input preflight and 13/13 Skill audit. MOPAC raw outputs initially failed hash verification because Windows checkout converted LF to CRLF; .gitattributes now disables text conversion for those raw outputs. Re-run after committing this fix.
+- First clone passed the 59-file preflight/Skill audit but MOPAC hash check exposed CRLF conversion. After .gitattributes fix, second clean clone at 7f5296c passed 61-file preflight and Skill 13/13; RDKit/FreeSASA outputs reproduced byte-for-byte (both output hashes matched). This does not prove six-model inference reproduction.
 - Terminal rendering looked corrupted, but UTF-8 scans found no U+FFFD in Skill, progress, plan, or audit files.
 - Final Solar report, DOCX/PDF, and page-count validation remain pending separate user approval. No report generated.
