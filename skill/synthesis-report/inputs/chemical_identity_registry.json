@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "target": "Metoprolol",
+  "policy": "Names and structures are paired for review. A registry match is a consistency check, not a substitute for checking atom connectivity and authoritative chemical sources.",
+  "identities": [
+    {
+      "id": "metoprolol",
+      "display_name": "Metoprolol",
+      "smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1",
+      "required_in_identity_table": true
+    },
+    {
+      "id": "methoxyethyl_phenol",
+      "display_name": "4-(2-methoxyethyl)phenol",
+      "smiles": "COCCc1ccc(O)cc1",
+      "required_in_identity_table": true
+    },
+    {
+      "id": "epichlorohydrin",
+      "display_name": "Epichlorohydrin",
+      "smiles": "ClCC1CO1",
+      "required_in_identity_table": true
+    },
+    {
+      "id": "metoprolol_glycidyl_ether",
+      "display_name": "Metoprolol glycidyl ether",
+      "smiles": "COCCc1ccc(OCC2CO2)cc1",
+      "required_in_identity_table": true
+    },
+    {
+      "id": "isopropylamine",
+      "display_name": "Isopropylamine",
+      "smiles": "CC(C)N",
+      "required_in_identity_table": true
+    },
+    {
+      "id": "chloroperoxybenzoic_acid",
+      "display_name": "3-chloroperoxybenzoic acid",
+      "smiles": "O=C(OO)c1cccc(Cl)c1",
+      "required_in_identity_table": true,
+      "forbidden_names": ["chloroacetic acid peroxide", "chloroacetic peroxide"]
+    },
+    {
+      "id": "allyl_chloride",
+      "display_name": "Allyl chloride",
+      "smiles": "C=CCCl",
+      "required_in_identity_table": true
+    }
+  ]
+}

@@ -94,3 +94,11 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 - [x] Updated canonical Skill, README, PROGRESS, submission index, HACL evidence/draft, and quality audit. Report prose was not edited; no further Solar API call occurred.
 - [ ] User regenerates with corrected Skill using Solar Pro 4 max and reviews source URLs, chemical identity, execution statuses, and number meanings; rerun package validation after an approved/authorized run.
 - [ ] User completes HACL personal fields, self-assessment, final confirmation, and signature; then submit the corrected document and repository link.
+
+
+## Last pre-regeneration gate — 2026-12-16
+
+- [x] Quality-audit findings encoded in Skill, content validator, evidence-aware number auditor, finalization pipeline, and manifest.
+- [x] Original Solar outputs archived for before/after comparison; fixture suite and manifest preflight pass.
+- [ ] User regenerates report with Solar Pro 4 max; then all claim audits and actual PDF <=20-page check must pass before submission.
+- [ ] Complete HACL personal fields/check boxes/signature and final GitHub security/push verification.

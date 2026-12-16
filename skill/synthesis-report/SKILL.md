@@ -24,9 +24,17 @@ OpenCode 프로젝트 설정은 `./skill`을 Skill source로 등록한다. 사�
 
 ## 반응물 이름과 구조 확인
 
-- 경로에 포함된 모든 전구체·시약의 SMILES를 원자/작용기 수준에서 검토하고, 표시 이름이 실제 구조와 일치하는지 source record 또는 구조 변환으로 확인한다. 모델이 반환한 이름을 SMILES 확인 없이 복사하지 않는다.
+- 모든 대상·주요 전구체·시약·중간체의 이름과 SMILES를 같은 표 행에 짝지어 표시한다. RDKit canonicalization만으로 이름을 증명했다고 하지 말고, 공식 원자료/특허/공신력 있는 화학 레코드와 원자 연결 및 작용기를 확인한다. source의 이름·SMILES가 불일치하면 임의로 고쳐 쓰지 말고 `failures.md`에 불일치와 확인된 원문을 기록한다.
+- `inputs/chemical_identity_registry.json`은 알려진 종의 정적 교차 검사 목록이다. `validate_report_content.py`가 필수 이름-SMILES 행과 알려진 잘못된 이름을 검사한다. registry 통과가 일반적인 화학 이름의 진위를 자동 증명하지는 않으므로 새 이름은 사람이 구조와 authoritative source를 검토한다.
 - 모델의 atom-mapped 반응과 반응 방향을 확인해 전구체 생성 단계가 화학적으로 무엇을 하는지 구분한다. 반응 template 분류가 `Unrecognized`면 생성물·시약 identity 및 반응 유형을 별도로 검토하고, 미확인인 경우 이름을 추정하지 않는다.
-- 예: `O=C(OO)c1cccc(Cl)c1`은 chloroperoxybenzoic acid 계열의 구조이므로 이를 chloroacetic acid peroxide라고 부르면 안 된다. 이름은 모델 텍스트보다 확인된 구조를 따른다.
+- 예: `O=C(OO)c1cccc(Cl)c1`은 3-chloroperoxybenzoic acid 구조와 부합한다. 이를 chloroacetic acid peroxide라고 부르지 않는다. 이름은 모델 텍스트보다 확인된 구조와 원자료를 따른다.
+
+## 경로 방향 및 단계 번호
+
+- AiZynthFinder는 제품에서 출발물질 쪽으로 펼치는 **역합성**이다. 해당 결과 노드는 `R1`, `R2`, `R3`처럼 R 접두사를 붙이고 대상에 가까운 역합성 단계부터 일관되게 표기한다.
+- 특허/문헌 공정은 출발물질에서 제품으로 진행하는 **순방향 합성**이며 `F1`, `F2`로 별도 표기한다. `R1`과 `F1`은 서로 다른 번호 체계다. 표와 본문에서 이를 같은 “Step 1”로 혼합하지 않는다.
+- 현재 경로의 crosswalk는 `inputs/reaction_stage_crosswalk.json`에 있다: AiZynth `R1→F2`, `R2→F1`, `R3→특허 단계 없음`; ASKCOS/Parrot Step 2→F1, Step 3→F2; 특허 Step 1→F1, Step 2→F2. 보고서에 이 mapping을 문장이나 표로 명시한다.
+- 모델이 제안한 epichlorohydrin 선행 제조 분기(예: allyl chloride 포함)는 독립된 원문/실험 근거가 없으면 “검증되지 않은 모델 가설”로 표시한다. 실제 검증된 합성 경로/실험 결과라고 제시하지 않는다. 특허가 epichlorohydrin을 출발 원료로 직접 투입한 사실과 구별한다.
 
 # 결과 폴더
 
@@ -82,6 +90,10 @@ Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`�
 | 수율 | https://github.com/rxn4chemistry/rxn_yields | 현재 확보된 Yield-BERT checkpoint는 Buchwald–Hartwig HTE에 해당한다. 범위를 벗어난 반응은 적용 불가 또는 진단값으로 표시한다. |
 | 수율 특성 표현 | https://github.com/reymond-group/drfp | DRFP는 반응 fingerprint 표현이다. fingerprint 또는 모델 점수 자체를 수율로 부르지 않는다. |
 
+보고서 모델 출처 표는 `results/metoprolol/model_versions.json`에서 각 모델의 정확한 공식 URL, branch, full commit SHA 및 기록된 package/model version을 가져온다. 별도 release/package version이 확인되지 않으면 그 사실을 명시하고 commit을 재현 식별자로 쓴다. 공식 URL·버전 상태·commit 중 하나라도 빠지면 불완전하다.
+
+`check_numbers.py`용 evidence alias는 `results/metoprolol/normalized/evidence_index.json`의 모델/분석 ID와 checker가 등록한 `patent`, `reasoning_comparison`, `report_generation`, `stage_crosswalk`, `model_versions`, `target_input`이다. 수치 주장 행에는 예를 들어 `〔근거: askcos_context_recommender, patent〕`처럼 실제 사용한 alias를 적는다. Checker는 인용된 원본만 수치 근거 후보로 삼고 단위·측정 의미·화학종·단계 맥락을 비교한다. 같은 값이 다른 분자/단계에서 발견돼도 통과하지 않는다. 인용 없는 수치, 알 수 없는 alias, 반올림으로도 원천값을 찾을 수 없는 값은 실패다.
+
 ### Yield inference boundary
 
 The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig held-out benchmark only; it does not accept arbitrary route reactions. Do not run the benchmark adapter and relabel its metrics as a target prediction. The checked-in `run_drfp_yield.py --reaction <reaction-smiles>` can produce diagnostic values from the bundled AZ training split, but the result is not an applicable Metoprolol yield unless reaction class and input components are shown to match that training scope. For the current route, both target yield statuses remain `not_run` / `inapplicable`.
@@ -101,11 +113,13 @@ The checked-in `run_yieldbert.py` reproduces the official Buchwald–Hartwig hel
 
 # 보고서 생성
 
-보고서에는 물질 선정 근거, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 경로 및 단계별 조건, 적용 가능한 수율 결과, 결과 비교, 한계와 실패, 재현 절차를 포함한다. 표와 본문에서 각 모델의 정확한 공식 저장소 URL을 클릭 가능한 링크로 제공하고, URL·branch·commit·환경·실행 방법을 연결한다. 실험값 및 물성 비교에는 가능한 한 직접 확인할 수 있는 특허·NIST·정부·공급자 원문 링크를 붙이고, 공급자/편찬값을 peer-reviewed 측정값처럼 표현하지 않는다. 근거가 없는 문장은 미확인으로 표시하거나 제외한다. 그림은 구조식과 반응 경로가 읽히는 크기로 만들고 본문에서 설명한다.
+보고서에는 물질 선정 근거, 이름-SMILES 확인 표, 구조 그림, 모델·버전·환경, 입력과 실행 방식, 별도 접두사의 역합성/순방향 단계, 단계별 조건, 적용 가능한 수율, 결과 비교, 한계·실패, 재현 절차를 포함한다. 여섯 모델 각각에 클릭 가능한 공식 URL, branch, full commit SHA, 기록된 package/model version 또는 버전 미확인 설명, 실행 환경·방법·결과 상태를 기재한다. 모든 수치 사실 문장과 표 행에는 `〔근거: <evidence-index alias>〕`를 붙인다. 특허/물성 비교에는 직접 원문 링크를 붙이고 실측·estimate·vendor/compiled reference를 구분한다. 현재 artifact와 status manifest를 다시 읽어 작성하고 과거 preflight 상태 문장을 복사하지 않는다. 그림은 읽기 쉬운 크기로 넣고 본문에서 설명한다.
 
 최종 DOCX/PDF 문장은 Solar Pro 4가 이 Skill과 검증된 프로젝트 자료를 읽고 생성해야 한다. Solar Pro 4를 사용할 수 없거나 사용 한도에 도달하면 호출하지 말고 보고서 생성 직전까지 준비한다. 사람이 최종 문장을 직접 편집하지 않는다. 수정이 필요하면 이 Skill 또는 근거 자료를 개선한 뒤 Solar Pro 4로 다시 생성한다. 사용 전 사용자 확인을 받는다.
 
-DOCX is created with `scripts/md_to_docx.py`. The installed Microsoft Edge headless renderer is the current no-install PDF path: run `scripts/md_to_edge_pdf.py`, then `scripts/validate_report_package.py --docx <file.docx> --pdf <file.pdf> --max-pages 20 --require-visuals`. The validator checks DOCX integrity, embedded visuals/tables and the rendered PDF page count. Edge passed a five-page multipage fixture and the validator rejected a 21-page fixture as expected. These are fixture tests only; the actual submission PDF must still be rendered and checked.
+기존 Solar 산출물이 있으면 재생성 전에 Markdown/DOCX/PDF를 `report/archive/<audit-date>/`로 바이트 단위 보존하고 SHA-256 manifest를 남긴다. archive는 HACL 수정 전후 비교 자료이며 과학적 근거나 최신 실행 상태로 사용하지 않는다. 유효한 분석과 그림은 원본 evidence에서 다시 검증해 유지한다. 기존 DOCX/PDF를 교체할 때는 `finalize_report.py --overwrite-derived`를 사용하고, Markdown은 Solar Pro 4가 작성한다.
+
+DOCX is created with `scripts/md_to_docx.py`. The installed Microsoft Edge headless renderer is the current no-install PDF path. `finalize_report.py` runs content/evidence checks, DOCX conversion, Edge PDF rendering and `validate_report_package.py` in order. The validator checks DOCX integrity, visuals/tables and the actual rendered PDF page count. Edge passed multipage fixtures and the validator rejected a 21-page fixture. For each newly generated report, render and validate that report's actual PDF; fixture results do not substitute for it.
 
 EPI Suite Web beta 결과의 파일 identity/metadata만 확인할 때는 `scripts/validate_epi_result.py`를 실행한다. 이 도구는 원본 응답 해시, structured estimate, HTTP 상태 및 degraded 서비스 주의가 metadata와 일치하는지만 확인하며 MPBPWIN의 과학적 정확도를 검증하지 않는다.
 
@@ -122,7 +136,7 @@ python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthe
 
 Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
 
-보고서 생성 전에는 근거 manifest, 모델/체크포인트 커밋, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 보고서 문안을 쓰기 전 현재 작업 시점의 결과 파일을 확인하고, 과거 preflight 기록의 “아직 생성되지 않음/렌더되지 않음” 같은 상태 문장을 그대로 복사하지 않는다. 완성본이 실제로 존재하는 상태라면 그 상태와 모순되는 문장을 쓰지 않는다. `check_numbers.py`는 Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않음을 확인한 뒤에만 실행한다. 이 스크립트는 `--dir` 내부에서 같은 숫자를 찾는 presence checker일 뿐이며 의미, 단위, 부호, 열거형/명령 숫자, 외부 evidence 경로를 완전히 검증하지 않는다. 보고서의 주장마다 원천 파일을 찾아 의미·부호·단위·분자/반응 단계가 맞는지 검토한다. `check_numbers.py`가 수치를 표시하면 숫자 일치만으로 통과/오류를 판정하지 말고, 검토 범위·결과·미해결 항목을 숫자 감사 로그에 남긴다. 검증기/최종화 스크립트가 숫자 감사 실패를 이유로 중단하면 이를 우회하지 않는다. DOCX 구조/그림과 실제 렌더된 PDF 쪽수≤20을 검증한다. 최종 문서는 Solar Pro 4가 생성하고 사람은 본문 문장을 직접 편집하지 않는다. 오류가 나면 원고를 손으로 고치는 대신 Skill/근거/실행 코드를 개선한다.
+보고서 생성 전에는 근거 manifest, model/checkpoint commit, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 문안 작성 직전에 실제 파일과 상태 manifest를 다시 읽어 과거 preflight의 “아직 생성/렌더되지 않음” 문장을 복사하지 않는다. Solar Pro 4가 Markdown을 저장하고 존재·비어 있지 않은 UTF-8임을 확인한 뒤 `validate_report_content.py`와 `check_numbers.py`를 실행한다. 전자는 이름-SMILES 표, 금지 별칭, R/F 단계 구분, 미검증 epichlorohydrin 분기 표시, 공식 6개 URL/branch/commit, stale 상태, 코드 펜스와 줄별 명령을 검사한다. 숫자 checker는 manifest evidence index의 원본·분석·benchmark/property/patent 자료를 연결하고 모든 숫자 주장에 alias 인용을 요구한다. 수치가 어딘가 존재하는지만으로 통과시키지 않으며, 측정 의미·단위/미확인 상태·분자·반응 단계가 불일치하거나 모호하면 실패한다. 실패와 JSON audit을 보존하고 우회하지 않는다. DOCX와 실제 Edge PDF의 그림/표 및 쪽수≤20을 검증한다. 최종 문장은 Solar Pro 4가 작성하며 사람이 직접 편집하지 않는다. 오류는 Skill/근거/코드를 개선한 후 승인된 새 생성으로 해결한다.
 
 # 추가 분석
 
@@ -176,7 +190,7 @@ Label every item as one of: actual target inference, simulated/offline demo, sep
 
 Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with inline references to tracked figures and supporting evidence. Include target/SMILES, route and intermediates, conditions with unknown units marked unknown, patent results, model-status/applicability table, yield-scope discussion, additional analyses, limitations, external dependencies and reproducibility. Do not run any model, install anything, call APIs, or create a second report during this drafting pass. Do not run iterative Edit/QA model cycles.
 
-After Solar Pro 4 writes the single draft, do not assume the assistant response was saved. First confirm `report/metoprolol_final.md` exists, is nonempty, and is UTF-8. If it is absent or empty, stop; do not run any checker or converter. Then run `skill/synthesis-report/scripts/finalize_report.py` from the project root. This orchestrator explicitly calls `check_numbers.py --report <markdown> --dir results/metoprolol`, then the positional-argument Markdown-to-DOCX converter, the Edge PDF renderer with timeout, and `validate_report_package.py --docx ... --pdf ... --max-pages 20 --require-visuals`. It verifies the actual PDF page count returned by the validator. The number checker is only a presence check, not semantic proof; inspect flagged values against their cited sources. On any error, stop; preserve logs and partial files, fix Skill/evidence/code, and obtain approval before another Solar generation. Never claim the final report passed until an actual rendered PDF <=20 pages is verified.
+After Solar Pro 4 writes the single draft, confirm it exists, is nonempty UTF-8, then run the integrated `finalize_report.py` from the project root. It first runs `validate_report_content.py`, then the manifest-aware semantic numeric checker, then DOCX conversion, Edge PDF rendering, and package/page-count validation. On any failure, stop and preserve the report and JSON audit; do not convert a failed claim set, suppress errors, or manually edit report prose. Fix Skill/evidence/code before another user-approved Solar generation. A final pass requires all static/content and numeric checks plus an actual rendered PDF of 20 pages or fewer.
 
 For the final report, use model `upstage/solar-pro4` with explicit `--variant max`. This is the project-required authoring model and matches the professor's grading environment. In the four one-call smoke tests, Mini 4.5 high scored 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each setting was tested once on a small JSON evidence check; these scores do not predict full-report quality. Pro 4 high and max both omitted the simulated offline-demo versus live-inference distinction, so the current Skill makes that distinction mandatory. Mini max scored 10/10 but does not replace the required Solar Pro 4 report author. Pin the exact model and variant in every OpenCode command; the model catalog advertises a 131072 output ceiling but the CLI has no per-run output cap. The actual per-request context cap and provider transport retries are not exposed. Do not run iterative edit/QA cycles or a judge model.
 
@@ -187,14 +201,24 @@ On this Windows machine, Word COM opened the test DOCX and counted its page, but
 After confirming a Solar-authored Markdown file exists and is nonempty, run this single ordered finalization command from the project root. It refuses to run if the Markdown is missing/empty and does not edit report prose:
 
 ```powershell
-.venv/report-docx/Scripts/python.exe skill/synthesis-report/scripts/finalize_report.py --report report/metoprolol_final.md --dir results/metoprolol --docx report/metoprolol_final.docx --pdf report/metoprolol_final.pdf --max-pages 20 --edge-timeout 120 --settle-timeout 15
+.venv\report-docx\Scripts\python.exe `
+  skill/synthesis-report/scripts/finalize_report.py `
+  --report report/metoprolol_final.md `
+  --dir results/metoprolol `
+  --evidence-manifest skill/synthesis-report/inputs/solar_report_evidence_manifest.json `
+  --docx report/metoprolol_final.docx `
+  --pdf report/metoprolol_final.pdf `
+  --max-pages 20 `
+  --edge-timeout 120 `
+  --settle-timeout 15 `
+  --overwrite-derived
 ```
 
 The helper writes temporary HTML and an isolated Edge profile under ignored `.cache/edge-pdf-render/`. It embeds local report images and has a 120-second renderer timeout. Treat the PDF as the submission rendering and inspect its figures, tables and page count; DOCX and HTML-rendered PDF can paginate differently. LibreOffice headless syntax is documented at [LibreOffice file conversion filters](https://help.libreoffice.org/latest/en-US/text/shared/guide/convertfilters.html), and Windows installation prerequisites at [LibreOffice system requirements](https://business.libreoffice.org/system-requirements/).
 
 ## Controlled reasoning-test observations (2026-12-16)
 
-All four approved one-call JSON evidence checks used identical frozen inputs. Scores were Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each configuration has n=1, so results are limited to this small task and do not establish general quality. The two Pro responses omitted that the official SynthEx offline demo is simulated and not live target inference; Mini max included this distinction. Across all calls: 133125 input, 3822 output, 22309 reasoning, 159256 total tokens; provider-reported cost $0.0425183. Recommend Pro 4 max for the final report because the project requires Pro 4 authorship and the professor will use max reasoning. Mini max tied for the highest observed score with Mini high, but is not the required report author. The current Skill strengthens the missed SynthEx requirement. Details: `report/solar_reasoning_comparison_2026-12-16.md` and per-run logs. Historical status before the user’s final generation attempt: report not yet generated; always check current files and `PROGRESS.md` before describing report status.
+All four approved one-call JSON evidence checks used identical frozen inputs. Scores were Mini 4.5 high 10/10, Pro 4 high 9/10, Pro 4 max 9/10, and Mini 4.5 max 10/10. Each configuration has n=1, so results are limited to this small task and do not establish general quality. The two Pro responses omitted that the official SynthEx offline demo is simulated and not live target inference; Mini max included this distinction. Across all calls: 133125 input, 3822 output, 22309 reasoning, 159256 total tokens; provider-reported cost $0.0425183. Recommend Pro 4 max for the final report because the project requires Pro 4 authorship and the professor will use max reasoning. Mini max tied for the highest observed score with Mini high, but is not the required report author. The current Skill strengthens the missed SynthEx requirement. Details: `report/solar_reasoning_comparison_2026-12-16.md` and per-run logs. This historical comparison does not describe current report status; read `PROGRESS.md` and inspect current artifact files before drafting.
 
 PDF renderer stress tests passed for a synthetic five-page fixture with four tables, embedded structure images, page breaks and preserved chemical-symbol code points; the 20-page validator rejected a 21-page fixture for the expected reason. These are renderer/validator fixtures only, not a submitted report or proof of DOCX/PDF pagination equivalence. Reproducible fixture Markdown is in `logs/pdf_fixtures/`; summary is `logs/pdf_fixture_validation_2026-12-16.json`.
 

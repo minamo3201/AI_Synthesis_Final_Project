@@ -155,3 +155,15 @@ Updated: 2026-12-16 (Asia/Seoul)
 - Added HACL evidence and formal draft; personal details, checkboxes, individual reflections/signature remain for the user. The HWPX template was not found in the project or extracted example folder.
 - Added submission file index and updated README, AGENTS, Skill, and manifest. Existing files and model results were not moved or deleted.
 - Latest static checks: manifest 65/65 files present (0 missing, 0 errors); Skill audit 13/13; finalization fixtures 3/3 pass (including missing-report fail-fast and synthetic one-page DOCX/PDF package); UTF-8 scan found no replacement characters in 11 key files. Solar API calls: 0; final Markdown/DOCX/PDF remain absent.
+
+
+## Final report pre-regeneration remediation (2026-12-16 latest)
+
+- [x] Preserved the exact prior Solar-authored MD/DOCX/PDF in report/archive/preaudit_2026-12-16/ and verified their SHA-256 digests against the originals.
+- [x] Updated SKILL.md, chemical identity registry, reaction-stage crosswalk, content audit, evidence-aware numeric audit, and ordered finalizer; no Solar API/model call and no report prose edit.
+- [x] Python syntax checks passed. Fixture pipeline passed 6 checks including semantic numeric mismatches, DOCX/Edge PDF, package validation and unchanged submission-Markdown hash.
+- [x] Report input preflight checked 72 paths with 0 missing / 0 errors.
+- [x] Existing report intentionally fails the new content and number audits; it is retained as the pre-audit version, not submitted.
+- [x] Updated quality audit and HACL evidence/draft; see logs/pre_regeneration_remediation_2026-12-16.md.
+- [ ] User runs Solar Pro 4 max once in OpenCode with the minimal prompt; then runs the integrated finalizer and checks the actual PDF is <=20 pages.
+- [ ] User fills HACL personal details, self-assessment, reflection and signature. GitHub push will follow the authorized clean security review.

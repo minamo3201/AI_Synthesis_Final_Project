@@ -89,3 +89,28 @@ python skill/synthesis-report/scripts/check_numbers.py --report report/metoprolo
 ## 7. 형식 검사/잔여 한계
 
 파일 크기·해시, UTF-8 Markdown, 문서 내 이미지/표/문단, PDF 실제 페이지 수와 텍스트 경계/이미지 리소스를 확인했습니다. PDF 전 페이지에 대한 픽셀 단위 육안 확인은 수행하지 못했습니다. 11쪽은 텍스트가 적으나 비어 있지 않고, 추출 텍스트에서 글자 대체/깨짐 표시는 확인하지 못했습니다. 이 제한 때문에 “모든 시각 요소를 픽셀 단위로 완전 검증”했다고 표현하지 않습니다.
+
+
+## 8. 사전 재생성 보완 기록 (2026-12-16)
+
+기존 Solar 산출물은 수정 전에 `report/archive/preaudit_2026-12-16/`에 그대로 보존했습니다. `archive_manifest.json`의 바이트 크기와 SHA-256을 원본 경로와 대조했고 세 파일 모두 일치했습니다. 이 사본은 HACL 수정 전후 비교용이며 제출용이나 과학적 근거가 아닙니다.
+
+감사 지적에 대한 변경 사항:
+
+- `chemical_identity_registry.json` 및 Skill에 이름-SMILES 같은 행 검증, 잘못된 별칭 차단, 새 종은 권위 있는 원자료와 구조 연결을 직접 확인하는 지침을 추가했습니다.
+- `reaction_stage_crosswalk.json`과 Skill에서 역합성 `R1/R2/R3`, 특허 순방향 `F1/F2`, 조건 모델 단계 번호를 분리하고 AiZynth `R1→F2`, `R2→F1`, `R3→특허 단계 없음`을 명시했습니다. 검증되지 않은 allyl chloride → epichlorohydrin 제안은 실증 합성 경로로 쓸 수 없도록 했습니다.
+- Skill의 6개 공식 URL/branch/full commit/version 요구와 stale 작업 상태 배제, 짧은 줄의 재현 명령, 숫자별 `〔근거: alias〕` 인용 요구를 보강했습니다.
+- `validate_report_content.py`는 identity 행, 6개 소스 식별자, R/F crosswalk, R3 미검증 표시, 오래된 OpenCode/PDF 상태, 코드 fence와 긴/연결된 실행 줄을 fail-closed로 검사합니다.
+- `check_numbers.py`는 evidence index를 따라 17개 alias와 관련 증거 61개 파일을 읽고, 인용된 원천에서 값뿐 아니라 단위/물리량, 물질, 반응 단계 맥락을 비교합니다. 인용 누락, 미등록 alias, 값/의미/단위/물질/단계 불일치 또는 모호성은 실패이며 우회/강제 통과 기능은 없습니다.
+- `finalize_report.py`는 보고서 부재·빈 파일을 선행 차단하고 content audit → 수치 audit → DOCX → Edge PDF → 패키지 validator/20쪽 검증 순서를 고정합니다. fixture 단계에서 제출용 Markdown이 변경되지 않는 것을 SHA로 확인했습니다.
+
+정적 content audit와 숫자 audit은 기존 보고서에서 의도적으로 실패합니다. 이름-SMILES 짝 누락, 공식 저장소 URL/버전/커밋 누락, 단계 구분 및 R3 상태 누락, 오래된 상태 문장, 재현 명령 렌더링, 수치 주장에 별칭 인용 없음은 새 Skill로 재생성해야 합니다. 이 실패는 325건의 과학적 오류를 뜻하지 않습니다. 각 수치 주장은 현 단계에서 원천을 따라가 검증할 인용이 없으므로 자동 통과가 불가하다는 뜻입니다. 이전의 183건 수동 분류 결과와 새 checker는 집계 정의가 다르므로 등치하지 않습니다.
+
+fixture 테스트는 통과했습니다: 올바른 인용 수치 성공, 잘못된 물질/단위/단계 거부, 미인용 수치 거부, 정적 content 계약, 1쪽 DOCX/PDF 변환 및 패키지 검사, 기존 제출 Markdown SHA 불변 확인. 이는 fixture 전용이며 실제 Metoprolol 보고서가 통과했다는 뜻이 아닙니다. Solar API를 호출하지 않았고 보고서 본문을 수정하지 않았습니다.
+
+**현재 판정:** Skill/코드의 재생성 준비는 통과했지만 현재 `report/metoprolol_final.*`는 이전 버전이며 제출 승인 상태가 아닙니다. 사용자가 OpenCode에서 Solar Pro 4 max를 다시 실행한 뒤 통합 finalizer를 실행해야 합니다.
+
+
+### Final preflight counts after checker repair
+
+The retained report produced 32 static-content findings and 325 uncited/unsupported numeric claims across 17 evidence aliases and 61 source files; the evidence manifest itself had zero errors. The old report was not modified. These are audit failures requiring regenerated prose with claim-level evidence, not 357 confirmed chemistry errors. validate_report_inputs.py checked 72 local paths with zero missing files. The fixture suite passed after correcting the fixture route-direction text and embedding its test image. The current Metoprolol report still has NOT READY status.

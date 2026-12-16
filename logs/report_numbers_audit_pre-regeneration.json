@@ -1,0 +1,2290 @@
+{
+  "status": "failed",
+  "report": "C:\\Users\\minal\\AI_Synthesis_Final_Project\\report\\metoprolol_final.md",
+  "manifest": "C:\\Users\\minal\\AI_Synthesis_Final_Project\\skill\\synthesis-report\\inputs\\solar_report_evidence_manifest.json",
+  "evidence_alias_count": 17,
+  "evidence_file_count": 61,
+  "numeric_claim_count": 325,
+  "verified_claim_count": 0,
+  "failed_claim_count": 325,
+  "excluded_procedural_or_metadata_lines": 83,
+  "manifest_errors": [],
+  "claims": [
+    {
+      "line": 6,
+      "excerpt": "**분자량:** 267.369 g/mol",
+      "value": "267.369",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 33,
+      "excerpt": "| 분자량 | 267.369 g/mol |",
+      "value": "267.369",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 41,
+      "excerpt": "AiZynthFinder 4.4.1(Commit `21ff546d5f22331b078390a2f12dc04defc3f39c`, master 브랜치)을 Windows 11 CPU 환경(ONNX Runtime 1.32.0, CPUExecutionProvider)에서 Metoprolol SMILES 대상으로 실제 검색했다. 검색은 4개 전구체 스톡을 모두 표시했으며 상위 경로는 3단계 반응으로 구성된다.",
+      "value": "11",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 41,
+      "excerpt": "AiZynthFinder 4.4.1(Commit `21ff546d5f22331b078390a2f12dc04defc3f39c`, master 브랜치)을 Windows 11 CPU 환경(ONNX Runtime 1.32.0, CPUExecutionProvider)에서 Metoprolol SMILES 대상으로 실제 검색했다. 검색은 4개 전구체 스톡을 모두 표시했으며 상위 경로는 3단계 반응으로 구성된다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 41,
+      "excerpt": "AiZynthFinder 4.4.1(Commit `21ff546d5f22331b078390a2f12dc04defc3f39c`, master 브랜치)을 Windows 11 CPU 환경(ONNX Runtime 1.32.0, CPUExecutionProvider)에서 Metoprolol SMILES 대상으로 실제 검색했다. 검색은 4개 전구체 스톡을 모두 표시했으며 상위 경로는 3단계 반응으로 구성된다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 48,
+      "excerpt": "| Step 2 | 4-(2-methoxyethyl)phenol + epichlorohydrin → glycidyl ether | 4-(2-methoxyethyl)phenol + Epichlorohydrin | Phenol: stock / Epichlorohydrin: non-stock |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 48,
+      "excerpt": "| Step 2 | 4-(2-methoxyethyl)phenol + epichlorohydrin → glycidyl ether | 4-(2-methoxyethyl)phenol + Epichlorohydrin | Phenol: stock / Epichlorohydrin: non-stock |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 48,
+      "excerpt": "| Step 2 | 4-(2-methoxyethyl)phenol + epichlorohydrin → glycidyl ether | 4-(2-methoxyethyl)phenol + Epichlorohydrin | Phenol: stock / Epichlorohydrin: non-stock |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 48,
+      "excerpt": "| Step 2 | 4-(2-methoxyethyl)phenol + epichlorohydrin → glycidyl ether | 4-(2-methoxyethyl)phenol + Epichlorohydrin | Phenol: stock / Epichlorohydrin: non-stock |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 55,
+      "excerpt": "| 경로 상태 점수 | 0.98655 | 수율·확률이 아니며 경로 순위 점수임 |",
+      "value": "0.98655",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 56,
+      "excerpt": "| 반응 수 | 3 | |",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 57,
+      "excerpt": "| 전구체 수 | 4 | |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 58,
+      "excerpt": "| 스톡 등재 전구체 수 | 4 | 스냅샷 소속 표시이며 구매 가능성 보증이 아님 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 59,
+      "excerpt": "| 반응 분류 라벨 | Unrecognized (0.0) | 모델이 해당 반응 유형을 인식하지 못함 |",
+      "value": "0.0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 61,
+      "excerpt": "**Search score 0.98655는 수율 예측값이 아니다.** 경로 순위는 정책 가중치와 스톡 정보에 의존하며 반응의 실험 수율과 독립된 지표다. 반응 분류가 Unrecognized인 것은 해당 반응 템플릿이 학습 라이브러리에서 특정 유형으로 분류되지 않았음을 뜻하며, 경로 유효성을 보증하거나 부정하지 않는다.",
+      "value": "0.98655",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 67,
+      "excerpt": "실제 Metoprolol glycidyl ether 중간체를 거치는 2단계 핵심 경로는 위 그림과 같다. 3단계는 epichlorohydrin의 실험실 전구체를 보여주지만, 특허 공정(US6252113B1)에서는 epichlorohydrin을 직접 공급 원료로 사용하므로 실제 분석 초점은 Step 2와 Step 3(특허 기준 Step 1·2)에 둔다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 67,
+      "excerpt": "실제 Metoprolol glycidyl ether 중간체를 거치는 2단계 핵심 경로는 위 그림과 같다. 3단계는 epichlorohydrin의 실험실 전구체를 보여주지만, 특허 공정(US6252113B1)에서는 epichlorohydrin을 직접 공급 원료로 사용하므로 실제 분석 초점은 Step 2와 Step 3(특허 기준 Step 1·2)에 둔다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 67,
+      "excerpt": "실제 Metoprolol glycidyl ether 중간체를 거치는 2단계 핵심 경로는 위 그림과 같다. 3단계는 epichlorohydrin의 실험실 전구체를 보여주지만, 특허 공정(US6252113B1)에서는 epichlorohydrin을 직접 공급 원료로 사용하므로 실제 분석 초점은 Step 2와 Step 3(특허 기준 Step 1·2)에 둔다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 67,
+      "excerpt": "실제 Metoprolol glycidyl ether 중간체를 거치는 2단계 핵심 경로는 위 그림과 같다. 3단계는 epichlorohydrin의 실험실 전구체를 보여주지만, 특허 공정(US6252113B1)에서는 epichlorohydrin을 직접 공급 원료로 사용하므로 실제 분석 초점은 Step 2와 Step 3(특허 기준 Step 1·2)에 둔다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 75,
+      "excerpt": "ASKCOS context recommender(Commit `d3422bf7681d6dd62abec214ac2ddbb319d6031f`, main 브랜치)를 WSL2 Ubuntu 24.04.5, Docker 29.1.3 CPU 환경에서 실행했다. Metoprolol glycidylation(Step 2)과 epoxide opening(Step 3) 각각에 대해 실제 HTTP 추론 요청 2건을 수행했으며, 각 응답은 HTTP 200 성공, 상위 10개 조건 목록",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 75,
+      "excerpt": "ASKCOS context recommender(Commit `d3422bf7681d6dd62abec214ac2ddbb319d6031f`, main 브랜치)를 WSL2 Ubuntu 24.04.5, Docker 29.1.3 CPU 환경에서 실행했다. Metoprolol glycidylation(Step 2)과 epoxide opening(Step 3) 각각에 대해 실제 HTTP 추론 요청 2건을 수행했으며, 각 응답은 HTTP 200 성공, 상위 10개 조건 목록",
+      "value": "200",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 75,
+      "excerpt": "ASKCOS context recommender(Commit `d3422bf7681d6dd62abec214ac2ddbb319d6031f`, main 브랜치)를 WSL2 Ubuntu 24.04.5, Docker 29.1.3 CPU 환경에서 실행했다. Metoprolol glycidylation(Step 2)과 epoxide opening(Step 3) 각각에 대해 실제 HTTP 추론 요청 2건을 수행했으며, 각 응답은 HTTP 200 성공, 상위 10개 조건 목록",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 77,
+      "excerpt": "**Step 2 — Glycidylation (epichlorohydrin + 4-(2-methoxyethyl)phenol):**",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 77,
+      "excerpt": "**Step 2 — Glycidylation (epichlorohydrin + 4-(2-methoxyethyl)phenol):**",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 79,
+      "excerpt": "ASKCOS top-1 조건:",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 83,
+      "excerpt": "| 반응물 1 | Epichlorohydrin (ClCC1CO1), 양 2.717 (원본 단위 미확인) |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 83,
+      "excerpt": "| 반응물 1 | Epichlorohydrin (ClCC1CO1), 양 2.717 (원본 단위 미확인) |",
+      "value": "2.717",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 84,
+      "excerpt": "| 반응물 2 | 4-(2-methoxyethyl)phenol (COCCc1ccc(O)cc1), 양 1.0 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 84,
+      "excerpt": "| 반응물 2 | 4-(2-methoxyethyl)phenol (COCCc1ccc(O)cc1), 양 1.0 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 84,
+      "excerpt": "| 반응물 2 | 4-(2-methoxyethyl)phenol (COCCc1ccc(O)cc1), 양 1.0 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 84,
+      "excerpt": "| 반응물 2 | 4-(2-methoxyethyl)phenol (COCCc1ccc(O)cc1), 양 1.0 |",
+      "value": "1.0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 85,
+      "excerpt": "| 추가 agent 1 | O (물), 양 48.576 (원본 단위 미확인) |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 85,
+      "excerpt": "| 추가 agent 1 | O (물), 양 48.576 (원본 단위 미확인) |",
+      "value": "48.576",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 86,
+      "excerpt": "| 추가 agent 2 | O[Na] ( 수산화나트륨 유래), 양 1.418 (원본 단위 미확인) |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 86,
+      "excerpt": "| 추가 agent 2 | O[Na] ( 수산화나트륨 유래), 양 1.418 (원본 단위 미확인) |",
+      "value": "1.418",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 87,
+      "excerpt": "| 온도 (원시 값) | 323.395 (단위 미확인 — °C로 가정하지 않음) |",
+      "value": "323.395",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 88,
+      "excerpt": "| 순위 점수 | 0.05562 (조건 순위 지표, 수율 아님) |",
+      "value": "0.05562",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 92,
+      "excerpt": "ASKCOS top-1 조건:",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 96,
+      "excerpt": "| 반응물 1 | Isopropylamine (CC(C)N), 양 4.715 (원본 단위 미확인) |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 96,
+      "excerpt": "| 반응물 1 | Isopropylamine (CC(C)N), 양 4.715 (원본 단위 미확인) |",
+      "value": "4.715",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 97,
+      "excerpt": "| 반응물 2 | Metoprolol glycidyl ether 중간체, 양 1.0 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 97,
+      "excerpt": "| 반응물 2 | Metoprolol glycidyl ether 중간체, 양 1.0 |",
+      "value": "1.0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 98,
+      "excerpt": "| 추가 agent | 없음 (top-1) |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 99,
+      "excerpt": "| 온도 (원시 값) | 347.139 (단위 미확인) |",
+      "value": "347.139",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 100,
+      "excerpt": "| 순위 점수 | 0.27417 (조건 순위 지표, 수율 아님) |",
+      "value": "0.27417",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 106,
+      "excerpt": "Parrot(Commit `0fb2325567e21011589641544e32427c8244e2a9`, master 브랜치)를 WSL2 Ubuntu 24.04, 격리 CPU Python 환경에서 실행했다. 두 반응 각각에 대해 top-15 조건 순위를 얻었다. 온도 예측은 이 실행 설정에서 비활성화되었으므로 온도 열을 공란으로 유지한다(누락이나 0이 아님).",
+      "value": "24.04",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 106,
+      "excerpt": "Parrot(Commit `0fb2325567e21011589641544e32427c8244e2a9`, master 브랜치)를 WSL2 Ubuntu 24.04, 격리 CPU Python 환경에서 실행했다. 두 반응 각각에 대해 top-15 조건 순위를 얻었다. 온도 예측은 이 실행 설정에서 비활성화되었으므로 온도 열을 공란으로 유지한다(누락이나 0이 아님).",
+      "value": "15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 106,
+      "excerpt": "Parrot(Commit `0fb2325567e21011589641544e32427c8244e2a9`, master 브랜치)를 WSL2 Ubuntu 24.04, 격리 CPU Python 환경에서 실행했다. 두 반응 각각에 대해 top-15 조건 순위를 얻었다. 온도 예측은 이 실행 설정에서 비활성화되었으므로 온도 열을 공란으로 유지한다(누락이나 0이 아님).",
+      "value": "0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 108,
+      "excerpt": "**Step 2 Parrot top-1:**",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 114,
+      "excerpt": "| 순위 점수 | −1.224 (순위 지표, 수율 아님) |",
+      "value": "−1.224",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 116,
+      "excerpt": "**Step 3 Parrot top-1:**",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 122,
+      "excerpt": "| 순위 점수 | −1.2225 (순위 지표, 수율 아님) |",
+      "value": "−1.2225",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 126,
+      "excerpt": "| 단계 | ASKCOS top-1 | Parrot top-1 | 특허 US6252113B1 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 126,
+      "excerpt": "| 단계 | ASKCOS top-1 | Parrot top-1 | 특허 US6252113B1 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "323.40",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "−1.224",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "60",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "80",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 128,
+      "excerpt": "| Glycidylation (Step 2) | 물 + NaOH 경향, 원시 온도 323.40 | 물 + NaOH, 순위 −1.224 | Epichlorohydrin + 4-(2-methoxyethyl)phenol, 수성 50% NaOH, ~50→60°C; 중간체 이론 수율 약 80%, GC 순도 98% |",
+      "value": "98",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "347.14",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "−1.2225",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "95",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 129,
+      "excerpt": "| Epoxide opening (Step 3) | 추가 agent 없음, 원시 온도 347.14 | Isopropanol 용매, 순위 −1.2225 | Isopropylamine (3–6 당량) + isopropanol, 환류 2–5시간; metoprolol base 이론 수율 약 95%, 순도 96% |",
+      "value": "96",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 131,
+      "excerpt": "ASKCOS Step 2의 물/NaOH 추천과 Parrot의 물/NaOH는 특허의 수성 NaOH 환경과 질적으로 부합한다. ASKCOS Step 3은 추가 agent 없는 조건을 1위로 반환했지만, Parrot은 isopropanol을 최상단 용매로 제시해 특허의 isopropanol 환류 사용과 질적으로 일치한다. 모델 조건은 온도·시간·투입량 전체를 특허 그대로 재현하지 않으며, 조건을 완전히 결정하는 값이 아니다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 131,
+      "excerpt": "ASKCOS Step 2의 물/NaOH 추천과 Parrot의 물/NaOH는 특허의 수성 NaOH 환경과 질적으로 부합한다. ASKCOS Step 3은 추가 agent 없는 조건을 1위로 반환했지만, Parrot은 isopropanol을 최상단 용매로 제시해 특허의 isopropanol 환류 사용과 질적으로 일치한다. 모델 조건은 온도·시간·투입량 전체를 특허 그대로 재현하지 않으며, 조건을 완전히 결정하는 값이 아니다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 131,
+      "excerpt": "ASKCOS Step 2의 물/NaOH 추천과 Parrot의 물/NaOH는 특허의 수성 NaOH 환경과 질적으로 부합한다. ASKCOS Step 3은 추가 agent 없는 조건을 1위로 반환했지만, Parrot은 isopropanol을 최상단 용매로 제시해 특허의 isopropanol 환류 사용과 질적으로 일치한다. 모델 조건은 온도·시간·투입량 전체를 특허 그대로 재현하지 않으며, 조건을 완전히 결정하는 값이 아니다.",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 141,
+      "excerpt": "별도 벤치마크 실행(Buchwald–Hartwig HTE 1,188건 held-out, CPU, PyTorch 2.10.0+cpu, Transformers 4.51.3) 결과는 다음과 같으며, Metoprolol 예측이 아닌 **별도 데이터셋 벤치마크**로만 제시한다:",
+      "value": "1,188",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 145,
+      "excerpt": "| MAE | 4.209542 percentage points |",
+      "value": "4.209542",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 146,
+      "excerpt": "| R² | 0.948237 |",
+      "value": "0.948237",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 147,
+      "excerpt": "| 체크포인트 저장 평가 R²(참고) | 0.948535 |",
+      "value": "0.948535",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 148,
+      "excerpt": "| 학습 수율 평균 | 32.710% |",
+      "value": "32.710",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 149,
+      "excerpt": "| 학습 수율 표준편차 | 27.162% |",
+      "value": "27.162",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 150,
+      "excerpt": "| 테스트 건수 | 1,188 |",
+      "value": "1,188",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 154,
+      "excerpt": "DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며, 지문을 수율로 부르지 않는다. 현재 확보된 AZ 분할 벤치마크(DRFP 2048/radius-3/H-explicit + RandomForestRegressor, 577 훈련/검증 + 225 테스트) 결과는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다:",
+      "value": "2048",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 154,
+      "excerpt": "DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며, 지문을 수율로 부르지 않는다. 현재 확보된 AZ 분할 벤치마크(DRFP 2048/radius-3/H-explicit + RandomForestRegressor, 577 훈련/검증 + 225 테스트) 결과는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다:",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 154,
+      "excerpt": "DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며, 지문을 수율로 부르지 않는다. 현재 확보된 AZ 분할 벤치마크(DRFP 2048/radius-3/H-explicit + RandomForestRegressor, 577 훈련/검증 + 225 테스트) 결과는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다:",
+      "value": "577",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 154,
+      "excerpt": "DRFP(Commit `f3b713446a3c869d56d1f40ae4884e5ade796c83`)는 반응 지문 표현이다. 단독으로는 학습된 수율 모델이 아니며, 지문을 수율로 부르지 않는다. 현재 확보된 AZ 분할 벤치마크(DRFP 2048/radius-3/H-explicit + RandomForestRegressor, 577 훈련/검증 + 225 테스트) 결과는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다:",
+      "value": "225",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 158,
+      "excerpt": "| MAE | 20.804731 percentage points |",
+      "value": "20.804731",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 159,
+      "excerpt": "| R² | 0.231522 |",
+      "value": "0.231522",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 160,
+      "excerpt": "| 기준선 MAE (상수 예측) | 26.362973 percentage points |",
+      "value": "26.362973",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 161,
+      "excerpt": "| 기준선 R² | −0.062333 |",
+      "value": "−0.062333",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 169,
+      "excerpt": "| US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약 95%, 순도 96% |",
+      "value": "80",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 169,
+      "excerpt": "| US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약 95%, 순도 96% |",
+      "value": "98",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 169,
+      "excerpt": "| US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약 95%, 순도 96% |",
+      "value": "95",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 169,
+      "excerpt": "| US6252113B1 특허 | 실험 보고값 | Step 2(글리시딜화) 이론 수율 약 80%, GC 순도 98%; Step 3(에폭사이드 개환) 이론 수율 약 95%, 순도 96% |",
+      "value": "96",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 170,
+      "excerpt": "| AiZynthFinder 경로 점수 | 모델 순위 점수 (수율 아님) | 0.98655 (경로 상태 점수) |",
+      "value": "0.98655",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 171,
+      "excerpt": "| ASKCOS 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: 0.05562; Step 3: 0.27417 |",
+      "value": "0.05562",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 171,
+      "excerpt": "| ASKCOS 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: 0.05562; Step 3: 0.27417 |",
+      "value": "0.27417",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 172,
+      "excerpt": "| Parrot 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: −1.224; Step 3: −1.2225 |",
+      "value": "−1.224",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 172,
+      "excerpt": "| Parrot 순위 점수 | 조건 순위 지표 (수율 아님) | Step 2: −1.224; Step 3: −1.2225 |",
+      "value": "−1.2225",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 182,
+      "excerpt": "**Stage 1 — Glycidylation (특허 기준):**",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "1.45",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "1.4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "60",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "60",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "80",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 184,
+      "excerpt": "4-(2-methoxyethyl)phenol과 epichlorohydrin(약 1.45 당량)을 물에서 약 50°C로 가열한 후, 50% NaOH(약 1.4 당량)를 약 3시간에 걸쳐 첨가하면서 mixture를 약 60°C까지 상승시키고, 약 60°C에서 1시간 더 교반한다. 감압 증류로 glycidyl ether 중간체를 분리하며, **이론 수율 약 80%, GC 순도 98%**를 보고한다.",
+      "value": "98",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 186,
+      "excerpt": "**Stage 2 — Epoxide opening (특허 기준):**",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "95",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 188,
+      "excerpt": "Epoxide 중간체와 isopropylamine(3–6 당량)을 isopropanol에서 2–5시간 환류한다. **Metoprolol base 이론 수율 약 95%, 순도 96%**를 보고한다.",
+      "value": "96",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 200,
+      "excerpt": "| ASKCOS context recommender | success | applicable_to_stated_task | 실제 CPU 조건 추론 2건 완료 (HTTP 성공) |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 201,
+      "excerpt": "| Parrot | success | applicable_to_stated_task | 실제 CPU 조건 순위 2건 완료 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 207,
+      "excerpt": "라이브 SynthEx Metoprolol 추론은 **실행하지 않았다(not_run)**. 공식 제공 오프라인 데모는 시뮬레이션이며 대상 추론으로 취급하지 않는다. 이 구분은 본 보고서에서 필수 진술이다. 구성된 Gemini 3.1 Pro Preview API 모델 경로는 무료 티어가 없고 계정 인증·지급 수단이 필요하여 실제 호출을 수행하지 않았다.",
+      "value": "3.1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 213,
+      "excerpt": "MOPAC 23.2.6(conda-forge, Apache-2.0)을 WSL2 Ubuntu 24.04.5 CPU에서 실행해 경로 관련 5종 중성 분자의 기체상 PM7 기하 최적화를 완료했다. 좌표는 RDKit ETKDGv3 시드 → MMFF94s conformer 최소화로 초기화했으며, PRECISE, GNORM=0.1 조건이다. 계산을 다시 실행하지 않았고, 기존 `.out` 출력의 SHA-256과 원자 순서를 재검증했다.",
+      "value": "2.0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 213,
+      "excerpt": "MOPAC 23.2.6(conda-forge, Apache-2.0)을 WSL2 Ubuntu 24.04.5 CPU에서 실행해 경로 관련 5종 중성 분자의 기체상 PM7 기하 최적화를 완료했다. 좌표는 RDKit ETKDGv3 시드 → MMFF94s conformer 최소화로 초기화했으며, PRECISE, GNORM=0.1 조건이다. 계산을 다시 실행하지 않았고, 기존 `.out` 출력의 SHA-256과 원자 순서를 재검증했다.",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 213,
+      "excerpt": "MOPAC 23.2.6(conda-forge, Apache-2.0)을 WSL2 Ubuntu 24.04.5 CPU에서 실행해 경로 관련 5종 중성 분자의 기체상 PM7 기하 최적화를 완료했다. 좌표는 RDKit ETKDGv3 시드 → MMFF94s conformer 최소화로 초기화했으며, PRECISE, GNORM=0.1 조건이다. 계산을 다시 실행하지 않았고, 기존 `.out` 출력의 SHA-256과 원자 순서를 재검증했다.",
+      "value": "0.1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 213,
+      "excerpt": "MOPAC 23.2.6(conda-forge, Apache-2.0)을 WSL2 Ubuntu 24.04.5 CPU에서 실행해 경로 관련 5종 중성 분자의 기체상 PM7 기하 최적화를 완료했다. 좌표는 RDKit ETKDGv3 시드 → MMFF94s conformer 최소화로 초기화했으며, PRECISE, GNORM=0.1 조건이다. 계산을 다시 실행하지 않았고, 기존 `.out` 출력의 SHA-256과 원자 순서를 재검증했다.",
+      "value": "256",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 215,
+      "excerpt": "**5종 종 요약:**",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "−124.68954",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "−8.786",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "0.246",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "4.011",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 219,
+      "excerpt": "| Metoprolol (생성물) | COCCc1ccc(OCC(O)CNC(C)C)cc1 | 44 | −124.68954 | −8.786 | 0.246 | 4.011 | 0.09361 |",
+      "value": "0.09361",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "23",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "−71.04949",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "−9.019",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "0.008",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "0.348",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 220,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | COCCc1ccc(O)cc1 | 23 | −71.04949 | −9.019 | 0.008 | 0.348 | 0.09726 |",
+      "value": "0.09726",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "−25.12150",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "−10.784",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "0.506",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "3.211",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 221,
+      "excerpt": "| Epichlorohydrin | ClCC1CO1 | 10 | −25.12150 | −10.784 | 0.506 | 3.211 | 0.06998 |",
+      "value": "0.06998",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "13",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "−15.25455",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "−9.290",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "3.591",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "1.681",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 222,
+      "excerpt": "| Isopropylamine | CC(C)N | 13 | −15.25455 | −9.290 | 3.591 | 1.681 | 0.07571 |",
+      "value": "0.07571",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "31",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "−74.01297",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "−8.672",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "0.389",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "0.911",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 223,
+      "excerpt": "| Metoprolol glycidyl ether 중간체 | COCCc1ccc(OCC2CO2)cc1 | 31 | −74.01297 | −8.672 | 0.389 | 0.911 | 0.09558 |",
+      "value": "0.09558",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 231,
+      "excerpt": "EPI Suite Web beta public endpoint(`physicalProperties` 모듈, MPBPWIN v1.44)를 사용해 Metoprolol 자유 염기 및 경로 구성 물질 7종에 대한 BP·MP 추정을 요청했다. 모든 요청은 HTTP 200으로 응답했고, `experimentalValues`는 7종 모두 비어 있었다(추정 전용). 서비스 메타데이터는 degraded request handling 상태를 표시했다. 원본 응답·헤더·SHA-25",
+      "value": "44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 231,
+      "excerpt": "EPI Suite Web beta public endpoint(`physicalProperties` 모듈, MPBPWIN v1.44)를 사용해 Metoprolol 자유 염기 및 경로 구성 물질 7종에 대한 BP·MP 추정을 요청했다. 모든 요청은 HTTP 200으로 응답했고, `experimentalValues`는 7종 모두 비어 있었다(추정 전용). 서비스 메타데이터는 degraded request handling 상태를 표시했다. 원본 응답·헤더·SHA-25",
+      "value": "7",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 231,
+      "excerpt": "EPI Suite Web beta public endpoint(`physicalProperties` 모듈, MPBPWIN v1.44)를 사용해 Metoprolol 자유 염기 및 경로 구성 물질 7종에 대한 BP·MP 추정을 요청했다. 모든 요청은 HTTP 200으로 응답했고, `experimentalValues`는 7종 모두 비어 있었다(추정 전용). 서비스 메타데이터는 degraded request handling 상태를 표시했다. 원본 응답·헤더·SHA-25",
+      "value": "200",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 231,
+      "excerpt": "EPI Suite Web beta public endpoint(`physicalProperties` 모듈, MPBPWIN v1.44)를 사용해 Metoprolol 자유 염기 및 경로 구성 물질 7종에 대한 BP·MP 추정을 요청했다. 모든 요청은 HTTP 200으로 응답했고, `experimentalValues`는 7종 모두 비어 있었다(추정 전용). 서비스 메타데이터는 degraded request handling 상태를 표시했다. 원본 응답·헤더·SHA-25",
+      "value": "7",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 231,
+      "excerpt": "EPI Suite Web beta public endpoint(`physicalProperties` 모듈, MPBPWIN v1.44)를 사용해 Metoprolol 자유 염기 및 경로 구성 물질 7종에 대한 BP·MP 추정을 요청했다. 모든 요청은 HTTP 200으로 응답했고, `experimentalValues`는 7종 모두 비어 있었다(추정 전용). 서비스 메타데이터는 degraded request handling 상태를 표시했다. 원본 응답·헤더·SHA-25",
+      "value": "256",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 237,
+      "excerpt": "| 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |",
+      "value": "116.15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 237,
+      "excerpt": "| 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |",
+      "value": "152.53",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 237,
+      "excerpt": "| 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |",
+      "value": "97.97",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 237,
+      "excerpt": "| 녹는점 MP | 116.15°C | Joback 152.53°C; Gold/Ogle 97.97°C; 산술평균 125.25°C |",
+      "value": "125.25",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 238,
+      "excerpt": "| 끓는점 BP (상압) | 362.44°C | — |",
+      "value": "362.44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 239,
+      "excerpt": "| 25°C 증기압 | 2.877×10⁻⁷ mmHg | — |",
+      "value": "25",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 239,
+      "excerpt": "| 25°C 증기압 | 2.877×10⁻⁷ mmHg | — |",
+      "value": "2.877",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 239,
+      "excerpt": "| 25°C 증기압 | 2.877×10⁻⁷ mmHg | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 241,
+      "excerpt": "MP 추정값(116.15°C)이 25°C보다 높아 중성 자유 염기가 상온에서 고체일 가능성을 시사하지만, 이는 모델 추정에서의 추론이며 **실측 상태 판정이 아니다**. 동일 solid form·압력 조건의 검증된 실측 MP/BP 자료를 이번 확인에서 채택하지 못했다. Salt·hydrate·solvate·polymorph 값은 중성 입력과 비교하지 않는다.",
+      "value": "116.15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 241,
+      "excerpt": "MP 추정값(116.15°C)이 25°C보다 높아 중성 자유 염기가 상온에서 고체일 가능성을 시사하지만, 이는 모델 추정에서의 추론이며 **실측 상태 판정이 아니다**. 동일 solid form·압력 조건의 검증된 실측 MP/BP 자료를 이번 확인에서 채택하지 못했다. Salt·hydrate·solvate·polymorph 값은 중성 입력과 비교하지 않는다.",
+      "value": "25",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "47.05",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "41",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "45",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "42",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "248.39",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "125",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 247,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | 47.05 | TCI 41–45; 참고 42 | 248.39 | TCI 125°C/3 mmHg (상압 미확인) | MP 근사; BP 압력 기준 상이 |",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "−58.39",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "−57.2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "−57.26",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "123.37",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "116.05",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "116.85",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "+6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 248,
+      "excerpt": "| Epichlorohydrin | −58.39 | Canada −57.2~−57.26 | 123.37 | NIST 116.05~116.85 | MP 근접; BP 약 +6~8°C 높음 |",
+      "value": "8",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 249,
+      "excerpt": "| Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검증 불가 |",
+      "value": "67.46",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 249,
+      "excerpt": "| Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검증 불가 |",
+      "value": "289.15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 249,
+      "excerpt": "| Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검증 불가 |",
+      "value": "190",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 249,
+      "excerpt": "| Glycidyl ether 중간체 | 67.46 | 미확인 | 289.15 | 미확인 (특허 ≤190°C/20 mmHg 증류는 상압 BP 아님) | EPI 검증 불가 |",
+      "value": "20",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "−83.69",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "−101.20",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "47.27",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "32.85",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "+17.5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 250,
+      "excerpt": "| Isopropylamine | −83.69 | NIST −101.20 | 47.27 | NIST 32.85±2 | MP +17.5°C, BP +14.4°C 편차 |",
+      "value": "+14.4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "−89.16",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "−87.40",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "66.97",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "82.35",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "0.4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "−1.8",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 251,
+      "excerpt": "| Isopropanol | −89.16 | NIST −87.40 | 66.97 | NIST 82.35±0.4 | MP −1.8°C, BP −15.4°C 편차 |",
+      "value": "−15.4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 252,
+      "excerpt": "| Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |",
+      "value": "146.26",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 252,
+      "excerpt": "| Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |",
+      "value": "0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 252,
+      "excerpt": "| Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |",
+      "value": "439.86",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 252,
+      "excerpt": "| Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |",
+      "value": "100.02",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 252,
+      "excerpt": "| Water | 146.26 | 약 0°C | 439.86 | NIST 100.02±0.04 | 물리 명백한 outlier |",
+      "value": "0.04",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "−101.00",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "−97.15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "39.35",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "64.65",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "0.3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "−3.9",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 253,
+      "excerpt": "| Methanol | −101.00 | NIST −97.15±1 | 39.35 | NIST 64.65±0.3 | MP −3.9°C, BP −25.3°C 편차 |",
+      "value": "−25.3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "50",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "60",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "41",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "45",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "116",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 259,
+      "excerpt": "- 특허 1단계는 약 50°C 시작 → 50% NaOH 3시간 첨가 → 약 60°C 유지 → 감압 증류. 4-(2-methoxyethyl)phenol의 보고 MP 41–45°C는 반응 온도 범위에서 MP보다 높아 액체 영역에 있을 수 있으나, 순물질 MP만으로 혼합물 상거동을 단정하지 않는다. Epichlorohydrin 문헌 BP 약 116–117°C는 반응 온도보다 높아 액체로 존재 가능하다. 물이 포함된 매질이며, 상분리·세정·감압 증류는 특허 조작이다.",
+      "value": "117",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "82.35",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 260,
+      "excerpt": "- 특허 2단계는 isopropylamine 3–6 당량 + isopropanol 환류 2–5시간. 순수 isopropanol NIST normal BP 약 82.35°C이나 실제 혼합물 환류 온도는 다를 수 있으며, 이를 반응 온도로 기록하지 않는다. Isopropylamine normal BP 약 32.85°C는 휘발성 참고자료일 뿐, 장비·안전 설계를 이 표로부터 정하지 않는다.",
+      "value": "32.85",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 262,
+      "excerpt": "- 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)은 특허 기록에서 온다. EPI는 이 조건을 검증하지 않았다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 262,
+      "excerpt": "- 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)은 특허 기록에서 온다. EPI는 이 조건을 검증하지 않았다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 262,
+      "excerpt": "- 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)은 특허 기록에서 온다. EPI는 이 조건을 검증하지 않았다.",
+      "value": "13",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 262,
+      "excerpt": "- 특허 work-up(농축, water/IBMK 분배, pH 4–6 산성화, 상분리, pH 13 염기성화, 유기층 농축 ≤80°C, acetone 재용해·여과)은 특허 기록에서 온다. EPI는 이 조건을 검증하지 않았다.",
+      "value": "80",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 270,
+      "excerpt": "BIOVIA Discovery Studio 2025 Client(버전 25.1.0, Dassault Systèmes)가 사용자 컴퓨터에 설치되어 있으며, 기존 MOPAC PM7 기하 SDF(`results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`, 44 원자/44 결합, 중성, V2000, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834",
+      "value": "2025",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 270,
+      "excerpt": "BIOVIA Discovery Studio 2025 Client(버전 25.1.0, Dassault Systèmes)가 사용자 컴퓨터에 설치되어 있으며, 기존 MOPAC PM7 기하 SDF(`results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`, 44 원자/44 결합, 중성, V2000, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834",
+      "value": "44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 270,
+      "excerpt": "BIOVIA Discovery Studio 2025 Client(버전 25.1.0, Dassault Systèmes)가 사용자 컴퓨터에 설치되어 있으며, 기존 MOPAC PM7 기하 SDF(`results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`, 44 원자/44 결합, 중성, V2000, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834",
+      "value": "44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 270,
+      "excerpt": "BIOVIA Discovery Studio 2025 Client(버전 25.1.0, Dassault Systèmes)가 사용자 컴퓨터에 설치되어 있으며, 기존 MOPAC PM7 기하 SDF(`results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`, 44 원자/44 결합, 중성, V2000, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834",
+      "value": "256",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 270,
+      "excerpt": "BIOVIA Discovery Studio 2025 Client(버전 25.1.0, Dassault Systèmes)가 사용자 컴퓨터에 설치되어 있으며, 기존 MOPAC PM7 기하 SDF(`results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf`, 44 원자/44 결합, 중성, V2000, SHA-256 `1b30ef1a8f8ea3a7a5b3d2d86f85b7258cd676a3dbd0135e9b2b31834",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 276,
+      "excerpt": "| Ball and stick | `results/metoprolol/figures/metoprolol_DS_ball_stick.png.png` | 1413×606 | `metoprolol_DS_ball_stick_report.png` (557×234) |",
+      "value": "1413",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 276,
+      "excerpt": "| Ball and stick | `results/metoprolol/figures/metoprolol_DS_ball_stick.png.png` | 1413×606 | `metoprolol_DS_ball_stick_report.png` (557×234) |",
+      "value": "606",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 276,
+      "excerpt": "| Ball and stick | `results/metoprolol/figures/metoprolol_DS_ball_stick.png.png` | 1413×606 | `metoprolol_DS_ball_stick_report.png` (557×234) |",
+      "value": "557",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 276,
+      "excerpt": "| Ball and stick | `results/metoprolol/figures/metoprolol_DS_ball_stick.png.png` | 1413×606 | `metoprolol_DS_ball_stick_report.png` (557×234) |",
+      "value": "234",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 277,
+      "excerpt": "| CPK | `results/metoprolol/figures/metoprolol_DS_CPK.png.png` | 1408×622 | `metoprolol_DS_CPK_report.png` (601×277) |",
+      "value": "1408",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 277,
+      "excerpt": "| CPK | `results/metoprolol/figures/metoprolol_DS_CPK.png.png` | 1408×622 | `metoprolol_DS_CPK_report.png` (601×277) |",
+      "value": "622",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 277,
+      "excerpt": "| CPK | `results/metoprolol/figures/metoprolol_DS_CPK.png.png` | 1408×622 | `metoprolol_DS_CPK_report.png` (601×277) |",
+      "value": "601",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 277,
+      "excerpt": "| CPK | `results/metoprolol/figures/metoprolol_DS_CPK.png.png` | 1408×622 | `metoprolol_DS_CPK_report.png` (601×277) |",
+      "value": "277",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 279,
+      "excerpt": "**해석 경계:** 이 이미지는 기존 기체상 PM7 최적화 좌표의 3D 시각화일 뿐이며, 결정 구조·반응성·접근성·속도·선택성의 정량 결과가 아니다. Discovery Studio의 `Structure > Solvent Accessibility`는 프로그램 설명상 단백질 잔기 접근성을 대상으로 하며, 소분자 반응 부위 지표로 사용하지 않았다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 288,
+      "excerpt": "기존 MOPAC PM7 좌표에 대해 RDKit 2023.09.6 + FreeSASA(Lee-Richards 기본, Bondi 유사 원자 반지름, 1.4 Å probe)로 단일 conformer의 per-atom SASA proxy를 계산했다. 이 결과는 Discovery Studio 산출물이 아니며 반응 접근성·전이 상태·속도·선택성 예측이 아니다. 계산은 MOPAC를 재실행하지 않았다. 명령줄:",
+      "value": "1.4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "8",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "33.273",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 298,
+      "excerpt": "| 4-(2-methoxyethyl)phenol | Phenolic O | 단계 1 친핵체 | Phenolic O (idx 8) | 33.273 | 362.902 | 중성 phenol 단일 구조; 실제 phenoxide 아님 |",
+      "value": "362.902",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 299,
+      "excerpt": "| Epichlorohydrin | Chloromethyl C | 단계 1 친전자체 | Chloromethyl C (idx 1) | 2.057 | 240.363 | SN2 충돌 단면적·장벽 아님 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 299,
+      "excerpt": "| Epichlorohydrin | Chloromethyl C | 단계 1 친전자체 | Chloromethyl C (idx 1) | 2.057 | 240.363 | SN2 충돌 단면적·장벽 아님 |",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 299,
+      "excerpt": "| Epichlorohydrin | Chloromethyl C | 단계 1 친전자체 | Chloromethyl C (idx 1) | 2.057 | 240.363 | SN2 충돌 단면적·장벽 아님 |",
+      "value": "2.057",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 299,
+      "excerpt": "| Epichlorohydrin | Chloromethyl C | 단계 1 친전자체 | Chloromethyl C (idx 1) | 2.057 | 240.363 | SN2 충돌 단면적·장벽 아님 |",
+      "value": "240.363",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 300,
+      "excerpt": "| Glycidyl ether 중간체 | 덜 치환된 epoxide C | 단계 2 기질 | Epoxide C (idx 11) | 13.002 | 450.899 | 고립 중간체 conformer; 반응 복합체 아님 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 300,
+      "excerpt": "| Glycidyl ether 중간체 | 덜 치환된 epoxide C | 단계 2 기질 | Epoxide C (idx 11) | 13.002 | 450.899 | 고립 중간체 conformer; 반응 복합체 아님 |",
+      "value": "11",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 300,
+      "excerpt": "| Glycidyl ether 중간체 | 덜 치환된 epoxide C | 단계 2 기질 | Epoxide C (idx 11) | 13.002 | 450.899 | 고립 중간체 conformer; 반응 복합체 아님 |",
+      "value": "13.002",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 300,
+      "excerpt": "| Glycidyl ether 중간체 | 덜 치환된 epoxide C | 단계 2 기질 | Epoxide C (idx 11) | 13.002 | 450.899 | 고립 중간체 conformer; 반응 복합체 아님 |",
+      "value": "450.899",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 301,
+      "excerpt": "| Isopropylamine | Primary amine N | 단계 2 친핵체 | Amine N (idx 3) | 14.185 | 233.287 | 중성 아민 단일 conformer; 용매화·양성자화 효과 없음 |",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 301,
+      "excerpt": "| Isopropylamine | Primary amine N | 단계 2 친핵체 | Amine N (idx 3) | 14.185 | 233.287 | 중성 아민 단일 conformer; 용매화·양성자화 효과 없음 |",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 301,
+      "excerpt": "| Isopropylamine | Primary amine N | 단계 2 친핵체 | Amine N (idx 3) | 14.185 | 233.287 | 중성 아민 단일 conformer; 용매화·양성자화 효과 없음 |",
+      "value": "14.185",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 301,
+      "excerpt": "| Isopropylamine | Primary amine N | 단계 2 친핵체 | Amine N (idx 3) | 14.185 | 233.287 | 중성 아민 단일 conformer; 용매화·양성자화 효과 없음 |",
+      "value": "233.287",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 321,
+      "excerpt": "동일 frozen JSON 증거 검사에 대해 4개 설정을 1회씩 시험했다(n=1, 제한적):",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 321,
+      "excerpt": "동일 frozen JSON 증거 검사에 대해 4개 설정을 1회씩 시험했다(n=1, 제한적):",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 321,
+      "excerpt": "동일 frozen JSON 증거 검사에 대해 4개 설정을 1회씩 시험했다(n=1, 제한적):",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 325,
+      "excerpt": "| Mini 4.5 high | 10/10 | — | — | — |",
+      "value": "4.5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 325,
+      "excerpt": "| Mini 4.5 high | 10/10 | — | — | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 325,
+      "excerpt": "| Mini 4.5 high | 10/10 | — | — | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 326,
+      "excerpt": "| Pro 4 high | 9/10 | — | — | — |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 326,
+      "excerpt": "| Pro 4 high | 9/10 | — | — | — |",
+      "value": "9",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 326,
+      "excerpt": "| Pro 4 high | 9/10 | — | — | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "9",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "33,276",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "1,926",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 327,
+      "excerpt": "| Pro 4 max | 9/10 | 33,276 | 1,926 | $0.012294 |",
+      "value": "0.012294",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 328,
+      "excerpt": "| Mini 4.5 max | 10/10 | — | — | — |",
+      "value": "4.5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 328,
+      "excerpt": "| Mini 4.5 max | 10/10 | — | — | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 328,
+      "excerpt": "| Mini 4.5 max | 10/10 | — | — | — |",
+      "value": "10",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 330,
+      "excerpt": "Pro 4 high와 Pro 4 max 응답 모두 공식 SynthEx 오프라인 데모가 시뮬레이션이며 라이브 대상 추론이 아니라는 구분을 생략했다. 이 때문에 현재 Skill은 해당 구분을 필수 진술로 규정한다. Mini 4.5 max는 이 구분을 포함했다. 각 셀의 n=1이므로 전체 보고서 품질을 예측하지 않는다. 최종 보고서 저자는 프로젝트 요구로 Solar Pro 4 max다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 330,
+      "excerpt": "Pro 4 high와 Pro 4 max 응답 모두 공식 SynthEx 오프라인 데모가 시뮬레이션이며 라이브 대상 추론이 아니라는 구분을 생략했다. 이 때문에 현재 Skill은 해당 구분을 필수 진술로 규정한다. Mini 4.5 max는 이 구분을 포함했다. 각 셀의 n=1이므로 전체 보고서 품질을 예측하지 않는다. 최종 보고서 저자는 프로젝트 요구로 Solar Pro 4 max다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 330,
+      "excerpt": "Pro 4 high와 Pro 4 max 응답 모두 공식 SynthEx 오프라인 데모가 시뮬레이션이며 라이브 대상 추론이 아니라는 구분을 생략했다. 이 때문에 현재 Skill은 해당 구분을 필수 진술로 규정한다. Mini 4.5 max는 이 구분을 포함했다. 각 셀의 n=1이므로 전체 보고서 품질을 예측하지 않는다. 최종 보고서 저자는 프로젝트 요구로 Solar Pro 4 max다.",
+      "value": "4.5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 330,
+      "excerpt": "Pro 4 high와 Pro 4 max 응답 모두 공식 SynthEx 오프라인 데모가 시뮬레이션이며 라이브 대상 추론이 아니라는 구분을 생략했다. 이 때문에 현재 Skill은 해당 구분을 필수 진술로 규정한다. Mini 4.5 max는 이 구분을 포함했다. 각 셀의 n=1이므로 전체 보고서 품질을 예측하지 않는다. 최종 보고서 저자는 프로젝트 요구로 Solar Pro 4 max다.",
+      "value": "1",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 349,
+      "excerpt": "- AiZynthFinder 경로 상태 점수 0.98655는 수율·확률이 아니다.",
+      "value": "0.98655",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 352,
+      "excerpt": "- Parrot 조건 설정은 온도 예측을 비활성화했으므로 온도 값이 없다(누락이나 0이 아님).",
+      "value": "0",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 375,
+      "excerpt": "프로젝트 고정 환경 파일 `skill/synthesis-report/environments/evidence-pipeline-windows-cpu.lock.txt`를 설치해 증거 준비·후처리·검증 도구를 구성한다. 이 lock은 6종 모델 스택 자체를 담지 않는다. 각 모델은 별도 가상환경·잠금 파일을 사용한다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 383,
+      "excerpt": "이 명령은 RDKit 파싱·canonical SMILES·분자식·분자량 저장, `results/metoprolol/` 구조·2D 구조 그림·6개 모델 manifest를 준비한다. 기존 raw 결과를 덮어쓰지 않는다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 383,
+      "excerpt": "이 명령은 RDKit 파싱·canonical SMILES·분자식·분자량 저장, `results/metoprolol/` 구조·2D 구조 그림·6개 모델 manifest를 준비한다. 기존 raw 결과를 덮어쓰지 않는다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 404,
+      "excerpt": "Docker 이미지·가중치는 로컬에 있어야 하며 Git에 없다. 이미 완료된 Metoprolol 2건 추론 결과는 다시 실행하지 않고 `results/model_smoke_tests/askcos/`에서 읽는다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 412,
+      "excerpt": "화학 검토된 반응 SMILES 입력이 필요하며, Parrot 조건 설정은 온도 예측을 비활성화한다. Metoprolol 2건 결과는 `results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv`에 있다.",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 440,
+      "excerpt": "Solar Pro 4가 `report/metoprolol_final.md`를 작성한 뒤, 프로젝트 루트에서:",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 449,
+      "excerpt": "예 검색을 통과했으며(5페이지 fixture 통과, 21페이지 fixture 거부), 실제 최종 보고서 PDF는 아직 렌더링되지 않았다. 위 명령은 Markdown이 존재하고 비어있지 않을 때만 실행한다. PDF 페이지 수가 실제로 20 이하임을 확인하기 전까지 20쪽 요건 통과를 주장하지 않는다.",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 449,
+      "excerpt": "예 검색을 통과했으며(5페이지 fixture 통과, 21페이지 fixture 거부), 실제 최종 보고서 PDF는 아직 렌더링되지 않았다. 위 명령은 Markdown이 존재하고 비어있지 않을 때만 실행한다. PDF 페이지 수가 실제로 20 이하임을 확인하기 전까지 20쪽 요건 통과를 주장하지 않는다.",
+      "value": "21",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 449,
+      "excerpt": "예 검색을 통과했으며(5페이지 fixture 통과, 21페이지 fixture 거부), 실제 최종 보고서 PDF는 아직 렌더링되지 않았다. 위 명령은 Markdown이 존재하고 비어있지 않을 때만 실행한다. PDF 페이지 수가 실제로 20 이하임을 확인하기 전까지 20쪽 요건 통과를 주장하지 않는다.",
+      "value": "20",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 449,
+      "excerpt": "예 검색을 통과했으며(5페이지 fixture 통과, 21페이지 fixture 거부), 실제 최종 보고서 PDF는 아직 렌더링되지 않았다. 위 명령은 Markdown이 존재하고 비어있지 않을 때만 실행한다. PDF 페이지 수가 실제로 20 이하임을 확인하기 전까지 20쪽 요건 통과를 주장하지 않는다.",
+      "value": "20",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 455,
+      "excerpt": "Metoprolol 자유 염기(C₁₅H₂₅NO₃, 267.369 g/mol)에 대해 실제 AI 모델 실행 결과와 특허 문헌값을 구분해서 정리했다.",
+      "value": "267.369",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 457,
+      "excerpt": "**합성 경로**는 AiZynthFinder 4.4.1 CPU 검색으로 3단계 상위 경로를 얻었고, 상위 경로는 4개 전구체 모두 스톡 표시, 경로 상태 점수 0.98655, 반응 분류 Unrecognized였다. 점수는 수율이 아니며 분류 Unrecognized는 경로 유효성을 결정하지 않는다.",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 457,
+      "excerpt": "**합성 경로**는 AiZynthFinder 4.4.1 CPU 검색으로 3단계 상위 경로를 얻었고, 상위 경로는 4개 전구체 모두 스톡 표시, 경로 상태 점수 0.98655, 반응 분류 Unrecognized였다. 점수는 수율이 아니며 분류 Unrecognized는 경로 유효성을 결정하지 않는다.",
+      "value": "4",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 457,
+      "excerpt": "**합성 경로**는 AiZynthFinder 4.4.1 CPU 검색으로 3단계 상위 경로를 얻었고, 상위 경로는 4개 전구체 모두 스톡 표시, 경로 상태 점수 0.98655, 반응 분류 Unrecognized였다. 점수는 수율이 아니며 분류 Unrecognized는 경로 유효성을 결정하지 않는다.",
+      "value": "0.98655",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 459,
+      "excerpt": "**반응 조건**은 ASKCOS와 Parrot 각각 2건의 실제 CPU 추론으로 얻었다. Glycidylation(Step 2)에서는 물/NaOH 기반 조건이 양쪽 모델에서 상위권에 등장했고, 이는 특허 US6252113B1의 수성 NaOH 환경과 질적으로 부합한다. Epoxide opening(Step 3)에서는 Parrot이 isopropanol을 최상위 용매로 제시해 특허의 isopropanol 환류 사용과 일치한다. ASKCOS·Parrot 점수는 조건 ",
+      "value": "2",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 461,
+      "excerpt": "**수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Hartwig HTE 체크포인트와 AZ 벤치마크는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다. 실제 실험 수율은 특허 US6252113B1의 문헌값으로만 제시한다: glycidyl ether 중간체 이론 수율 약 80%·GC 순도 98%, metoprolol base 이론 수율 약 95%·순도",
+      "value": "80",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 461,
+      "excerpt": "**수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Hartwig HTE 체크포인트와 AZ 벤치마크는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다. 실제 실험 수율은 특허 US6252113B1의 문헌값으로만 제시한다: glycidyl ether 중간체 이론 수율 약 80%·GC 순도 98%, metoprolol base 이론 수율 약 95%·순도",
+      "value": "98",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 461,
+      "excerpt": "**수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Hartwig HTE 체크포인트와 AZ 벤치마크는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다. 실제 실험 수율은 특허 US6252113B1의 문헌값으로만 제시한다: glycidyl ether 중간체 이론 수율 약 80%·GC 순도 98%, metoprolol base 이론 수율 약 95%·순도",
+      "value": "95",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 461,
+      "excerpt": "**수율**은 Yield-BERT·DRFP 모두 Metoprolol 경로 반응에 적용 불가/inapplicable으로 판정했다. 사용 가능한 Buchwald–Hartwig HTE 체크포인트와 AZ 벤치마크는 별도 데이터셋 결과이며 Metoprolol 예측이 아니다. 실제 실험 수율은 특허 US6252113B1의 문헌값으로만 제시한다: glycidyl ether 중간체 이론 수율 약 80%·GC 순도 98%, metoprolol base 이론 수율 약 95%·순도",
+      "value": "96",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 463,
+      "excerpt": "**물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery Studio 3D 시각화(Ball and stick, CPK), RDKit/FreeSASA 정적 SASA proxy로 보조 정보를 얻었다. EPI는 측정값이 아니며 일부 물질에서 큰 편차를 보이므로 조건·공정 결정용으로 신뢰하지 않는다. MOPAC 값은 고립 분자 기술자이며 반응 에너지·수율이 아니다. ",
+      "value": "116.15",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 463,
+      "excerpt": "**물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery Studio 3D 시각화(Ball and stick, CPK), RDKit/FreeSASA 정적 SASA proxy로 보조 정보를 얻었다. EPI는 측정값이 아니며 일부 물질에서 큰 편차를 보이므로 조건·공정 결정용으로 신뢰하지 않는다. MOPAC 값은 고립 분자 기술자이며 반응 에너지·수율이 아니다. ",
+      "value": "362.44",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 463,
+      "excerpt": "**물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery Studio 3D 시각화(Ball and stick, CPK), RDKit/FreeSASA 정적 SASA proxy로 보조 정보를 얻었다. EPI는 측정값이 아니며 일부 물질에서 큰 편차를 보이므로 조건·공정 결정용으로 신뢰하지 않는다. MOPAC 값은 고립 분자 기술자이며 반응 에너지·수율이 아니다. ",
+      "value": "5",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 463,
+      "excerpt": "**물성**은 EPI Suite 추정(Metoprolol MP 116.15°C, BP 362.44°C)과 MOPAC PM7 기술자(5종 종), Discovery Studio 3D 시각화(Ball and stick, CPK), RDKit/FreeSASA 정적 SASA proxy로 보조 정보를 얻었다. EPI는 측정값이 아니며 일부 물질에서 큰 편차를 보이므로 조건·공정 결정용으로 신뢰하지 않는다. MOPAC 값은 고립 분자 기술자이며 반응 에너지·수율이 아니다. ",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 467,
+      "excerpt": "**재현**은 모델별 별도 환경·자산·인증이 필요하며, GitHub clone만으로 전체 6모델 추론을 빈 환경에서 재현할 수는 없다. 현재 증거로 가능한 범위는 AiZynthFinder·ASKCOS·Parrot의 실제 Metoprolol 결과, 특허 확인, MOPAC·EPI Suite·Discovery Studio·RDKit/FreeSASA 보조 분석이다.",
+      "value": "6",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    },
+    {
+      "line": 499,
+      "excerpt": "| 그림 — MOPAC 3D | `results/metoprolol/figures/metoprolol_mopac_pm7_3d.png` |",
+      "value": "3",
+      "status": "failed",
+      "reason": "missing_evidence_citation"
+    }
+  ],
+  "policy": "A claim passes only when its numeric value is found in explicitly cited manifest sources and detectable measure/unit/molecule/stage context is compatible. Missing, ambiguous, or mismatched evidence fails closed."
+}

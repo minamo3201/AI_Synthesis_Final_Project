@@ -139,3 +139,14 @@
 - 중대 내용 오류: AiZynth 경로 SMILES `O=C(OO)c1cccc(Cl)c1`에 보고서가 “chloroacetic acid peroxide”라고 잘못 이름 붙였습니다. 이는 chloroperoxybenzoic acid 계열 구조이며 이름과 구조가 불일치합니다. OpenCode 추론 미실행이라는 문장과 최종 PDF 미렌더 문장도 실제 생성 상태와 모순됩니다. 6개 모델의 공식 저장소 URL 역시 최종 보고서에서 빠졌습니다. 본 감사자는 보고서 본문을 수정하지 않았습니다.
 - Skill에는 구조-이름 확인, 공식 저장소/원문 링크, 현재 산출물 상태 확인, 숫자 checker의 범위와 실패 처리 규칙을 보완하였습니다. 이 감사 단계에서 추가 Solar API를 호출하지 않았습니다.
 - 제출 준비 판정은 `NOT READY`입니다. 사용자는 수정된 Skill로 Solar Pro 4 max 보고서를 재생성하고 재감사해야 하며, HACL 양식의 기본정보·체크박스 자기평가·최종 확인·서명도 직접 확인해야 합니다.
+
+
+## 2026-12-16 사전 재생성 보완 및 검증
+
+- **도구/사용:** Codex 코딩 에이전트가 SKILL.md, validate_report_content.py, check_numbers.py, finalize_report.py, evidence manifest와 fixture 테스트를 검토·수정하였습니다. Solar API를 추가 호출하지 않았으며 모델 설치/실험도 하지 않았습니다.
+- **사용자 입력:** 최종 보고서 품질 감사에서 발견한 항목을 반영하고 최소 프롬프트 재생성 준비를 요청하였습니다. 최종 보고서 본문은 수정하지 말라고 명시하였습니다.
+- **수정 내용:** 이름과 SMILES 같은 행 확인, 역합성 R 단계와 특허 순방향 F 단계 crosswalk, 미검증 epichlorohydrin 경로 차단, 여섯 모델 공식 URL/branch/commit/version 필수화, 오래된 실행 상태 및 읽기 어려운 명령 블록 검사, alias 인용에 연결된 의미·단위·물질·단계 수치 검사를 추가하였습니다. 기존 Solar 산출물은 report/archive/preaudit_2026-12-16/에 보존하고 SHA-256 manifest와 대조하였습니다.
+- **검증:** Python 구문 검사 및 fixture 기반 파이프라인을 수행하였습니다. fixture는 정합한 값 통과, 같은 숫자라도 물질·단위·단계가 다른 주장 거부, 인용 없는 숫자 거부, 1쪽 DOCX/PDF 변환, Edge 출력, 패키지 validator를 통과하였습니다. 제출용 Markdown의 SHA-256은 테스트 전후 동일하였습니다. 자세한 결과는 logs/final_report_quality_audit_2026-12-16.md와 skill/synthesis-report/scripts/test_finalize_report_pipeline.py에 기록하였습니다.
+- **기존 보고서 검사:** 기존 Markdown의 정적 검사는 물질-구조 표 누락, 공식 저장소 출처 누락, 단계 crosswalk/R3 설명 누락, 상태 문구 및 명령 형식 문제를 찾아 실패하였습니다. 숫자 감사도 문장별 근거 alias 인용이 없어 실패하였습니다. 이는 자동으로 확인되지 않은 주장이지, 그 수만큼 과학적 오류가 확인되었다는 뜻은 아닙니다. 실패를 무시하거나 우회하지 않았습니다.
+- **역할:** 사용자는 감사 지침과 Solar 재생성 금지 경계를 정하였습니다. Codex는 지원 코드와 재현 지침을 보완하고 fixture에서 검증하였습니다. Solar Pro 4는 이 단계에서 사용하지 않았습니다.
+- **한계/다음 단계:** fixture 통과는 실제 보고서의 통과를 뜻하지 않습니다. 사용자가 OpenCode에서 Solar Pro 4 max를 최소 프롬프트로 다시 실행한 후 통합 finalizer와 실제 PDF 20쪽 이하 검증을 실행해야 합니다. HACL 양식의 개인 정보, 숙련도 체크, 자기 성찰 및 서명은 사용자가 확인해야 합니다.

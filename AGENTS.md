@@ -71,3 +71,10 @@ Ask only for: paid/API credentials or account login; administrator/system change
 - `check_numbers.py` reports 183 missing numeric-presence matches among 235 occurrences. Trace values to source meaning, units, molecule and reaction step; do not override its failure or describe the checker as passed. See `logs/final_report_quality_audit_2026-12-16.md`.
 - Keep `logs/HACL_AI_verification_evidence.md` and `logs/HACL_AI_verification_draft.md` current through final regeneration and validation. Leave personal details, self-assessment, confirmation and signature to the user.
 - Current files, telemetry and submission status are documented in `README.md`, `PROGRESS.md`, `report/submission_file_index_2026-12-16.md`, and the final report quality audit.
+
+
+## Pre-regeneration archive and audits
+
+- Preserve every prior Solar-authored report version byte-for-byte under report/archive/<date>/ before a regeneration; keep SHA-256 and byte size in an archive manifest. Treat archived reports as HACL comparison artifacts, never as current scientific evidence or approved submission output.
+- Require the canonical content audit and evidence-aware numeric audit before DOCX/PDF conversion. A failed or ambiguous claim audit must stop finalization; never suppress findings or force success. The numeric audit requires an evidence alias per factual numeric claim and checks value, measure/unit, material and stage context where present.
+- Keep logs/HACL_AI_verification_evidence.md and logs/HACL_AI_verification_draft.md current for each report generation, audit failure, correction, fixture test and user action. Clearly distinguish fixture verification from actual submission verification.

@@ -105,3 +105,12 @@ Solar Pro 4 max가 최종 Markdown을 작성했습니다. DOCX/PDF도 생성되�
 - 숫자 checker는 235개 중 183개를 표시하였습니다. 원천별 의미·단위 감사 요약과 checker의 범위 한계는 품질 감사 로그에 기록했습니다. checker 실패를 통과 처리하거나 우회하지 않았습니다.
 - Solar 세션: OpenCode 1.19.6, `upstage/solar-pro4` max; input 206,842, output 14,927, reasoning 6,799, cache-read 3,998,400 tokens; OpenCode 표시 비용 $0.3280278; 315.948초. Provider request count와 청구서 금액은 미확인입니다.
 - HACL 근거 및 서술형 초안: `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`. 개인정보, 자기평가 체크박스, 최종 확인/서명은 사용자가 직접 작성해야 합니다.
+
+
+## 최종 재생성 준비 상태 (2026-12-16 최신)
+
+기존 Solar Pro 4 max 산출물은 사전 감사 비교용으로 report/archive/preaudit_2026-12-16/에 원본 해시와 함께 보존하였습니다. 현재 report/metoprolol_final.* 파일은 오래된 감사본이므로 제출하지 마십시오. 새 Skill과 검증 도구는 최소 프롬프트 기반 재생성 준비가 되었으며 Solar API는 이 보완 단계에서 호출하지 않았습니다.
+
+OpenCode에서 Solar Pro 4 max를 선택하고 다음 최소 프롬프트를 한 번 실행하십시오: “skill/ 폴더의 지침에 따라 최종 보고서를 작성해 줘.” 이후 PowerShell 프로젝트 루트에서 skill/synthesis-report/scripts/finalize_report.py를 실행하고 content audit, 숫자 audit, DOCX/PDF 변환 및 실제 PDF 20쪽 이하 검증이 모두 통과해야 제출할 수 있습니다. 정확한 명령은 skill/synthesis-report/SKILL.md의 최신 PowerShell 블록을 사용하십시오. fixture 통과는 실제 보고서 통과가 아닙니다.
+
+세부 수정 내역과 테스트 한계: logs/pre_regeneration_remediation_2026-12-16.md 및 logs/final_report_quality_audit_2026-12-16.md. HACL 증빙/서술 초안은 logs/HACL_AI_verification_evidence.md와 logs/HACL_AI_verification_draft.md에 갱신하였습니다.

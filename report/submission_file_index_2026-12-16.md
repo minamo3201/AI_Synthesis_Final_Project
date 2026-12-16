@@ -46,3 +46,8 @@
 ## Git 제출 범위
 
 프로젝트 코드, Skill, logs, 결과 JSON/CSV, 그림, manifest 및 보고서 문서는 Git 추적 대상입니다. 외부 `models/` clone, 교수님 예시 자료 `reference/`, 가상환경, credentials, 대용량 weight/training data는 `.gitignore`로 제외합니다. 최종 보고서가 생성되면 20쪽 검증 성공 전에 제출 완료로 표시하지 않습니다.
+
+
+## 2026-12-16 pre-regeneration status update
+
+The previously generated Solar Pro 4 max MD/DOCX/PDF are preserved as unapproved comparison originals in report/archive/preaudit_2026-12-16/. They are not the submission version. The new static and numeric audit tools correctly reject the prior report for the issues listed in logs/final_report_quality_audit_2026-12-16.md. User must regenerate with the minimal OpenCode prompt and rerun the integrated finalizer; only the newly validated files may be submitted. Fixture conversion success is not actual report validation.

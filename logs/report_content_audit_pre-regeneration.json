@@ -1,0 +1,167 @@
+{
+  "status": "failed",
+  "report": "C:\\Users\\minal\\AI_Synthesis_Final_Project\\report\\metoprolol_final.md",
+  "model_count": 6,
+  "identity_count": 7,
+  "crosswalk_mapping_count": 9,
+  "expected_outputs_present": true,
+  "hangul_character_count": 5290,
+  "errors": [
+    {
+      "check": "chemical_identity",
+      "error": "name_and_smiles_not_paired_in_table",
+      "identity": "chloroperoxybenzoic_acid"
+    },
+    {
+      "check": "chemical_identity",
+      "error": "name_and_smiles_not_paired_in_table",
+      "identity": "allyl_chloride"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "aizynthfinder"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_declared_version",
+      "model": "aizynthfinder"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "synthex"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_commit",
+      "model": "synthex"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_declared_version",
+      "model": "synthex"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "askcos_context_recommender"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "parrot"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "yield_bert"
+    },
+    {
+      "check": "model_source_identity",
+      "error": "missing_official_url",
+      "model": "drfp"
+    },
+    {
+      "check": "route_numbering",
+      "error": "retro_or_forward_labels_missing"
+    },
+    {
+      "check": "route_numbering",
+      "error": "retro_forward_direction_separation_missing"
+    },
+    {
+      "check": "route_numbering",
+      "error": "explicit_stage_crosswalk_missing",
+      "mapping": "R1_to_F2"
+    },
+    {
+      "check": "route_numbering",
+      "error": "explicit_stage_crosswalk_missing",
+      "mapping": "R2_to_F1"
+    },
+    {
+      "check": "route_numbering",
+      "error": "explicit_stage_crosswalk_missing",
+      "mapping": "Step 2_to_F1"
+    },
+    {
+      "check": "route_numbering",
+      "error": "explicit_stage_crosswalk_missing",
+      "mapping": "Step 3_to_F2"
+    },
+    {
+      "check": "unverified_precursor_route",
+      "error": "epichlorohydrin_branch_not_marked_unverified"
+    },
+    {
+      "check": "unverified_precursor_route",
+      "error": "R3_not_separated_from_patent_forward_route"
+    },
+    {
+      "check": "current_status",
+      "error": "stale_report_generation_status_present",
+      "phrase": "실제 최종 보고서 pdf는 아직 렌더링되지 않았다"
+    },
+    {
+      "check": "current_status",
+      "error": "stale_report_generation_status_present",
+      "phrase": "이 작업에서는 추론 호출 미수행"
+    },
+    {
+      "check": "current_status",
+      "error": "report_contradicts_recorded_opencode_execution"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "multiple_commands_on_one_line",
+      "line": "400"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "400"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "multiple_commands_on_one_line",
+      "line": "401"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "401"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "multiple_commands_on_one_line",
+      "line": "409"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "409"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "426"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "427"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "445"
+    },
+    {
+      "check": "reproduction_format",
+      "error": "command_line_too_long",
+      "line": "446"
+    }
+  ],
+  "interpretation": "Static content checks only; chemical meaning and source authority still require review."
+}

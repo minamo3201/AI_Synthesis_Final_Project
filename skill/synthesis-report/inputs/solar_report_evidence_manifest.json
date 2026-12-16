@@ -11,6 +11,9 @@
     "README.md",
     "skill/synthesis-report/SKILL.md",
     "skill/synthesis-report/scripts/check_numbers.py",
+    "skill/synthesis-report/scripts/validate_report_content.py",
+    "skill/synthesis-report/inputs/chemical_identity_registry.json",
+    "skill/synthesis-report/inputs/reaction_stage_crosswalk.json",
     "skill/synthesis-report/scripts/md_to_docx.py",
     "skill/synthesis-report/scripts/validate_report_package.py",
     "results/metoprolol/input.json",
@@ -35,7 +38,11 @@
     "skill/synthesis-report/harnesses/pi-upstage.models.template.json"
   ],
   "reference_only_local_files": [
-    "reference/ai_synthesis_final_project_example/README.md"
+    "reference/ai_synthesis_final_project_example/README.md",
+    "report/archive/preaudit_2026-12-16/archive_manifest.json",
+    "report/archive/preaudit_2026-12-16/metoprolol_final.md",
+    "report/archive/preaudit_2026-12-16/metoprolol_final.docx",
+    "report/archive/preaudit_2026-12-16/metoprolol_final.pdf"
   ],
   "expected_outputs": [
     "report/metoprolol_final.md",

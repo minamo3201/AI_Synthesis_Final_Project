@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Validate and package an already Solar-authored Markdown report.
+"""Audit and package an already Solar-authored Markdown report.
 
 This script never writes or edits report prose. It refuses to run downstream
-checks when the Markdown is absent/empty, then performs numeric presence check,
-DOCX conversion, Edge PDF rendering, and final package/page-count validation.
+checks when the Markdown is absent/empty, then performs content and evidence
+audits, DOCX conversion, Edge PDF rendering, and final package/page-count validation.
 Run it from any directory; project paths are resolved from this file's root.
 """
 from __future__ import annotations
@@ -54,7 +54,14 @@ def run_step(label: str, command: list[str]) -> subprocess.CompletedProcess[str]
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--report", type=Path, default=Path("report/metoprolol_final.md"))
+    parser.add_argument("--project-root", type=Path, default=ROOT)
     parser.add_argument("--dir", dest="evidence_dir", type=Path, default=Path("results/metoprolol"))
+    parser.add_argument("--evidence-manifest", type=Path, default=Path("skill/synthesis-report/inputs/solar_report_evidence_manifest.json"))
+    parser.add_argument("--model-manifest", type=Path, default=Path("results/metoprolol/model_versions.json"))
+    parser.add_argument("--identity-registry", type=Path, default=Path("skill/synthesis-report/inputs/chemical_identity_registry.json"))
+    parser.add_argument("--stage-crosswalk", type=Path, default=Path("skill/synthesis-report/inputs/reaction_stage_crosswalk.json"))
+    parser.add_argument("--number-audit-json", type=Path, default=Path("logs/final_report_numeric_audit.json"))
+    parser.add_argument("--content-audit-json", type=Path, default=Path("logs/final_report_content_audit.json"))
     parser.add_argument("--docx", type=Path, default=Path("report/metoprolol_final.docx"))
     parser.add_argument("--pdf", type=Path, default=Path("report/metoprolol_final.pdf"))
     parser.add_argument("--max-pages", type=int, default=20)
@@ -64,12 +71,25 @@ def main() -> int:
     args = parser.parse_args()
 
     try:
+        validation_root = project_path(args.project_root)
         report = project_path(args.report)
         evidence_dir = project_path(args.evidence_dir)
+        evidence_manifest = project_path(args.evidence_manifest)
+        model_manifest = project_path(args.model_manifest)
+        identity_registry = project_path(args.identity_registry)
+        stage_crosswalk = project_path(args.stage_crosswalk)
+        number_audit_json = project_path(args.number_audit_json)
+        content_audit_json = project_path(args.content_audit_json)
         docx = project_path(args.docx)
         pdf = project_path(args.pdf)
     except ValueError as exc:
         parser.error(str(exc))
+
+    def relative_to_validation_root(path: Path) -> str:
+        try:
+            return str(path.relative_to(validation_root))
+        except ValueError as exc:
+            parser.error(f"path must remain inside --project-root: {path}")
 
     # Gate the entire downstream pipeline before invoking any checker or converter.
     if not report.is_file():
@@ -93,15 +113,31 @@ def main() -> int:
         print(json.dumps({"status": "blocked", "reason": "derived_output_exists", "paths": existing}, ensure_ascii=False))
         return 2
 
-    # 1) Numeric presence checker: both mandatory flags are always supplied.
-    result = run_step("check_numbers", [
-        sys.executable, str(SCRIPTS / "check_numbers.py"),
-        "--report", str(report), "--dir", str(evidence_dir),
+    # 1) Static content preflight: names/SMILES, route direction, source pins, status and code fences.
+    result = run_step("validate_report_content", [
+        sys.executable, str(SCRIPTS / "validate_report_content.py"),
+        "--report", str(report), "--project-root", str(validation_root),
+        "--model-manifest", relative_to_validation_root(model_manifest),
+        "--identity-registry", relative_to_validation_root(identity_registry),
+        "--report-manifest", relative_to_validation_root(evidence_manifest),
+        "--stage-crosswalk", relative_to_validation_root(stage_crosswalk),
+        "--output-json", relative_to_validation_root(content_audit_json),
     ])
     if result.returncode:
         return result.returncode
 
-    # 2) DOCX conversion (positional Markdown, output arguments).
+    # 2) Evidence-aware numerical audit; claims must cite source aliases and pass semantic checks.
+    result = run_step("check_numbers", [
+        sys.executable, str(SCRIPTS / "check_numbers.py"),
+        "--report", str(report), "--dir", str(evidence_dir),
+        "--manifest", relative_to_validation_root(evidence_manifest), "--project-root", str(validation_root),
+        "--stage-crosswalk", relative_to_validation_root(stage_crosswalk),
+        "--audit-json", str(number_audit_json),
+    ])
+    if result.returncode:
+        return result.returncode
+
+    # 3) DOCX conversion (positional Markdown, output arguments).
     result = run_step("markdown_to_docx", [
         sys.executable, str(SCRIPTS / "md_to_docx.py"), str(report), str(docx),
     ])
@@ -111,7 +147,7 @@ def main() -> int:
         print(json.dumps({"status": "failed", "reason": "docx_missing_or_empty", "docx": str(docx)}, ensure_ascii=False))
         return 1
 
-    # 3) PDF is rendered from the exact same Markdown source, not from edited DOCX prose.
+    # 4) PDF is rendered from the exact same Markdown source, not from edited DOCX prose.
     result = run_step("markdown_to_edge_pdf", [
         sys.executable, str(SCRIPTS / "md_to_edge_pdf.py"), str(report), str(pdf),
         "--timeout", str(args.edge_timeout), "--settle-timeout", str(args.settle_timeout),
@@ -122,7 +158,7 @@ def main() -> int:
         print(json.dumps({"status": "failed", "reason": "pdf_missing_or_empty", "pdf": str(pdf)}, ensure_ascii=False))
         return 1
 
-    # 4) Validate DOCX structure and the actual rendered PDF page count.
+    # 5) Validate DOCX structure and the actual rendered PDF page count.
     result = run_step("validate_report_package", [
         sys.executable, str(SCRIPTS / "validate_report_package.py"),
         "--docx", str(docx), "--pdf", str(pdf),

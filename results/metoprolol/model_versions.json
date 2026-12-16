@@ -131,13 +131,30 @@
       "new_calculation_this_continuation": false
     },
     "discovery_studio_visualizer": {
-      "status": "not_run",
-      "reason": "official download requires registration form; not submitted"
+      "status": "success_visualization_only",
+      "version": "BIOVIA Discovery Studio 2025 Client 25.1.0",
+      "input": "results/metoprolol/figures/metoprolol_mopac_pm7_geometry.sdf",
+      "outputs": [
+        "results/metoprolol/figures/metoprolol_DS_ball_stick.png",
+        "results/metoprolol/figures/metoprolol_DS_CPK.png"
+      ],
+      "analysis_scope": "Ball-and-stick and CPK visualization only; no quantitative reaction accessibility calculation",
+      "evidence": "logs/discovery_studio_2026-12-16.md"
     },
     "opencode": {
       "version": "1.19.6",
       "skill_discovery": "verified_offline",
-      "model_execution": "not_run_no_provider"
+      "model_execution": "success_user_report_generation",
+      "report_model": "upstage/solar-pro4",
+      "reasoning": "max",
+      "report_generation_session": "ses_d8249db71ffeLccnC5jP3sncez",
+      "report_output_paths": [
+        "report/metoprolol_final.md",
+        "report/metoprolol_final.docx",
+        "report/metoprolol_final.pdf"
+      ],
+      "telemetry_record": "logs/final_report_quality_audit_2026-12-16.md",
+      "content_audit_status": "failed_material_issues_require_user_regeneration"
     },
     "pi": {
       "package": "@mariozechner/pi-coding-agent 0.73.1; Pi core 1.10.0 via Feynman peer",

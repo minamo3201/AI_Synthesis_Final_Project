@@ -1,0 +1,24 @@
+{
+  "archive_status": "verbatim_pre-remediation_solar_pro4_max_outputs",
+  "archived_at": "2026-12-16",
+  "original_current_paths": [
+    "report/metoprolol_final.md",
+    "report/metoprolol_final.docx",
+    "report/metoprolol_final.pdf"
+  ],
+  "files": {
+    "metoprolol_final.md": {
+      "bytes": 35946,
+      "sha256": "182d4e7d708fb377bf8bbb8add47a82cc6ecddad5760257bb8792350776f3636"
+    },
+    "metoprolol_final.docx": {
+      "bytes": 236404,
+      "sha256": "7b8d99cad14af03399ac8ec2b65c94ab8e737eaf40c7d93f8aa53a79bd063450"
+    },
+    "metoprolol_final.pdf": {
+      "bytes": 745819,
+      "sha256": "e4040e852f1436d7cb47aaf1514a754e2e85e9bc5970052afbb3c5d3fb23073e"
+    }
+  },
+  "purpose": "Preserve the exact pre-remediation report, DOCX, and PDF for HACL before/after comparison. Not an approved submission version."
+}
