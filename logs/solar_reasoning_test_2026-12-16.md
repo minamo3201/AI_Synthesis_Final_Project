@@ -78,3 +78,7 @@ Raw JSONL, parsed results, run metadata and rubric validation are saved as `mini
 - Report-input preflight passed Metoprolol identity and all 44 required evidence paths; final report outputs remain absent.
 - Final UTF-8 audit passed 293 text files with no invalid UTF-8, replacement characters, or suspicious question-mark runs.
 - Existing Edge fixtures were rechecked locally: multipage PDF has 5 pages; boundary fixture has 21 pages. The prior validator pass/rejection records remain unchanged.
+
+## GitHub push record
+
+- Pushed the five accumulated commits from `origin/main` to existing `origin/main` after the 46-file security audit and successful `git push --dry-run`. Fast-forward result: `3b30d1efcd00809de57972c0e9c96d4c88dacebf` to `2747a355dbd6fca86994092e2f7e191578f372b6`. Remote and local SHA matched after the push. This section is included in the follow-up local commit and will be synchronized with the final record update.

@@ -18,7 +18,7 @@ Metoprolol을 대상으로 재현 가능한 합성 경로·반응 조건·수율
 | 8 | 깨끗한 환경 재현성 | 부분 완료 | 고정 evidence 환경의 과거 `pip check`/Metoprolol evidence 검사 기록과 이번 EPI 7종 SHA/schema 검사 통과. 모든 모델을 fresh clean clone에서 end-to-end 재실행한 것은 아님 |
 | 9 | DOCX/PDF 생성·20쪽 검사 | 준비 완료, 최종 실행 대기 | 지원 자료 Markdown→DOCX 변환과 검증기 양성/음성 테스트 완료. PDF renderer 미확인. 최종 산출물은 Solar Pro 4 대기 |
 | 10 | 채점 기준 자체 감사 | 완료(갭 기록) | `report/score_coverage_audit_2026-12-16.md`, `report/final_skill_readiness_audit_2026-12-16.md`; 최종 보고서/PDF 전 |
-| 11 | 로컬 커밋 및 조건부 GitHub push | 이번 보완 local commit 대기 | 기존 원격 커밋은 이전 turn에서 검증·push 완료. 현재 사용자 요청은 local commit이며 이번 보완은 원격 미반영 |
+| 11 | Local commit and conditional GitHub push | Complete | Security scan passed; five cumulative commits pushed to origin/main; remote SHA matched local `2747a355dbd6fca86994092e2f7e191578f372b6`. |
 | 12 | 최종 Solar Pro 4 보고서 | 보류 | 사용자가 현재 호출을 금지함 |
 
 ## 증거·화학 원칙
