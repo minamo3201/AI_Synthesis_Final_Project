@@ -51,3 +51,12 @@
 ## 2026-12-16 pre-regeneration status update
 
 The previously generated Solar Pro 4 max MD/DOCX/PDF are preserved as unapproved comparison originals in report/archive/preaudit_2026-12-16/. They are not the submission version. The new static and numeric audit tools correctly reject the prior report for the issues listed in logs/final_report_quality_audit_2026-12-16.md. User must regenerate with the minimal OpenCode prompt and rerun the integrated finalizer; only the newly validated files may be submitted. Fixture conversion success is not actual report validation.
+
+
+## 제출물 경로와 현재 사용 판정
+
+- GitHub 프로젝트: https://github.com/minamo3201/AI_Synthesis_Final_Project
+- 최종 보고서 제출 경로(재생성 후 검증된 파일만 제출): report/metoprolol_final.docx 또는 report/metoprolol_final.pdf. 같은 원고 Markdown은 report/metoprolol_final.md에 둡니다.
+- 필수 AI 검증 로그: logs/HACL_AI_verification_draft.md를 교수님 HWPX 양식에 옮긴 뒤 사용자 기본정보·체크박스·확인·서명을 작성합니다. 근거 상세는 logs/HACL_AI_verification_evidence.md입니다.
+- 비교용 이전 Solar 보고서: report/archive/preaudit_2026-12-16/ 아래 세 파일. 제출 금지.
+- 현재 보고서 파일은 새 내용/숫자 감사에서 실패한 이전 버전이므로 재생성·finalizer 통과 전에는 제출하지 않습니다.
