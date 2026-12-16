@@ -1,8 +1,8 @@
-﻿# 교수님 예시 분석 및 모델별 환경 구축 계획
+# 교수님 예시 분석 및 모델별 환경 구축 계획
 
 ## 범위와 출처
 
-원본 ZIP: `??? Downloads? `ai_synthesis_final_project_example.zip``
+Original ZIP path: not verified. Earlier notes contain only a placeholder; the archive is absent under the project reference folder. The extracted copy remains preserved.
 SHA-256: `C08CCC4DBD67BEE08C82178A1ED5FD49ACD2D8DEBDB2E2C00992697844F46791`
 분석 복사본: `reference/ai_synthesis_final_project_example/` (ZIP 원본 수정 안 함)
 압축 해제 후 파일 31개, 합계 1,062,663 bytes (약 1.01 MiB). ZIP 내 경로 전부 확인.

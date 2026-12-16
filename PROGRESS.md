@@ -15,12 +15,7 @@ Updated: 2026-12-16 (Asia/Seoul)
 - 기존 MOPAC 최적화 출력에서 44원자 좌표를 추출하여 SDF와 3D PNG를 만들었다. 기존 계산 재사용이며 새 MOPAC 실행이나 Discovery Studio 결과가 아니다.
 - Discovery Studio Visualizer 설치·분석은 공식 다운로드 등록 양식이 필요하여 진행하지 않았다. 등록/개인정보 입력은 하지 않았다.
 - Pi 0.73.1, Feynman 0.5.85를 프로젝트 무시 경로에 설치하고 OpenCode 1.19.6과 함께 Skill 검색을 확인했다. 인증 provider가 없어 어느 하네스에서도 LLM 기반 Skill 추론은 실행하지 않았다.
-- Aspirin에 `prepare_target.py` 일반 입력 준비 후 기존 AiZynthFinder CPU assets로 별도 실제 smoke inference를 수행했다. 2개 경로가 반환되고 top route는 1단계/2 precursor이며 stock flags는 2개다. reaction class는 `Unrecognized`; score는 수율/확률이 아니고 route chemistry를 독립 검증하지 않아 조건 모델에는 넘기지 않았다. raw/status/log는 `results/_workflow_smoke_aspirin/`, `logs/aspirin_generalization_aizynthfinder_2026-12-16.log`에 있다.
-- Paracetamol 입력도 별도 테스트했다. RDKit 파싱, C8H9NO2 구조, 6개 모델 manifest 생성만 성공했고 모델 상태는 모두 `not_run`이다. 여러 물질을 위한 입력 생성은 작동하지만 전체 일반화 pipeline 성공은 아니다.
-- EPI Suite web beta로 주요 반응물·glycidyl ether 중간체·용매 등 7종을 추가 요청했다. 7개 모두 HTTP 200이고 원본 SHA/schema 검증도 통과했으나 API experimentalValues는 모두 비어 있다. 물, isopropylamine, alcohol의 일부 추정은 NIST 값과 큰 차이를 보여 결과를 screening-only로 제한했다. 상세 대조·공정 문맥은 `results/epi_suite_route_materials/analysis.md`에 있다.
-- Skill을 감사·보완했다. `run_yieldbert.py`가 대상물질 수율 runner가 아니라 Buchwald–Hartwig held-out benchmark 전용임을 명시했다. `prepare_target.py`의 SynthEx clone path 오타를 고쳤다.
-- 교수님 예시 추출본 31개 파일을 다시 읽고 SHA inventory를 남겼다. 원본 `reference/ai_synthesis_final_project_example.zip`은 현재 작업 폴더에 없다. 예시 Propranolol 결과는 재사용하지 않았다.
-- OpenCode/Pi/Feynman 설치 및 no-auth 상태를 다시 점검했고, registration/auth가 필요한 절차를 기록했다. OAuth/API login은 하지 않았다. DOCX/PDF 렌더와 Solar Pro 4 최종 생성은 여전히 하지 않았다.
+- Aspirin에 `prepare_target.py` 입력 정규화 후 AiZynthFinder 4.4.1 CPU 실제 smoke inference를 수행했다. 2개 경로가 반환되고 top route는 solved 1단계/2 precursor, stock flags 2개이며 search score 0.9976이다. Template class는 `Unrecognized`여서 route chemistry는 별도 검토되지 않았고 조건 모델에는 전달하지 않았다. raw output/status/log는 `results/_workflow_smoke_aspirin/`, `logs/aspirin_generalization_aizynthfinder_2026-12-16.log`에 있다. 이 결과는 Metoprolol 결과가 아니다. Paracetamol은 구조 입력/manifest 준비만 성공했고 모델은 모두 `not_run`이다.
 - 새 고정 Python 환경에서 `pip check`, Metoprolol evidence rebuild(7개 검증), MOPAC geometry export가 통과했다.
 - Markdown 지원 자료의 DOCX 변환은 1개 표와 2개 그림을 포함하며 열기 검사를 통과했다. 보고서 검증기는 1쪽 fixture를 통과시키고 21쪽 fixture를 20쪽 제한으로 거부했다. 최종 PDF renderer를 찾지 못했고 최종 보고서/PDF는 만들지 않았다.
 
@@ -46,25 +41,26 @@ Updated: 2026-12-16 (Asia/Seoul)
 
 ## 미완료 및 다음 작업
 
-1. 이번 보완 결과, EPI raw responses 및 로컬 감사 문서를 security scan 후 의미 있는 local commit으로 저장한다. 이번 지시에는 push 요청이 없으므로 원격은 이전에 검증한 SHA에 머문다.
-2. Metoprolol 실제 3개 모델 결과는 확보했지만 6개 모델의 fresh clean clone end-to-end inference는 미통과/미검증이다. Yield-BERT 대상 예측 runner가 없고 SynthEx는 인증 API 경로다.
-3. 최종 한국어 DOCX/PDF 생성은 Solar Pro 4가 Skill을 읽어야 한다. workspace에 Solar callable integration이 없고 현재 호출 금지 상태이므로 보류한다.
-4. 실제 PDF renderer와 PDF가 없으므로 최종 페이지 수 검증은 미실행이다.
-5. Discovery Studio는 사용자가 공식 등록/다운로드/설치를 해야 한다. 설치 후 prepared SDF 시각화 가이드가 readiness audit에 있다.
-6. Pi/Feynman/OpenCode에서 실제 Skill LLM 추론은 사용자 provider 계정 인증 후 가능하며 현재 미실행이다.
+1. 현황 문서의 마지막 완료 표시를 커밋하고 민감정보 검사 후 원격 동기화한다.
+2. 최종 한국어 DOCX/PDF 생성은 Solar Pro 4가 Skill을 읽어야 한다. 현재 호출 금지 상태로 대기한다.
+3. PDF 페이지 수 검증은 실제 renderer를 사용할 수 있을 때 최종 산출물에 수행한다.
+4. Discovery Studio는 사용자가 공식 등록 절차를 직접 진행하지 않는 한 설치·분석을 보류한다.
+5. Pi/Feynman/OpenCode에서 실제 Skill 추론을 검증하려면 승인된 provider 인증이 필요하다. 로그인이나 키 수집은 하지 않는다.
 
-세부 실행 명령, 오류, 해결 과정은 `logs/final_completion_prep_2026-12-16.md`, `logs/professor_reference_audit_2026-12-16.json`, `report/final_skill_readiness_audit_2026-12-16.md`에 기록했다.
+세부 실행 명령, 오류, 해결 과정 및 출처는 `logs/continuation_2026-12-16b.md`와 추가 분석 문서에 기록했다.
 
+## Supplemental preflight record (reconstructed from logs and result files)
 
-## 2026-12-16 ?? ?? ? ?? ??
+- The appended status block introduced after commit 8f4fe12 was corrupted into literal question marks. The prior intact contents were restored from that commit; this block only records facts verified in execution logs and result artifacts.
+- EPI Suite Web beta returned HTTP 200 for seven route materials/solvents. Response SHA/schema validation passed 7/7; the API experimentalValues fields were empty. Estimates are screening outputs, and scientific accuracy is not implied.
+- Aspirin has one actual AiZynthFinder CPU smoke result. Its reaction class is Unrecognized, and no follow-on condition inference was run. Paracetamol has input/structure preparation only; its model statuses remain not_run.
+- The extracted professor example contains 31 files. The original ZIP is absent under the project reference folder; its external location is unverified. Example outputs remain reference-only.
+- OpenCode 1.19.6 discovers the synthesis-report Skill. Upstage Solar Pro 4 and Solar Mini 4.5 appear in the local model catalog and the provider credential list, but no Solar API request was made. Credential values and account balance were not inspected.
+- Microsoft Word is installed (Office Click-to-Run 16.0.20625.20206). A test DOCX opens through COM, but PDF export did not complete within 40 seconds. The test-created Word processes were stopped. No PDF was generated.
+- Current local main contains commits 693b7f0 and 1c1ff5d beyond origin/main. No push has yet occurred for these commits.
 
-- EPI Suite Web beta? Metoprolol route? ? ???/???/?? 7?? ?? ????. raw JSON, response headers, request metadata, SHA-256, `comparison.csv`, `analysis.md`? `results/epi_suite_route_materials/`? ????. `validate_epi_batch.py --input ... --output-dir ...` ??? 7/7 ????. ? ?? ?? ?? ?? ??? usage ??? ???, ??? ?? ?????. ??? identity/hash/schema? ??? ??? ???? ???? ???. EPI ???? ??/??? ?? ?????, ?? ???? ?? ???? ?? ???? ???.
-- Aspirin? ?? AiZynthFinder ???? ?? CPU route smoke? ????. ?? ? ??? ?? inference? ????. ?? ???? `Unrecognized`? ?? ?? inference? ?? ???. Paracetamol? ??/??/manifest ??? ???? 6? ??? ?? `not_run`??. ?? ???? ?? ???? ?? 6-model pipeline? ?? ???? ???.
-- OpenCode 1.19.6 Skill discovery, Pi 0.73.1 ???? command discovery, Feynman 0.5.85 doctor? ????. ? ?? ?? ??? provider? ?? ?? Skill? ?? LLM ?? ?? ??? ?????. ?? ??? readiness audit? placeholder? ?? ????.
-- Discovery Studio ?? ???? ??, ??? ???? ?? ?? ?, ?? 44-atom MOPAC SDF? ?? ??? ??? ?? ??? readiness audit? ????. ??/??/??? ?? ???.
-- ?? ZIP ??? ?? ????? `reference/`? ??, ??? 31? ??? ?? ???? ?????. Propranolol ?? ??? ?? ??? ???? ???.
-- ?? Solar Pro 4 ??? prompt? evidence checklist? ????. callable Solar ??, Solar ??, ?? DOCX/PDF, PDF ??? ? ?? 20? ?? ??? ?? ??. ??? ?? ???? ????? ??? ?? ??? ??? ?? ??? ???. Solar Pro 4? ???? ???.
-- ?? ?? ??? ????/?? clone/??? ??? ?? ?? ? `git diff --check` ? ?? ????. ?? GitHub push ??? ???? ?? ???? push?? ???.
+## Final preflight (2026-12-16)
 
-- ??? ?? ?? `693b7f0` ?? ??. ?? push? ?? ???, ?? push ??? `origin/main`? ??? ???? ?? ?? `main`? 1 commit ?? ??.
-- staged diff ?? ???? ??? AiZynthFinder ?? stdout ??? ? `precursors not in stock:` ? ? ?? ??? ????. ?? ?? ?? ???? ???? ?? ??? ????. ???? ??/???? ?? ???? ?? ??? ???.
+- UTF-8/text audit passed for 254 project text files with no invalid decode, replacement characters, or suspicious question-mark runs; a BOM-marked UTF-16 raw log was decoded without changing it. Target evidence manifest confirmed 44 paths and Metoprolol identity. Full audit: `logs/utf8_audit_2026-12-16.json`; evidence preflight: `logs/report_input_audit_2026-12-16.json`.
+- Upstage Solar Pro 4 and Solar Mini 4.5 high/max comparison is designed in `report/solar_reasoning_comparison_plan.md`; no API call was made. Await user approval after the estimated four-call usage/cost and uncapped-output risk are reviewed.
+- Word opened the DOCX fixture and counted one page, but both automated PDF export methods timed out. No final report or PDF exists; 20-page validation remains unrun. See `logs/final_preflight_2026-12-16.md`.

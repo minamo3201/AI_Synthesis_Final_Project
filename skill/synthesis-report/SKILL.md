@@ -137,3 +137,25 @@ Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요�
 - US6252113B1의 두 단계 실험 수율은 문헌값으로 별도 표기한다: 첫 glycidyl ether 중간체 theoretical yield 약 80%, GC purity 98%; metoprolol base theoretical yield 약 95%, purity 96%. 이는 model prediction이 아니다. 후보 반응의 DRFP/Yield-BERT 수율은 checkpoint/data 적용 범위가 맞지 않아 미실행/inapplicable이다.
 - 현재 추가 분석 상태, 보류 이유 및 harness 지원 경로는 `report/additional_analyses_and_harness_review_2026-12-16.md` 및 `report/score_coverage_audit_2026-12-16.md`를 참조한다. 최종 대상 Metoprolol은 사용자에 의해 확정되었다. Solar Pro 4 및 paid API는 호출하지 않는다.
 - 최종 근거자료가 준비되면 Solar Pro 4가 이 Skill과 evidence를 읽고 최종 Markdown 보고서를 생성한다. 최종 문장을 사람이 직접 편집하지 않는다. Solar 생성 후 프로젝트 변환기 `skill/synthesis-report/scripts/md_to_docx.py`로 DOCX를 만들고 `validate_docx_artifact.py`로 이미지/표 존재와 파일 열림을 확인한다. Report converter 환경은 `environments/report-docx-windows.lock.txt`에 고정한다. PDF로 변환한 후 렌더된 페이지 수가 20 이하인지 별도 확인한다. 현재 converter smoke test는 supporting analysis 문서만 사용했고 최종 보고서를 생성하지 않았다.
+
+# Solar Pro 4 final report entrypoint and evidence preflight
+
+For the final Metoprolol submission, the short user request is sufficient only when this Skill is explicitly loaded. In OpenCode, use `@synthesis-report`; its Skill body is the authoritative detailed instruction. Do not ask the user for a long report prompt.
+
+Before drafting, read `skill/synthesis-report/inputs/solar_report_evidence_manifest.json`, then run the read-only checker from the project root:
+
+```powershell
+.venv/repro-pipeline/Scripts/python.exe skill/synthesis-report/scripts/validate_report_inputs.py --output logs/report_input_audit_2026-12-16.json
+```
+
+Read the manifest's required files and the evidence paths listed in `results/metoprolol/normalized/evidence_index.json`. Read in this order: (1) `AGENTS.md` and this Skill; (2) target `input.json`, model versions and evidence index; (3) target-specific actual model outputs and run statuses; (4) patent comparison and source; (5) EPI estimates and measurement comparison; (6) MOPAC summary/figures, benchmark metrics, limitations and rubric audit; (7) the extracted professor example README only for format. Never treat the example as project output. Do not read or cite the Aspirin/Paracetamol smoke folders as Metoprolol evidence.
+
+The report target must match `results/metoprolol/input.json`, `model_versions.json`, and the evidence-index target. The input checker fails on identity mismatch, missing required evidence, missing source commit/URL, or cross-target evidence references. It does not validate chemistry, model accuracy, or scientific claims. If it fails, stop and report the missing paths.
+
+Label every item as one of: actual target inference, simulated/offline demo, separate benchmark, patent experimental result, or property estimate. AiZynthFinder search scores and ASKCOS/Parrot rank scores are not yields. SynthEx offline demo is not a live target inference. Yield-BERT/DRFP benchmark values are not Metoprolol predictions. Patent yields/purities are experimental patent values. EPI Suite values are estimates and must be distinguished from measured properties.
+
+Draft exactly one complete Markdown report at `report/metoprolol_final.md`, with inline references to tracked figures and supporting evidence. Include target/SMILES, route and intermediates, conditions with unknown units marked unknown, patent results, model-status/applicability table, yield-scope discussion, additional analyses, limitations, external dependencies and reproducibility. Do not run any model, install anything, call APIs, or create a second report during this drafting pass. Do not run iterative Edit/QA model cycles.
+
+After the single draft, local validation is performed outside the model: `check_numbers.py` is only a numeric-presence check, not semantic proof; inspect any flagged values against the cited source. Convert Markdown to DOCX, render a PDF using Word or an approved renderer, then use `validate_report_package.py` to check the DOCX, figures/table and actual PDF page count <=20. If evidence or conversion fails, stop; fix the source/Skill or conversion pipeline and request one new generation only when authorized. Never claim a page-count pass without a rendered PDF.
+
+For OpenCode, select the exact provider/model and explicit variant on each run; do not depend on a project-wide default. The current CLI advertises a 131072 output ceiling and has no `--max-output-tokens` flag. The selected variant changes reasoning effort, not the documented catalog ceiling. The professor's grading baseline is `max`; treat `high` versus `max` as untested until the controlled comparison in `report/solar_reasoning_comparison_plan.md` is approved and run. Do not label either level as empirically optimal before that comparison. After comparing the four controlled outputs, document the recommendation and evidence here. Before any API run, the user must approve a token/cost estimate.

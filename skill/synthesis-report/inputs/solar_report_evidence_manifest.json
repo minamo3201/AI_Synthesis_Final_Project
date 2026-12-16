@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "target": {
+    "name": "Metoprolol",
+    "slug": "metoprolol",
+    "input": "results/metoprolol/input.json",
+    "expected_smiles": "COCCc1ccc(OCC(O)CNC(C)C)cc1"
+  },
+  "required_project_files": [
+    "AGENTS.md",
+    "README.md",
+    "skill/synthesis-report/SKILL.md",
+    "skill/synthesis-report/scripts/check_numbers.py",
+    "skill/synthesis-report/scripts/md_to_docx.py",
+    "skill/synthesis-report/scripts/validate_report_package.py",
+    "results/metoprolol/input.json",
+    "results/metoprolol/model_versions.json",
+    "results/metoprolol/normalized/evidence_index.json",
+    "results/metoprolol/failures.md",
+    "report/metoprolol_model_patent_comparison_2026-12-16.md",
+    "report/score_coverage_audit_2026-12-16.md",
+    "report/additional_analyses_and_harness_review_2026-12-16.md",
+    "report/final_skill_readiness_audit_2026-12-16.md",
+    "results/epi_suite_route_materials/analysis.md",
+    "results/mopac_metoprolol/summary.json",
+    "results/yieldbert_reference_dataset/heldout_metrics.json",
+    "results/drfp_reference_dataset/heldout_metrics.json"
+  ],
+  "reference_only_local_files": [
+    "reference/ai_synthesis_final_project_example/README.md"
+  ],
+  "expected_outputs": [
+    "report/metoprolol_final.md",
+    "report/metoprolol_final.docx",
+    "report/metoprolol_final.pdf"
+  ],
+  "model_status_policy": {
+    "allowed_statuses": [
+      "success",
+      "not_run",
+      "inapplicable",
+      "failed",
+      "unavailable",
+      "success_estimate_with_qualification",
+      "success_existing_runs_hash_checked"
+    ],
+    "never_infer_status_from_demo": true
+  },
+  "evidence_classes": [
+    "actual_target_model_output",
+    "offline_demo_not_target_inference",
+    "separate_dataset_benchmark",
+    "patent_experimental_value",
+    "property_estimate_not_measurement"
+  ],
+  "non_target_roots": [
+    "results/_workflow_smoke_aspirin/",
+    "results/paracetamol/",
+    "results/candidate_screening/lidocaine/",
+    "results/candidate_screening/propranolol/"
+  ],
+  "evidence_index": "results/metoprolol/normalized/evidence_index.json"
+}
