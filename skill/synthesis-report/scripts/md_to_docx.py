@@ -172,7 +172,23 @@ def keep_intro_with_next(doc):
 
 
 def split_row(line):
+    # Pipes inside Markdown cells are uncommon but occur in evidence tables.
+    # The table reader below reconciles excess cells against the header width.
     return [c.strip() for c in line.strip().strip("|").split("|")]
+
+
+def normalize_table_rows(rows):
+    if not rows:
+        return rows
+    width = len(rows[0])
+    normalized = [rows[0]]
+    for row in rows[1:]:
+        if len(row) > width:
+            row = row[:width - 1] + [" | ".join(row[width - 1:])]
+        elif len(row) < width:
+            row = row + [""] * (width - len(row))
+        normalized.append(row)
+    return normalized
 
 
 def convert(md_path, out_path):
@@ -199,6 +215,24 @@ def convert(md_path, out_path):
             flush(); i += 1; continue
         if s == "<!-- pagebreak -->":
             flush(); doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE); i += 1; continue
+        if s.startswith("```") or s.startswith("~~~"):
+            flush()
+            fence = s[:3]
+            i += 1
+            code_lines = []
+            while i < len(lines) and not lines[i].strip().startswith(fence):
+                code_lines.append(lines[i].rstrip("\r\n")); i += 1
+            if i < len(lines):
+                i += 1
+            par = doc.add_paragraph()
+            par.paragraph_format.left_indent = Cm(0.35)
+            par.paragraph_format.right_indent = Cm(0.2)
+            par.paragraph_format.space_after = Pt(5)
+            run = par.add_run("\n".join(code_lines))
+            set_font(run, "Consolas")
+            run._element.get_or_add_rPr().find(qn("w:rFonts")).set(qn("w:eastAsia"), FONT)
+            run.font.size = Pt(8.5)
+            continue
         m = re.match(r"^(#{1,3})\s+(.*)$", s)
         if m:
             flush()
@@ -226,7 +260,7 @@ def convert(md_path, out_path):
                 if not re.match(r"^\|[\s:|-]+\|$", lines[i].strip()):
                     rows.append(split_row(lines[i]))
                 i += 1
-            add_table(doc, rows); continue
+            add_table(doc, normalize_table_rows(rows)); continue
         m = re.match(r"^(-|\d+\.)\s+(.*)$", s)
         if m:
             flush()

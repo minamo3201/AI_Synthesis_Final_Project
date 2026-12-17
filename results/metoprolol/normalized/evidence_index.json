@@ -31,14 +31,20 @@
         "results/model_smoke_tests/askcos/metoprolol_step3_response_20261215_145306_14911.json",
         "results/model_smoke_tests/askcos/status_20261215_145306_14911.json"
       ],
-      "related_evidence": []
+      "related_evidence": [
+        "logs/askcos_docker_service_20261215_145218_14390.log",
+        "logs/askcos_docker_service_20261215_145306_14911.log",
+        "logs/continuation_2026-12-16.md"
+      ]
     },
     "parrot": {
       "status": "success",
       "files": [
         "results/candidate_screening/parrot_candidate_conditions_2026-12-15.csv"
       ],
-      "related_evidence": []
+      "related_evidence": [
+        "logs/wsl_model_execution_2026-12-15.md"
+      ]
     },
     "yield_bert": {
       "status": "not_run",
@@ -61,7 +67,8 @@
       "files": [
         "results/epi_suite_metoprolol/raw_response.json",
         "results/epi_suite_metoprolol/metadata.json",
-        "results/epi_suite_metoprolol/service_info.json"
+        "results/epi_suite_metoprolol/service_info.json",
+        "results/epi_suite_metoprolol/response_headers.txt"
       ]
     },
     "mopac_pm7": {

@@ -74,6 +74,22 @@ python skill/synthesis-report/scripts/prepare_target.py --name Aspirin --smiles 
 
 Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`에서 원본 실행 파일 경로로 연결한다. 파일을 중복 복사하거나 원본을 편집하지 않는다. `build_metoprolol_evidence.py`는 Metoprolol evidence 전용이며 다른 물질의 분석기로 가장하지 않는다. 각 모델은 전용 runner를 해당 입력과 학습 범위에 맞게 실행한다. ASKCOS/Parrot 조건 추천은 반응 SMILES가 검토된 반응에만 적용한다.
 
+### WSL 재현 명령
+
+저장소 루트에서 아래 PowerShell 블록을 실행한다. 현재 프로젝트 경로를 WSL 경로로 변환하므로 사용자명이나 임의 placeholder가 필요 없다. runner 옵션과 입력/환경은 실제 status/log에 기록된 실행 설정과 맞추며, timestamp 출력 경로로 기존 결과를 덮어쓰지 않는다. 이 명령은 실행 지침이며 과거 성공 기록을 새 실행 성공으로 표시하지 않는다.
+
+```powershell
+$windowsProject = (Get-Location).Path -replace '\\','/'
+$wslProject = (wsl.exe -d Ubuntu-24.04 -- wslpath -u $windowsProject).Trim()
+$runTag = Get-Date -Format 'yyyyMMdd_HHmmss'
+$askcos = "cd '$wslProject' && bash skill/synthesis-report/scripts/run_askcos_cpu_smoke.sh skill/synthesis-report/inputs/askcos_metoprolol_step2_fp.json metoprolol_repro_step2_$runTag"
+wsl.exe -d Ubuntu-24.04 -- bash -lc $askcos
+$parrot = "cd '$wslProject' && `$HOME/envs/parrot_cpu/bin/python skill/synthesis-report/scripts/run_parrot_cpu.py --input results/candidate_screening/condition_inputs_chemistry_reviewed.txt --output results/candidate_screening/parrot_repro_$runTag.csv --timeout 1800 --workers 1 --batch-size 1"
+wsl.exe -d Ubuntu-24.04 -- bash -lc $parrot
+```
+
+ASKCOS 성공 근거는 `results/model_smoke_tests/askcos/`와 대응하는 `logs/askcos_docker_service_*.log`; Parrot 성공 근거는 새 출력 옆 status/log 및 `results/candidate_screening/parrot_candidate_conditions_2026-12-15_status.json`이다. 실행 전에 Docker, 가중치, 입력 및 RAM preflight를 확인한다. Parrot 재실행 입력은 화학 검토된 세 반응을 포함하므로 Metoprolol 두 반응의 과거 실행과 분리해 기록한다.
+
 1. 입력 SMILES를 RDKit으로 파싱하고 canonical SMILES 및 입력 검증 결과를 저장한다.
 2. `models/`의 공식 저장소 URL, 브랜치, 커밋을 확인한다. 각 모델의 전용 가상환경과 버전 잠금 파일을 사용한다.
 3. 모델 실행 전 가중치·데이터의 공식 출처, 파일 크기, 해시를 확인한다. 실행 때마다 실제 명령, 날짜, 환경, 입력 파일, 출력 파일, 종료 상태를 로그에 남긴다.
@@ -98,7 +114,7 @@ Metoprolol 통합 결과는 `results/metoprolol/normalized/evidence_index.json`�
 
 보고서 모델 출처 표는 `results/metoprolol/model_versions.json`에서 각 모델의 정확한 공식 URL, branch, full commit SHA 및 기록된 package/model version을 가져온다. 별도 release/package version이 확인되지 않으면 그 사실을 명시하고 commit을 재현 식별자로 쓴다. 공식 URL·버전 상태·commit 중 하나라도 빠지면 불완전하다.
 
-`check_numbers.py`용 evidence alias는 `results/metoprolol/normalized/evidence_index.json`의 모델/분석 ID와 checker가 등록한 `patent`, `reasoning_comparison`, `report_generation`, `stage_crosswalk`, `model_versions`, `target_input`이다. 수치 주장 행에는 예를 들어 `〔근거: askcos_context_recommender, patent〕`처럼 실제 사용한 alias를 적는다. Checker는 인용된 원본만 수치 근거 후보로 삼고 단위·측정 의미·화학종·단계 맥락을 비교한다. 같은 값이 다른 분자/단계에서 발견돼도 통과하지 않는다. 인용 없는 수치, 알 수 없는 alias, 반올림으로도 원천값을 찾을 수 없는 값은 실패다.
+`check_numbers.py`용 evidence alias는 `results/metoprolol/normalized/evidence_index.json`의 모델/분석 ID와 checker가 등록한 `patent`, `reasoning_comparison`, `report_generation`, `stage_crosswalk`, `model_versions`, `target_input`이다. 수치 주장 행에는 예를 들어 `〔근거: askcos_context_recommender, patent〕`처럼 실제 사용한 alias를 적는다. 검사기는 표의 열 제목과 값 셀을 함께 보고 숫자를 판정하며, SMILES/화학식의 숫자·R/F 단계와 표 행 번호·버전·그림 차원은 과학적 측정값으로 세지 않는다. 값·단위·물질·반응 단계가 근거와 다르면 실패한다. 온도 변환은 명시 단위가 있는 K↔°C 변환만 허용한다. 절차·분량·쪽수 제한은 `report_generation` 근거를 인용하고, 실행 건수는 해당 모델의 실제 실행 기록을 인용한다. 인용 누락, 미등록 alias, 값 불일치 또는 의미 모호성은 실패로 남긴다.
 
 ### Yield inference boundary
 
@@ -142,7 +158,7 @@ python skill/synthesis-report/scripts/validate_epi_batch.py --input skill/synthe
 
 Solar Pro 4가 읽을 자료에는 최소한 다음 항목을 요구한다: 요약/대상과 선택 근거, 구조 이미지 및 SMILES, 단계별 합성 경로와 원료·중간체, 모델별 실제 결과·미실행·실패 표, 반응 조건과 단위/근거, 수율 적용성 및 특허 실험 수율, 모델/문헌 대조, 추가 분석, 한계·실패·외부 의존성, 재현 명령과 환경, 근거에 기반한 결론. 모든 수율 출처를 `실험 보고값`, `범위 내 모델 예측`, `범위 밖 진단/미실행` 중 하나로 구분한다.
 
-현재 활성 Solar Pro 4 max 세션에서 근거 manifest, model/checkpoint commit, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 작성 직전에 실제 파일과 상태 manifest를 다시 읽어 오래된 “아직 생성/렌더되지 않음” 문장을 복사하지 않는다. 이전 보고서가 있으면 새 보고서 작성 전에 SHA-256 archive 상태를 확인하고, 현재 파일이 기존 archive와 다르면 새 timestamp archive를 만들어 보존한다. 이후 Solar가 Markdown을 저장하고 존재·비어 있지 않은 UTF-8임을 확인한 다음, 같은 세션에서 아래 통합 finalizer를 실행한다. finalizer는 `validate_report_content.py`와 `check_numbers.py`를 순서대로 실행하고 통과했을 때에만 DOCX, Edge PDF, 패키지/실제 쪽수 검증을 한다. 첫 두 검사 중 하나가 실패하면 JSON audit과 지목된 원문 근거를 읽고 Solar가 초안의 해당 부분만 수정한 뒤 같은 세션에서 다시 실행한다. 이 보정은 최대 2회다. 3회 검사 후 실패하면 멈추며 실패를 무시하거나 우회하지 않는다. 검증 통과 시 PDF 페이지 수≤20을 확인하고 그 자리에서 산출 경로와 결과를 사용자에게 알린다. 추가 확인, 새로운 Solar 호출 또는 별도 사용자 실행을 요청하지 않는다.
+현재 활성 Solar Pro 4 max 세션에서 근거 manifest, model/checkpoint commit, 인용, 구조·경로·조건·추가분석 자료를 확인한다. 작성 직전에 실제 파일과 상태 manifest를 다시 읽어 오래된 “아직 생성/렌더되지 않음” 문장을 복사하지 않는다. 이전 보고서가 있으면 새 보고서 작성 전에 SHA-256 archive 상태를 확인하고, 현재 파일이 기존 archive와 다르면 새 timestamp archive를 만들어 보존한다. 이후 Solar가 Markdown을 저장하고 존재·비어 있지 않은 UTF-8임을 확인한 다음, 같은 세션에서 아래 통합 finalizer를 실행한다. finalizer는 `validate_report_content.py`와 `check_numbers.py`를 순서대로 실행하고 통과했을 때에만 DOCX, Edge PDF, 패키지/실제 쪽수 검증을 한다. 첫 두 검사 중 하나가 실패하면 JSON audit과 지목된 원문 근거를 읽고 Solar가 초안의 해당 부분만 수정한 뒤 같은 세션에서 다시 실행한다. 이 보정은 최대 2회다. 3회 검사 후 실패하면 멈추며 실패를 무시하거나 우회하지 않는다. 검증 통과 시 PDF 페이지 수≤20을 확인하고 그 자리에서 산출 경로와 결과를 사용자에게 알린다. 추가 확인, 새로운 Solar 호출 또는 별도 사용자 실행을 요청하지 않는다. **Do not manually edit final prose**; Solar가 작성자이며 자기 초안만 근거에 따라 고칠 수 있다. 모델/추론 식별자는 `--model upstage/solar-pro4 --variant max`이며, 이는 현재 세션 설정을 기록하는 값이지 새 세션 실행 지시가 아니다.
 
 # 추가 분석
 

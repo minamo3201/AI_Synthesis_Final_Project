@@ -182,6 +182,16 @@ Updated: 2026-12-16 (Asia/Seoul)
 - OpenCode project config continues to register ./skill and does not impose a model default; the active session already has Solar Pro 4 max selected. Other APIs, Pi/Feynman tests, and comparisons remain outside this report authorization.
 - HACL evidence/draft updated. This policy correction does not claim the new report has been written or passed validation. The report must pass its existing content/numeric audits and actual PDF <=20 pages before submission.
 
+## 수치 검증·변환 재현성 보완 (2026-12-17)
+
+- [x] 기준 제출 커밋 `59cabe0faa932242ceda647ea5ae993bf8af7fc7` 및 기존 MD/DOCX/PDF 해시 보존 확인. 보고서 본문과 제출 PDF/DOCX는 수정하지 않음.
+- [x] checker의 문맥/표/JSON 필드/단위/식별자 처리를 보완하고 잘못된 값·단위·물질·단계 회귀 fixture를 추가. fixture pipeline, Skill 감사(13/13), 입력 manifest(75개, missing/errors 0) 통과.
+- [x] canonical Markdown을 직접 읽는 DOCX/Edge PDF 변환 fixture 통과; 표 인용, 이미지, 코드 줄바꿈, 화학 기호 확인. 21쪽 fixture는 20쪽 제한에서 차단됨.
+- [x] ASKCOS/Parrot WSL 안내를 실제 runner 옵션/로그와 맞춰 갱신. 이번에는 문법/help만 확인했으며 신규 추론은 하지 않음.
+- [ ] 현 보고서 수치 검사는 263개 중 258 verified, 5 failed. 남은 항목은 실행 횟수/정책 숫자의 인용 alias 또는 인용 누락이며 보고서 본문을 고치지 않았으므로 미통과를 유지함.
+- [ ] Solar Pro 4 max 최소 프롬프트 재생성 후 같은 세션에서 finalizer가 numeric/content audit, 변환 및 실제 페이지 수를 통과해야 함.
+- 세부 기록: `logs/numeric_checker_reproducibility_fix_2026-12-17.md`. Solar/API 호출 및 모델 실행 없음.
+
 ## 최신 Solar 보고서 한도 중단 후 상태 (2026-12-16)
 
 - 사용자가 Solar Pro 4 max 재생성 중 API request limit로 중단했다고 보고하였습니다. 별도 세션/사용량 telemetry는 확인되지 않았으며 Codex는 추가 호출하지 않았습니다.
