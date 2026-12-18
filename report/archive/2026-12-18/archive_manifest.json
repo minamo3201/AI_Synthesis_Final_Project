@@ -1,0 +1,24 @@
+{
+  "archive_status": "pre-regeneration_solar_pro4_max_outputs_preservation",
+  "archived_at": "2026-12-18",
+  "original_current_paths": [
+    "report/metoprolol_final.md",
+    "report/metoprolol_final.docx",
+    "report/metoprolol_final.pdf"
+  ],
+  "files": {
+    "metoprolol_final.md": {
+      "bytes": 48684,
+      "sha256": "2c83555937c09af973fcb4306ce384df19628f7a28fc0695a5273b17c3bdb4cb"
+    },
+    "metoprolol_final.docx": {
+      "bytes": 239188,
+      "sha256": "d9c482a796248b9c3cfb1973eb61b430af2c190e3ec1b1017fda9daa09261819"
+    },
+    "metoprolol_final.pdf": {
+      "bytes": 814073,
+      "sha256": "1163eb61644a3bdd74067a290b435b1a3c6b09cd5889ea38f29dc164521b9bdb"
+    }
+  },
+  "purpose": "Preserve pre-regeneration report for HACL comparison. Not current evidence."
+}

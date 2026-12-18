@@ -1,0 +1,25 @@
+{
+  "archive_status": "pre_validation_snapshot",
+  "created_at": "2026-12-18T20:19:28",
+  "reason": "Preserve latest Solar Markdown and previous DOCX/PDF before validation/conversion. DOCX/PDF may predate this Markdown.",
+  "files": {
+    "metoprolol_final.md": {
+      "source": "report/metoprolol_final.md",
+      "bytes": 49724,
+      "sha256": "ea68fcb7a350df61bc1e34a86ee5fe6c37666e5f6a7bb0be26870060b5bb8c8b",
+      "source_last_write": "2026-12-18T20:10:51"
+    },
+    "metoprolol_final.docx": {
+      "source": "report/metoprolol_final.docx",
+      "bytes": 239188,
+      "sha256": "d9c482a796248b9c3cfb1973eb61b430af2c190e3ec1b1017fda9daa09261819",
+      "source_last_write": "2026-12-16T22:29:50"
+    },
+    "metoprolol_final.pdf": {
+      "source": "report/metoprolol_final.pdf",
+      "bytes": 814073,
+      "sha256": "1163eb61644a3bdd74067a290b435b1a3c6b09cd5889ea38f29dc164521b9bdb",
+      "source_last_write": "2026-12-16T22:29:52"
+    }
+  }
+}

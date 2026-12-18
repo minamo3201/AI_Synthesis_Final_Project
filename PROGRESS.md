@@ -200,3 +200,13 @@ Updated: 2026-12-16 (Asia/Seoul)
 - 기존 DOCX 변환은 표의 6번째 파싱 열로 실패했습니다. 원본 원고·스크립트 수정 없이 임시 변환본에서 표 셀을 합쳐 DOCX와 Edge PDF를 재생성하였습니다. 패키지 검사 통과: PDF 10쪽, 이미지 4, 표 22, 문단 191. 페이지 시각 검토에서 두드러진 잘림/빈 페이지는 발견하지 않았습니다.
 - 최신 수치 checker는 exit 1: 303건 중 197 verified, 106 failed, manifest errors 0. 실패에 자동 추출/인용형식 오탐이 있으나 전체를 오류 없음으로 확정하지 않았습니다. 따라서 형식상 PDF는 준비됐으나 자동 수치 검증은 미통과이며 완전한 QA 통과로 보고하지 않습니다.
 - Solar 제한 event, 변환 실패/우회 절차, 결과 해시와 시각 점검은 `logs/HACL_AI_verification_evidence.md`, `logs/HACL_AI_verification_draft.md`, `logs/final_report_api_limit_review_2026-12-16.md`에 기록하였습니다.
+## Solar 보고서 생성 후 검증 중단 (2026-12-18)
+
+- [x] 최신 Solar Markdown(49,724 bytes)을 해시와 함께 보존하고, 기존 12월 16일 DOCX/PDF도 archive에 보존함.
+- [x] 최신 Markdown content audit 통과(오류 0), 수치 checker 실행: 269개 중 267 verified, 2 citation failures, manifest missing source 1건.
+- [x] 통합 finalizer 실제 실행. 수치 감사 실패로 exit 1; DOCX/PDF 변환 단계에 도달하지 않았으며 기존 출력은 덮어쓰지 않음.
+- [x] 기존 DOCX/PDF package validator 통과: 기존 PDF 10쪽, 이미지 4개, 표 22개, 문단 191개. 최신 Markdown 산출물이 아님.
+- [ ] 최신 Markdown은 ASKCOS/Parrot 지침에 `<user>`, `<parrot-env>`, `<reviewed-reaction.txt>` placeholder가 있고 AiZynthFinder/finalizer PowerShell 블록의 `^` 줄 연결도 유효하지 않음. 최신 PDF/DOCX가 없어 완성 제출물로 부적합.
+- [ ] finalizer 통과 최신 DOCX/PDF 없음. 기존 10쪽 패키지는 형식상 fallback이나 이전 감사의 인용·재현성 문제가 남아 완전 제출 적합으로 보증하지 않음.
+- 오늘 Solar session/token/cost telemetry는 확인 불가. Solar API 호출 및 본문 수정 없음.
+- 상세 기록: `logs/report_validation_interrupted_2026-12-18.md`; 현재 감사 JSON 두 파일은 `logs/*_2026-12-18_post_solar.json`.

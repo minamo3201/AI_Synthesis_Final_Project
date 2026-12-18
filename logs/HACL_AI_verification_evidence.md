@@ -184,3 +184,13 @@
 - **변환 확인:** fixture의 표 인용·이미지·코드 블록·화학 기호와 20쪽 제한을 확인하였습니다. canonical Markdown 임시 변환본은 11쪽이었으며 기존 제출 10쪽 PDF는 보존하였습니다. ASKCOS bash 문법 및 Parrot help 확인은 실제 모델 추론이 아닙니다.
 - **실패/개선:** 21쪽 fixture 검사 재호출에서 PowerShell 경로 오타가 한 번 발생하였으나 경로 수정 후 21>20 제한 차단을 확인하였습니다. 첫 WSL 경로 변환 표현도 PowerShell의 역슬래시 처리로 실패하여 slash 정규화 후 명령을 바로잡았습니다. 두 오류는 기록했으며 추론/제출 산출물에 영향이 없었습니다.
 - **남은 한계:** 현재 Markdown의 5개 인용 alias/누락 문제는 본문 편집 금지로 미수정이며, Solar Pro 4 max 재생성 후 checker 통과가 필요합니다. 세부 항목은 위 재현성 기록에 있습니다.
+## 2026-12-18 — Solar 최종화 미완료 및 검증 중단
+
+- **도구/역할:** 사용자는 Solar Pro 4 max가 최소 프롬프트로 최신 Markdown을 작성했으나 최종 검증 전에 종료했다고 보고하였습니다. Codex는 API를 호출하거나 보고서 본문을 수정하지 않고 백업·감사·검증만 수행하였습니다.
+- **확인된 산출물:** `report/metoprolol_final.md` 49,724 bytes, SHA-256 `ea68fcb7a350df61bc1e34a86ee5fe6c37666e5f6a7bb0be26870060b5bb8c8b`. 기존 DOCX/PDF는 2026-12-16 버전이어서 최신 Markdown과 별도임을 확인하고, 세 파일을 `report/archive/2026-12-18/pre_validation_20261218_201928/`에 복사하여 manifest와 함께 보존하였습니다.
+- **검증 결과:** `validate_report_content.py`는 오류 0으로 통과하였습니다. 최신 Markdown의 checker는 269개 주장 중 267개를 확인하였으나 2개 정책 숫자 인용 누락 및 reasoning telemetry missing source 1건으로 실패하였습니다. 통합 finalizer는 이 수치 감사에서 exit 1로 멈춰 DOCX/PDF 변환과 페이지 검증을 진행하지 않았습니다.
+- **이전 파일 확인:** 기존 DOCX/PDF package 검사는 통과하였으며 기존 PDF는 10쪽, 이미지 4개, 표 22개, 문단 191개였습니다. 이는 최신 Markdown 결과가 아닙니다.
+- **재현성 결함:** 최신 Markdown의 ASKCOS/Parrot 명령에 `<user>`, `<parrot-env>`, `<reviewed-reaction.txt>`가 남고 AiZynthFinder/finalizer PowerShell 블록은 `^` 줄 연결을 사용하여 복사 실행할 수 없습니다. 이번에는 해당 모델 명령을 실행하지 않았습니다.
+- **API 사용량:** 오늘 Solar 실행의 session ID, token usage, API 횟수 및 비용 telemetry는 작업 폴더에서 확인되지 않았습니다. 사용자가 보고한 Solar 실행 사실과 관측되지 않은 telemetry를 구분하였습니다.
+- **상세 증거:** `logs/report_validation_interrupted_2026-12-18.md`, `logs/final_report_content_audit_2026-12-18_post_solar.json`, `logs/final_report_numeric_audit_2026-12-18_post_solar.json`, archive manifest.
+- **한계/결론:** 최신 Markdown과 기존 10쪽 DOCX/PDF는 서로 다른 버전입니다. 기존 패키지는 구조적 fallback이나 이전 감사 이슈가 남아 있고, 최신 버전은 finalizer 실패 및 명령 placeholder 때문에 제출용 완성 패키지가 아닙니다. Codex는 Solar-authored prose를 변경하거나 실패를 무시하지 않았습니다.
